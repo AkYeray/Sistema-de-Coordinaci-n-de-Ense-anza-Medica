@@ -23,9 +23,6 @@ public interface IAsistenciaDAO {
     void eliminar(Integer idAsistencia)
             throws DAOException;
 
-    Asistencia buscarPorId(Integer idAsistencia)
-            throws DAOException;
-
     List<Asistencia> buscarPorMatricula(String matricula)
             throws DAOException;
 

@@ -6,6 +6,8 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
+import java.sql.Types;
 import modelo.ConexionBaseDatos;
 import modelo.pojo.Usuario;
 
@@ -18,6 +20,83 @@ public class UsuarioDAO implements IUsuarioDAO {
 
     private static final String MENSAJE_ERROR_CONSULTA =
             "No fue posible consultar la base de datos.";
+    private static final String SQL_INSERTAR =
+            "INSERT INTO Usuario (username, password, tipoUsuario, "
+            + "matricula, idTutor) VALUES (?, ?, ?, ?, ?)";
+    private static final String SQL_MODIFICAR =
+            "UPDATE Usuario SET username = ?, password = ?, "
+            + "tipoUsuario = ?, matricula = ?, idTutor = ? "
+            + "WHERE idUsuario = ?";
+    private static final String SQL_ELIMINAR =
+            "DELETE FROM Usuario WHERE idUsuario = ?";
+
+    @Override
+    public void insertar(Usuario usuario) throws DAOException {
+        if (usuario == null) {
+            throw new DAOException("El usuario no puede ser nulo.");
+        }
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+                PreparedStatement sentencia = conexion.prepareStatement(
+                        SQL_INSERTAR, Statement.RETURN_GENERATED_KEYS)) {
+            asignarParametros(sentencia, usuario);
+            int filasAfectadas = sentencia.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new DAOException("No se pudo insertar el usuario; "
+                        + "no se afectaron filas.");
+            }
+            try (ResultSet llaves = sentencia.getGeneratedKeys()) {
+                if (llaves.next()) {
+                    usuario.setIdUsuario(llaves.getInt(1));
+                }
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al insertar el usuario: "
+                    + excepcion.getMessage(), excepcion);
+        }
+    }
+
+    @Override
+    public void actualizar(Usuario usuario) throws DAOException {
+        if (usuario == null || usuario.getIdUsuario() == null) {
+            throw new DAOException("El usuario y su idUsuario son "
+                    + "obligatorios para actualizar.");
+        }
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+                PreparedStatement sentencia =
+                        conexion.prepareStatement(SQL_MODIFICAR)) {
+            asignarParametros(sentencia, usuario);
+            sentencia.setInt(6, usuario.getIdUsuario());
+            int filasAfectadas = sentencia.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new DAOException("No se encontró un usuario con el "
+                        + "idUsuario: " + usuario.getIdUsuario());
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al actualizar el usuario: "
+                    + excepcion.getMessage(), excepcion);
+        }
+    }
+
+    @Override
+    public void eliminar(Integer idUsuario) throws DAOException {
+        if (idUsuario == null) {
+            throw new DAOException("El idUsuario no puede ser nulo para "
+                    + "eliminar.");
+        }
+        try (Connection conexion = ConexionBaseDatos.obtenerConexion();
+                PreparedStatement sentencia =
+                        conexion.prepareStatement(SQL_ELIMINAR)) {
+            sentencia.setInt(1, idUsuario);
+            int filasAfectadas = sentencia.executeUpdate();
+            if (filasAfectadas == 0) {
+                throw new DAOException("No se encontró un usuario con el "
+                        + "idUsuario: " + idUsuario);
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al eliminar el usuario: "
+                    + excepcion.getMessage(), excepcion);
+        }
+    }
 
     @Override
     public Usuario buscarPorCredenciales(String username,
@@ -82,6 +161,24 @@ public class UsuarioDAO implements IUsuarioDAO {
             }
         } catch (SQLException excepcion) {
             throw new DAOException(MENSAJE_ERROR_CONSULTA, excepcion);
+        }
+    }
+
+    private void asignarParametros(PreparedStatement sentencia,
+            Usuario usuario) throws SQLException {
+        sentencia.setString(1, usuario.getUsername());
+        sentencia.setString(2, usuario.getPassword());
+        sentencia.setString(3, usuario.getTipoUsuario());
+        if (usuario.getMatricula() != null
+                && !usuario.getMatricula().trim().isEmpty()) {
+            sentencia.setString(4, usuario.getMatricula().trim());
+        } else {
+            sentencia.setNull(4, Types.VARCHAR);
+        }
+        if (usuario.getIdTutor() != null) {
+            sentencia.setInt(5, usuario.getIdTutor());
+        } else {
+            sentencia.setNull(5, Types.INTEGER);
         }
     }
 

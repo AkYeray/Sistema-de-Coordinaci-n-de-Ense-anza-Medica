@@ -11,6 +11,12 @@ import modelo.pojo.Usuario;
  */
 public interface IUsuarioDAO {
 
+    void insertar(Usuario usuario) throws DAOException;
+
+    void actualizar(Usuario usuario) throws DAOException;
+
+    void eliminar(Integer idUsuario) throws DAOException;
+
     /**
      * Busca al usuario que coincide con las credenciales.
      *
