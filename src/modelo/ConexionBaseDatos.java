@@ -22,7 +22,7 @@ public class ConexionBaseDatos {
     static  {
         try{
             InputStream input = ConexionBaseDatos.class.getResourceAsStream
-        ("database.properties");
+        ("basedeDatos.properties");
             if(input == null){
                 throw new RuntimeException("Error: No se encontró el archivo");
             }
