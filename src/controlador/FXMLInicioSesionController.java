@@ -1,0 +1,86 @@
+package controlador;
+
+import excepciones.DAOException;
+import java.io.IOException;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import modelo.dao.UsuarioDAO;
+import modelo.pojo.Autenticacion;
+import servicio.ServicioAutenticacion;
+import utilidades.Utilidades;
+
+/**
+ * Autor: Laurencio López Martínez
+ * Fecha creación: 01/12/2026
+ * Descripción: Controlador de la vista de inicio de sesión.
+ */
+public class FXMLInicioSesionController {
+
+    private final ServicioAutenticacion servicioAutenticacion =
+            new ServicioAutenticacion(new UsuarioDAO());
+
+    @FXML
+    private TextField txtUsuario;
+    @FXML
+    private PasswordField pwdPassword;
+    @FXML
+    private Label lblErrorUsuario;
+    @FXML
+    private Label lblErrorPassword;
+
+    @FXML
+    private void iniciarSesion() {
+        if (validarCampos()) {
+            autenticarUsuario(txtUsuario.getText().trim(),
+                    pwdPassword.getText());
+        }
+    }
+
+    private boolean validarCampos() {
+        boolean faltaUsuario = txtUsuario.getText().trim().isEmpty();
+        boolean faltaPassword = pwdPassword.getText().isEmpty();
+        lblErrorUsuario.setVisible(faltaUsuario);
+        lblErrorPassword.setVisible(faltaPassword);
+        return !faltaUsuario && !faltaPassword;
+    }
+
+    private void autenticarUsuario(String username, String password) {
+        try {
+            Autenticacion autenticacion = servicioAutenticacion
+                    .verificarCredenciales(username, password);
+            if (autenticacion.isAccesoPermitido()) {
+                mostrarPantallaPrincipal(autenticacion);
+            } else {
+                Utilidades.mostrarAlertaSimple("Acceso denegado",
+                        autenticacion.getMensaje(), Alert.AlertType.WARNING);
+            }
+        } catch (DAOException excepcion) {
+            Utilidades.mostrarAlertaSimple("Error",
+                    excepcion.getMessage(), Alert.AlertType.ERROR);
+        }
+    }
+
+    private void mostrarPantallaPrincipal(Autenticacion autenticacion) {
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource(
+                    "/vista/FXMLPrincipal.fxml"));
+            Parent vista = cargador.load();
+            FXMLPrincipalController controlador = cargador.getController();
+            controlador.inicializarInformacion(autenticacion);
+            Stage escenario = (Stage) txtUsuario.getScene().getWindow();
+            escenario.setScene(new Scene(vista));
+            escenario.setTitle("Coordinación de Enseñanza Médica");
+        } catch (IOException excepcion) {
+            Utilidades.mostrarAlertaSimple("Error",
+                    "No se pudo cargar la pantalla principal.",
+                    Alert.AlertType.ERROR);
+        }
+    }
+}
