@@ -14,18 +14,9 @@ import modelo.pojo.Estudiante;
  */
 public interface IEstudianteDAO {
 
-    void insertar(Estudiante estudiante) throws DAOException;
+    boolean registrar(Estudiante estudiante) throws DAOException;
 
-    void actualizar(Estudiante estudiante) throws DAOException;
+    boolean buscarPorMatricula(String matricula) throws DAOException;
 
-    void eliminar(String matricula) throws DAOException;
-
-    Estudiante buscarPorMatricula(String matricula) throws DAOException;
-
-    List<Estudiante> buscarPorTutor(Integer idTutor)
-            throws DAOException;
-
-    List<Estudiante> listarTodos()
-            throws DAOException;
 }
 

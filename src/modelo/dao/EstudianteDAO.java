@@ -1,0 +1,77 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ */
+package modelo.dao;
+
+import excepciones.DAOException;
+import interfaz.IEstudianteDAO;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Types;
+import modelo.pojo.Estudiante;
+
+/**
+ *
+ * @author akyer
+ */
+public class EstudianteDAO implements IEstudianteDAO{
+    
+    private static final String CONSULTA_EXISTE_POR_MATRICULA =
+            "SELECT 1 FROM Estudiante WHERE matricula = ?";
+
+    private static final String CONSULTA_INSERTAR_ESTUDIANTE =
+            "INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES (?, ?, ?)";
+    
+    private final Connection conexion;
+
+    public EstudianteDAO(Connection conexion) {
+        this.conexion = conexion;
+    }
+    
+    @Override
+    public boolean buscarPorMatricula(String matricula) throws DAOException{
+        if (matricula == null || matricula.trim().isEmpty()) {
+            throw new DAOException("La matrícula no puede estar vacía.");
+        }
+
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_EXISTE_POR_MATRICULA)) {
+            sentenciaPreparada.setString(1, matricula.trim());
+            try (ResultSet resultado = sentenciaPreparada.executeQuery()) {
+                return resultado.next();
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al verificar si existe el estudiante con matrícula: " + matricula, excepcion);
+        }
+    }
+    
+    @Override
+    public boolean registrar(Estudiante estudiante)throws DAOException{
+        if (estudiante == null) {
+            throw new DAOException("El objeto estudiante no puede ser nulo.");
+        }
+
+        String matriculaLimpia = estudiante.getMatricula() != null ? estudiante.getMatricula().trim() : "";
+
+        if (buscarPorMatricula(matriculaLimpia)) {
+            throw new DAOException("Ya existe un estudiante registrado con la matrícula: " + matriculaLimpia);
+        }
+
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_INSERTAR_ESTUDIANTE)) {
+            sentenciaPreparada.setString(1, matriculaLimpia);
+            sentenciaPreparada.setString(2, estudiante.getNombre());
+            sentenciaPreparada.setString(3, estudiante.getApellidos());
+
+            int filasInsertadas = sentenciaPreparada.executeUpdate();
+            return filasInsertadas > 0;
+
+        } catch (SQLException excepcion) {
+            if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
+                throw new DAOException("Registro duplicado o violación de integridad al registrar estudiante: " + matriculaLimpia, excepcion);
+            }
+            throw new DAOException("Error al registrar el estudiante en la base de datos.", excepcion);
+        }
+    }
+}

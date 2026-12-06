@@ -11,12 +11,14 @@ package modelo.pojo;
 public class Area {
     private Integer idArea;
     private String nombre;
+    private String descripcion;
 
     public Area() {
     }
 
-    public Area(Integer idArea, String nombre) {
+    public Area(Integer idArea, String nombre, String descricpion) {
         this.idArea = idArea;
         this.nombre = nombre;
+        this.descripcion = descripcion;
     }
 }

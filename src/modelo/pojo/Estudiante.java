@@ -13,15 +13,15 @@ public class Estudiante {
     private String nombre;
     private String apellidos;
     private Integer idTutor;
+    private Integer idArea;
 
     public Estudiante() {
     }
 
-    public Estudiante(String matricula, String nombre, String apellidos, Integer idTutor) {
+    public Estudiante(String matricula, String nombre, String apellidos) {
         this.matricula = matricula;
         this.nombre = nombre;
         this.apellidos = apellidos;
-        this.idTutor = idTutor;
     }
 
     public String getMatricula() {
