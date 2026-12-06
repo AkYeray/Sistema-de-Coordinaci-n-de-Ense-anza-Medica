@@ -10,8 +10,10 @@ import modelo.pojo.Estudiante;
 import utilidades.ValidadorCampos;
 
 /**
- *
- * @author akyer
+ *  Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: clase intermedia de la clase EstudianteDAO y su determinados 
+ *  Controllers
  */
 public class ServicioEstudiante {
     private static final int LONGITUD_MAXIMA_MATRICULA = 20;
@@ -45,5 +47,12 @@ public class ServicioEstudiante {
         }
 
         return accesoDatosEstudiante.registrar(estudiante);
+    }
+    
+    public Estudiante consultarEstudiantePorMatricula(String matricula) throws DAOException {
+        String matriculaNormalizada = ValidadorCampos.normalizarTexto(matricula);
+        ValidadorCampos.exigirTextoRequeridoConLimite(matriculaNormalizada, LONGITUD_MAXIMA_MATRICULA, "matrícula");
+
+        return accesoDatosEstudiante.obtenerEstudiantePorMatricula(matriculaNormalizada);
     }
 }

@@ -9,8 +9,9 @@ import java.util.List;
 import modelo.pojo.Estudiante;
 
 /**
- *
- * @author akyer
+ *  Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: Interfaz para los contratos utilziados en el EstudianteDAO
  */
 public interface IEstudianteDAO {
 
@@ -18,5 +19,6 @@ public interface IEstudianteDAO {
 
     boolean buscarPorMatricula(String matricula) throws DAOException;
 
+    Estudiante obtenerEstudiantePorMatricula(String matricula) throws DAOException;
 }
 

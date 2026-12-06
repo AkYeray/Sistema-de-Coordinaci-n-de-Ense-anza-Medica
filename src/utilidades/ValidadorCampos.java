@@ -5,8 +5,10 @@
 package utilidades;
 
 /**
- *
- * @author akyer
+ *  Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: Clase con metodos recicables para la validacion de campos en 
+ *  paquetes de servicios
  */
 public class ValidadorCampos {
     

@@ -25,6 +25,9 @@ public class EstudianteDAO implements IEstudianteDAO{
     private static final String CONSULTA_INSERTAR_ESTUDIANTE =
             "INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES (?, ?, ?)";
     
+    private static final String CONSULTA_BUSCAR_POR_MATRICULA =
+            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante WHERE matricula = ?";
+    
     private final Connection conexion;
 
     public EstudianteDAO(Connection conexion) {
@@ -72,6 +75,36 @@ public class EstudianteDAO implements IEstudianteDAO{
                 throw new DAOException("Registro duplicado o violación de integridad al registrar estudiante: " + matriculaLimpia, excepcion);
             }
             throw new DAOException("Error al registrar el estudiante en la base de datos.", excepcion);
+        }
+    }
+    @Override
+    public Estudiante obtenerEstudiantePorMatricula(String matricula) throws DAOException {
+        String matriculaLimpia = matricula != null ? matricula.trim() : "";
+        if (matriculaLimpia.isEmpty()) {
+            throw new DAOException("La matrícula no puede estar vacía para consultar.");
+        }
+
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_BUSCAR_POR_MATRICULA)) {
+            sentenciaPreparada.setString(1, matriculaLimpia);
+
+            try (ResultSet resultado = sentenciaPreparada.executeQuery()) {
+                if (resultado.next()) {
+                    Estudiante estudianteEncontrado = new Estudiante();
+                    estudianteEncontrado.setMatricula(resultado.getString("matricula"));
+                    estudianteEncontrado.setNombre(resultado.getString("nombre"));
+                    estudianteEncontrado.setApellidos(resultado.getString("apellidos"));
+
+                    int identificadorTutor = resultado.getInt("id_tutor");
+                    if (!resultado.wasNull()) {
+                        estudianteEncontrado.setIdTutor(identificadorTutor);
+                    }
+
+                    return estudianteEncontrado;
+                }
+                return null;
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al consultar el estudiante con matrícula: " + matriculaLimpia, excepcion);
         }
     }
 }

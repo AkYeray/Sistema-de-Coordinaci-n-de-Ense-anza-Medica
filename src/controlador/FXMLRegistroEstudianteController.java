@@ -5,8 +5,9 @@
 package controlador;
 
 /**
- *
- * @author akyer
+ *  Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: Controlador De la vista del CU-RegistrarEstudiante
  */
 import excepciones.DAOException;
 import javafx.fxml.FXML;
