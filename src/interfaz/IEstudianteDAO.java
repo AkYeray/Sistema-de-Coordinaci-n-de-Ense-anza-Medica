@@ -19,6 +19,9 @@ public interface IEstudianteDAO {
 
     boolean buscarPorMatricula(String matricula) throws DAOException;
 
-    Estudiante obtenerEstudiantePorMatricula(String matricula) throws DAOException;
+    Estudiante obtenerEstudiantePorMatricula(String matricula) 
+            throws DAOException;
+    
+    boolean actualizar(Estudiante estudiante) throws DAOException;
 }
 

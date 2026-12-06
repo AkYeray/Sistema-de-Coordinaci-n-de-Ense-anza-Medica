@@ -55,4 +55,22 @@ public class ServicioEstudiante {
 
         return accesoDatosEstudiante.obtenerEstudiantePorMatricula(matriculaNormalizada);
     }
+    
+    public boolean actualizarEstudiante(Estudiante estudiante) throws DAOException {
+        ValidadorCampos.exigirObjetoNoNulo(estudiante, "estudiante");
+
+        String matriculaNormalizada = ValidadorCampos.normalizarTexto(estudiante.getMatricula());
+        String nombreNormalizado = ValidadorCampos.normalizarTexto(estudiante.getNombre());
+        String apellidosNormalizados = ValidadorCampos.normalizarTexto(estudiante.getApellidos());
+
+        ValidadorCampos.exigirTextoRequeridoConLimite(matriculaNormalizada, LONGITUD_MAXIMA_MATRICULA, "matrícula");
+        ValidadorCampos.exigirTextoRequeridoConLimite(nombreNormalizado, LONGITUD_MAXIMA_NOMBRE, "nombre");
+        ValidadorCampos.exigirTextoRequeridoConLimite(apellidosNormalizados, LONGITUD_MAXIMA_APELLIDOS, "apellidos");
+
+        estudiante.setMatricula(matriculaNormalizada);
+        estudiante.setNombre(nombreNormalizado);
+        estudiante.setApellidos(apellidosNormalizados);
+
+        return accesoDatosEstudiante.actualizar(estudiante);
+    }
 }

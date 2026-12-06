@@ -14,8 +14,11 @@ import java.sql.Types;
 import modelo.pojo.Estudiante;
 
 /**
- *
- * @author akyer
+ *  Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: clase que integra las consultas a la base de datos de
+ *  Estudiante
+ *  
  */
 public class EstudianteDAO implements IEstudianteDAO{
     
@@ -27,6 +30,9 @@ public class EstudianteDAO implements IEstudianteDAO{
     
     private static final String CONSULTA_BUSCAR_POR_MATRICULA =
             "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante WHERE matricula = ?";
+    
+    private static final String CONSULTA_ACTUALIZAR_ESTUDIANTE =
+            "UPDATE Estudiante SET nombre = ?, apellidos = ? WHERE matricula = ?";
     
     private final Connection conexion;
 
@@ -105,6 +111,26 @@ public class EstudianteDAO implements IEstudianteDAO{
             }
         } catch (SQLException excepcion) {
             throw new DAOException("Error al consultar el estudiante con matrícula: " + matriculaLimpia, excepcion);
+        }
+    }
+    
+    public boolean actualizar(Estudiante estudiante) throws DAOException {
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_ACTUALIZAR_ESTUDIANTE)) {
+            sentenciaPreparada.setString(1, estudiante.getNombre());
+            sentenciaPreparada.setString(2, estudiante.getApellidos());
+            sentenciaPreparada.setString(3, estudiante.getMatricula());
+
+            int filasActualizadas = sentenciaPreparada.executeUpdate();
+            return filasActualizadas > 0;
+
+        } catch (SQLException excepcion) {
+            if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
+                throw new DAOException(
+                        "No se pudo actualizar el estudiante: verifique que el identificador del tutor exista o los datos sean válidos.",
+                        excepcion
+                );
+            }
+            throw new DAOException("Error al actualizar el estudiante en la base de datos.", excepcion);
         }
     }
 }
