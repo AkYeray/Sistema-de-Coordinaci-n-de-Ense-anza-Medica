@@ -17,6 +17,9 @@ public interface IEstudianteDAO {
     boolean actualizar(Estudiante estudiante) throws DAOException;
     
     List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException;
+
+    List<Estudiante> buscarPorMatriculaONombre(String criterio)
+            throws DAOException;
     
     boolean asignarArea(String matricula, int identificadorArea)
             throws DAOException;

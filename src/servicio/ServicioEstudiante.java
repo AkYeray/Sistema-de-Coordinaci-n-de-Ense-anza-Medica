@@ -102,6 +102,15 @@ public class ServicioEstudiante {
         return accesoDatosEstudiante.actualizar(estudiante);
     }
 
+    public List<Estudiante> buscarEstudiantes(String criterio) throws DAOException {
+        if (ValidadorCampos.estaVacio(criterio)) {
+            throw new IllegalArgumentException(
+                    "Escribe la matrícula o el nombre del estudiante a buscar.");
+        }
+        return accesoDatosEstudiante.buscarPorMatriculaONombre(
+                ValidadorCampos.normalizarTexto(criterio));
+    }
+
     public List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException {
         return accesoDatosEstudiante.obtenerTodosLosEstudiantes();
     }

@@ -2,17 +2,22 @@ package controlador;
 
 import excepciones.DAOException;
 import java.io.IOException;
-import java.net.URL;
-import java.util.ResourceBundle;
+import java.util.List;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.RadioButton;
+import javafx.scene.control.TableCell;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import modelo.pojo.Estudiante;
@@ -25,24 +30,32 @@ public class FXMLConsultarEstudianteController {
 
     private static final String MENSAJE_ERROR_CONEXION =
             "Problemas en la conexión a la base de datos, intentar más tarde";
+    private static final String SIN_TUTOR = "Sin tutor asignado";
+    private static final String SIN_AREA = "Sin área asignada";
 
     @FXML
-    private TextField campoMatriculaBusqueda;
+    private TextField txtBusqueda;
 
     @FXML
-    private Label etiquetaMatricula;
+    private TableView<Estudiante> tblEstudiantes;
 
     @FXML
-    private Label etiquetaNombre;
+    private TableColumn<Estudiante, Void> colSeleccion;
 
     @FXML
-    private Label etiquetaApellidos;
+    private TableColumn<Estudiante, String> colMatricula;
 
     @FXML
-    private Label etiquetaTutor;
+    private TableColumn<Estudiante, String> colNombre;
 
     @FXML
-    private Label etiquetaArea;
+    private TableColumn<Estudiante, String> colApellidos;
+
+    @FXML
+    private TableColumn<Estudiante, String> colTutor;
+
+    @FXML
+    private TableColumn<Estudiante, String> colArea;
 
     @FXML
     private Button botonActualizar;
@@ -56,7 +69,7 @@ public class FXMLConsultarEstudianteController {
     private ServicioEstudiante servicioEstudiante;
     private ServicioArea servicioArea;
     private ServicioPersonal servicioPersonal;
-    private Estudiante estudianteConsultado;
+    private String criterioBusqueda;
 
     public void configurarServicio(ServicioEstudiante servicioEstudiante) {
         this.servicioEstudiante = servicioEstudiante;
@@ -77,37 +90,44 @@ public class FXMLConsultarEstudianteController {
 
     @FXML
     private void initialize() {
-        establecerEstadoAcciones(false);
-        limpiarResultadoConsulta();
+        colMatricula.setCellValueFactory(new PropertyValueFactory<>("matricula"));
+        colNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+        colApellidos.setCellValueFactory(new PropertyValueFactory<>("apellidos"));
+        colTutor.setCellValueFactory(celda -> new SimpleStringProperty(
+                celda.getValue().getNombreTutor() != null
+                        ? celda.getValue().getNombreTutor() : SIN_TUTOR));
+        colArea.setCellValueFactory(celda -> new SimpleStringProperty(
+                celda.getValue().getNombreArea() != null
+                        ? celda.getValue().getNombreArea() : SIN_AREA));
+        configurarColumnaSeleccion();
+        tblEstudiantes.setPlaceholder(new Label("Busca un estudiante por su matrícula o nombre"));
+        tblEstudiantes.getSelectionModel().selectedItemProperty().addListener(
+                (propiedad, anterior, actual) -> establecerEstadoAcciones(actual));
+        establecerEstadoAcciones(null);
     }
 
     @FXML
-    private void consultarEstudiante() {
+    private void buscarEstudiantes() {
         try {
-            Estudiante encontrado = servicioEstudiante.consultarEstudiantePorMatricula(campoMatriculaBusqueda.getText());
-            if (encontrado != null) {
-                estudianteConsultado = encontrado;
-                mostrarDatosEstudiante(encontrado);
-                establecerEstadoAcciones(true);
-            } else {
-                estudianteConsultado = null;
-                limpiarResultadoConsulta();
-                establecerEstadoAcciones(false);
+            List<Estudiante> estudiantesEncontrados = servicioEstudiante.buscarEstudiantes(txtBusqueda.getText());
+            criterioBusqueda = txtBusqueda.getText();
+            tblEstudiantes.setItems(FXCollections.observableArrayList(estudiantesEncontrados));
+            if (estudiantesEncontrados.isEmpty()) {
                 Utilidades.mostrarAlertaSimple(
                         "Sin resultados",
-                        "No se encontró ningún estudiante con esa matrícula.",
-                        Alert.AlertType.WARNING
+                        "No se encontraron estudiantes",
+                        Alert.AlertType.INFORMATION
                 );
             }
         } catch (IllegalArgumentException excepcionValidacion) {
             Utilidades.mostrarAlertaSimple(
-                    "Matrícula inválida",
+                    "Dato requerido",
                     excepcionValidacion.getMessage(),
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error al consultar",
+                    "Error de conexión",
                     MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
@@ -116,12 +136,8 @@ public class FXMLConsultarEstudianteController {
 
     @FXML
     private void abrirActualizarEstudiante() {
-        if (estudianteConsultado == null) {
-            Utilidades.mostrarAlertaSimple(
-                    "Consulta requerida",
-                    "Primero debes consultar un estudiante válido para poder actualizarlo.",
-                    Alert.AlertType.WARNING
-            );
+        Estudiante estudianteSeleccionado = obtenerEstudianteSeleccionado();
+        if (estudianteSeleccionado == null) {
             return;
         }
 
@@ -131,7 +147,7 @@ public class FXMLConsultarEstudianteController {
 
             FXMLActualizarEstudianteController controladorActualizacion = cargadorVista.getController();
             controladorActualizacion.configurarServicio(servicioEstudiante);
-            controladorActualizacion.cargarEstudiante(estudianteConsultado);
+            controladorActualizacion.cargarEstudiante(estudianteSeleccionado);
 
             Stage escenarioActualizacion = new Stage();
             escenarioActualizacion.setTitle("Actualizar Estudiante");
@@ -139,7 +155,7 @@ public class FXMLConsultarEstudianteController {
             escenarioActualizacion.initModality(Modality.APPLICATION_MODAL);
             escenarioActualizacion.showAndWait();
 
-            refrescarEstudianteConsultado();
+            recargarBusqueda(estudianteSeleccionado.getMatricula());
 
         } catch (IOException excepcionCargaVista) {
             Utilidades.mostrarAlertaSimple(
@@ -147,23 +163,13 @@ public class FXMLConsultarEstudianteController {
                     "No se pudo abrir la ventana de actualización de estudiante.",
                     Alert.AlertType.ERROR
             );
-        } catch (DAOException excepcionAccesoDatos) {
-            Utilidades.mostrarAlertaSimple(
-                    "Error al actualizar vista",
-                    MENSAJE_ERROR_CONEXION,
-                    Alert.AlertType.ERROR
-            );
         }
     }
 
     @FXML
     private void abrirVentanaAsignarArea() {
-        if (estudianteConsultado == null) {
-            Utilidades.mostrarAlertaSimple(
-                    "Sin estudiante seleccionado",
-                    "Primero consulta un estudiante antes de asignarle un área.",
-                    Alert.AlertType.WARNING
-            );
+        Estudiante estudianteSeleccionado = obtenerEstudianteSeleccionado();
+        if (estudianteSeleccionado == null) {
             return;
         }
 
@@ -181,7 +187,7 @@ public class FXMLConsultarEstudianteController {
             Parent raizVista = cargadorVista.load();
 
             FXMLAsignarAreaController controladorAsignarArea = cargadorVista.getController();
-            controladorAsignarArea.configurarDatos(estudianteConsultado, servicioEstudiante, servicioArea);
+            controladorAsignarArea.configurarDatos(estudianteSeleccionado, servicioEstudiante, servicioArea);
 
             Stage ventanaModal = new Stage();
             ventanaModal.setTitle("Asignar Área a Estudiante");
@@ -189,7 +195,7 @@ public class FXMLConsultarEstudianteController {
             ventanaModal.setScene(new Scene(raizVista));
             ventanaModal.showAndWait();
 
-            refrescarEstudianteConsultado();
+            recargarBusqueda(estudianteSeleccionado.getMatricula());
 
         } catch (IOException excepcionCargaVista) {
             Utilidades.mostrarAlertaSimple(
@@ -197,18 +203,13 @@ public class FXMLConsultarEstudianteController {
                     "No fue posible abrir la ventana de asignar área.",
                     Alert.AlertType.ERROR
             );
-        } catch (DAOException excepcionAccesoDatos) {
-            Utilidades.mostrarAlertaSimple(
-                    "Error al actualizar vista",
-                    MENSAJE_ERROR_CONEXION,
-                    Alert.AlertType.ERROR
-            );
         }
     }
 
     @FXML
     private void abrirVentanaAsignarTutor() {
-        if (estudianteConsultado == null || servicioPersonal == null) {
+        Estudiante estudianteSeleccionado = obtenerEstudianteSeleccionado();
+        if (estudianteSeleccionado == null || servicioPersonal == null) {
             return;
         }
 
@@ -217,7 +218,7 @@ public class FXMLConsultarEstudianteController {
             Parent raizVista = cargadorVista.load();
 
             FXMLAsignarTutorController controladorAsignarTutor = cargadorVista.getController();
-            controladorAsignarTutor.configurarDatos(estudianteConsultado, servicioEstudiante, servicioPersonal);
+            controladorAsignarTutor.configurarDatos(estudianteSeleccionado, servicioEstudiante, servicioPersonal);
 
             Stage ventanaModal = new Stage();
             ventanaModal.setTitle("Asignar Tutor a Estudiante");
@@ -225,8 +226,7 @@ public class FXMLConsultarEstudianteController {
             ventanaModal.setScene(new Scene(raizVista));
             ventanaModal.showAndWait();
 
-            refrescarEstudianteConsultado();
-            establecerEstadoAcciones(estudianteConsultado != null);
+            recargarBusqueda(estudianteSeleccionado.getMatricula());
 
         } catch (IOException excepcionCargaVista) {
             Utilidades.mostrarAlertaSimple(
@@ -234,62 +234,70 @@ public class FXMLConsultarEstudianteController {
                     "No fue posible abrir la ventana de asignar tutor.",
                     Alert.AlertType.ERROR
             );
+        }
+    }
+
+    private Estudiante obtenerEstudianteSeleccionado() {
+        Estudiante estudianteSeleccionado = tblEstudiantes.getSelectionModel().getSelectedItem();
+        if (estudianteSeleccionado == null) {
+            Utilidades.mostrarAlertaSimple(
+                    "Selección requerida",
+                    "Selecciona un estudiante de la tabla.",
+                    Alert.AlertType.WARNING
+            );
+        }
+        return estudianteSeleccionado;
+    }
+
+    private void recargarBusqueda(String matriculaSeleccionada) {
+        try {
+            List<Estudiante> estudiantesEncontrados = servicioEstudiante.buscarEstudiantes(criterioBusqueda);
+            tblEstudiantes.setItems(FXCollections.observableArrayList(estudiantesEncontrados));
+            for (Estudiante estudiante : estudiantesEncontrados) {
+                if (estudiante.getMatricula().equals(matriculaSeleccionada)) {
+                    tblEstudiantes.getSelectionModel().select(estudiante);
+                    break;
+                }
+            }
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error al actualizar vista",
+                    "Error de conexión",
                     MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
     }
 
-    private void refrescarEstudianteConsultado() throws DAOException {
-        if (estudianteConsultado != null) {
-            estudianteConsultado = servicioEstudiante.consultarEstudiantePorMatricula(estudianteConsultado.getMatricula());
-            if (estudianteConsultado != null) {
-                mostrarDatosEstudiante(estudianteConsultado);
+    private void configurarColumnaSeleccion() {
+        colSeleccion.setCellFactory(columna -> new TableCell<Estudiante, Void>() {
+            private final RadioButton rbSeleccion = new RadioButton();
+
+            {
+                rbSeleccion.setOnAction(evento -> getTableView()
+                        .getSelectionModel().select(getIndex()));
             }
-        }
+
+            @Override
+            protected void updateItem(Void elemento, boolean vacia) {
+                super.updateItem(elemento, vacia);
+                if (vacia) {
+                    setGraphic(null);
+                } else {
+                    rbSeleccion.setSelected(getTableView()
+                            .getSelectionModel().getSelectedIndex()
+                            == getIndex());
+                    setGraphic(rbSeleccion);
+                }
+            }
+        });
+        tblEstudiantes.getSelectionModel().selectedIndexProperty().addListener(
+                (propiedad, anterior, actual) -> tblEstudiantes.refresh());
     }
 
-    private void establecerEstadoAcciones(boolean habilitar) {
-        if (botonActualizar != null) {
-            botonActualizar.setDisable(!habilitar);
-        }
-        if (botonAsignarArea != null) {
-            botonAsignarArea.setDisable(!habilitar);
-        }
-        if (botonAsignarTutor != null) {
-            boolean tieneTutor = estudianteConsultado != null
-                    && estudianteConsultado.getIdTutor() != null;
-            botonAsignarTutor.setDisable(!habilitar || tieneTutor);
-        }
-    }
-
-    private void mostrarDatosEstudiante(Estudiante estudiante) {
-        etiquetaMatricula.setText(estudiante.getMatricula());
-        etiquetaNombre.setText(estudiante.getNombre());
-        etiquetaApellidos.setText(estudiante.getApellidos());
-        etiquetaTutor.setText(
-                estudiante.getIdTutor() != null ? String.valueOf(estudiante.getIdTutor()) : "Sin tutor asignado"
-        );
-        if (etiquetaArea != null) {
-            etiquetaArea.setText(
-                    estudiante.getIdArea() != null
-                            ? "Área #" + estudiante.getIdArea()
-                            : "Sin área asignada"
-            );
-        }
-    }
-
-    private void limpiarResultadoConsulta() {
-        etiquetaMatricula.setText("-");
-        etiquetaNombre.setText("-");
-        etiquetaApellidos.setText("-");
-        etiquetaTutor.setText("-");
-        if (etiquetaArea != null) {
-            etiquetaArea.setText("-");
-        }
+    private void establecerEstadoAcciones(Estudiante estudianteSeleccionado) {
+        boolean sinSeleccion = estudianteSeleccionado == null;
+        botonActualizar.setDisable(sinSeleccion);
+        botonAsignarArea.setDisable(sinSeleccion);
+        botonAsignarTutor.setDisable(sinSeleccion || estudianteSeleccionado.getIdTutor() != null);
     }
 }
-    

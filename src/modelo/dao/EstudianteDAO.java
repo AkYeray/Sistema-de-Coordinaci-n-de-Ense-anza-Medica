@@ -35,6 +35,17 @@ public class EstudianteDAO implements IEstudianteDAO{
             "SELECT matricula, nombre, apellidos, id_tutor, idArea FROM Estudiante "
             + "ORDER BY apellidos, nombre";
     
+    private static final String CONSULTA_BUSCAR_ESTUDIANTES =
+            "SELECT e.matricula, e.nombre, e.apellidos, e.id_tutor, e.idArea, "
+            + "CONCAT(p.nombre, ' ', p.apellidos) AS nombreTutor, "
+            + "a.nombre AS nombreArea "
+            + "FROM Estudiante e "
+            + "LEFT JOIN Personal p ON p.id_tutor = e.id_tutor "
+            + "LEFT JOIN Area a ON a.idArea = e.idArea "
+            + "WHERE e.matricula LIKE ? "
+            + "OR CONCAT(e.nombre, ' ', e.apellidos) LIKE ? "
+            + "ORDER BY e.apellidos, e.nombre";
+
     private static final String CONSULTA_ASIGNAR_AREA_ESTUDIANTE =
         "UPDATE Estudiante SET idArea = ? WHERE matricula = ?";
 
@@ -191,6 +202,23 @@ public class EstudianteDAO implements IEstudianteDAO{
     }
     
     @Override
+    public List<Estudiante> buscarPorMatriculaONombre(String criterio) throws DAOException {
+        List<Estudiante> estudiantesEncontrados = new ArrayList<>();
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_BUSCAR_ESTUDIANTES)) {
+            sentenciaPreparada.setString(1, "%" + criterio + "%");
+            sentenciaPreparada.setString(2, "%" + criterio + "%");
+            try (ResultSet resultado = sentenciaPreparada.executeQuery()) {
+                while (resultado.next()) {
+                    estudiantesEncontrados.add(convertirEstudianteConNombres(resultado));
+                }
+            }
+            return estudiantesEncontrados;
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al buscar estudiantes.", excepcion);
+        }
+    }
+
+    @Override
     public boolean asignarArea(String matriculaEstudiante, int identificadorArea) throws DAOException {
         try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_ASIGNAR_AREA_ESTUDIANTE)) {
             sentenciaPreparada.setInt(1, identificadorArea);
@@ -222,6 +250,20 @@ public class EstudianteDAO implements IEstudianteDAO{
         } catch (SQLException excepcion) {
             throw new DAOException("Error al asignar el tutor al estudiante en la base de datos.", excepcion);
         }
+    }
+
+    private Estudiante convertirEstudianteConNombres(ResultSet resultado) throws SQLException {
+        Estudiante estudiante = new Estudiante();
+        estudiante.setMatricula(resultado.getString("matricula"));
+        estudiante.setNombre(resultado.getString("nombre"));
+        estudiante.setApellidos(resultado.getString("apellidos"));
+        int identificadorTutor = resultado.getInt("id_tutor");
+        estudiante.setIdTutor(resultado.wasNull() ? null : identificadorTutor);
+        int identificadorArea = resultado.getInt("idArea");
+        estudiante.setIdArea(resultado.wasNull() ? null : identificadorArea);
+        estudiante.setNombreTutor(resultado.getString("nombreTutor"));
+        estudiante.setNombreArea(resultado.getString("nombreArea"));
+        return estudiante;
     }
 
     private void insertarUsuario(String matricula, String contrasenaCifrada)

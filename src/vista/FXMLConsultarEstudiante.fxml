@@ -3,57 +3,70 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox xmlns="http://javafx.com/javafx/8"
+<VBox prefHeight="480.0" prefWidth="760.0" spacing="10.0"
+      xmlns="http://javafx.com/javafx/8"
       xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="controlador.FXMLConsultarEstudianteController"
-      spacing="16">
-
+      fx:controller="controlador.FXMLConsultarEstudianteController">
     <padding>
-        <Insets top="24" right="28" bottom="24" left="28"/>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
     </padding>
-
-    <Label text="Consulta de Estudiante"/>
-
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <Label text="Matrícula:"/>
-        <TextField fx:id="campoMatriculaBusqueda"
-                   promptText="Ingresa matrícula"
-                   HBox.hgrow="ALWAYS"/>
-        <Button text="Buscar" onAction="#consultarEstudiante" defaultButton="true"/>
-    </HBox>
-
-    <GridPane hgap="12" vgap="10">
-        <columnConstraints>
-            <ColumnConstraints minWidth="120" prefWidth="140"/>
-            <ColumnConstraints hgrow="ALWAYS" prefWidth="240"/>
-        </columnConstraints>
-
-        <Label text="Matrícula:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaMatricula" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-
-        <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
-
-        <Label text="Apellidos:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaApellidos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
-
-        <Label text="Tutor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaTutor" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
-
-        <Label text="Área:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaArea" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
-    </GridPane>
-
-    <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button fx:id="botonActualizar" text="Actualizar" onAction="#abrirActualizarEstudiante"/>
-        <Button fx:id="botonAsignarArea" text="Asignar área" onAction="#abrirVentanaAsignarArea"/>
-        <Button fx:id="botonAsignarTutor" text="Asignar tutor" onAction="#abrirVentanaAsignarTutor"/>
-    </HBox>
-
+    <children>
+        <Label text="Consultar estudiante">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        <Label text="Buscar estudiante por matrícula o nombre:">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Label>
+        <HBox spacing="10.0">
+            <children>
+                <TextField fx:id="txtBusqueda" onAction="#buscarEstudiantes"
+                           promptText="Ej. S22013001, Andrea, Ruiz..."
+                           HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnBuscar" onAction="#buscarEstudiantes"
+                        text="Buscar" />
+            </children>
+        </HBox>
+        <Label text="Estudiantes encontrados (seleccione uno):">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Label>
+        <TableView fx:id="tblEstudiantes" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colSeleccion" prefWidth="45.0"
+                             sortable="false" text="Sel" />
+                <TableColumn fx:id="colMatricula" prefWidth="100.0"
+                             text="Matrícula" />
+                <TableColumn fx:id="colNombre" prefWidth="110.0"
+                             text="Nombre" />
+                <TableColumn fx:id="colApellidos" prefWidth="140.0"
+                             text="Apellidos" />
+                <TableColumn fx:id="colTutor" prefWidth="160.0"
+                             text="Tutor" />
+                <TableColumn fx:id="colArea" prefWidth="150.0"
+                             text="Área" />
+            </columns>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="botonActualizar" onAction="#abrirActualizarEstudiante"
+                        text="Actualizar" />
+                <Button fx:id="botonAsignarArea" onAction="#abrirVentanaAsignarArea"
+                        text="Asignar área" />
+                <Button fx:id="botonAsignarTutor" onAction="#abrirVentanaAsignarTutor"
+                        text="Asignar tutor" />
+            </children>
+        </HBox>
+    </children>
 </VBox>

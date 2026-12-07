@@ -6,6 +6,8 @@ public class Estudiante {
     private String apellidos;
     private Integer idTutor;
     private Integer idArea;
+    private String nombreTutor;
+    private String nombreArea;
 
     public Estudiante() {
     }
@@ -54,6 +56,22 @@ public class Estudiante {
 
     public void setIdArea(Integer idArea) {
         this.idArea = idArea;
+    }
+
+    public String getNombreTutor() {
+        return nombreTutor;
+    }
+
+    public void setNombreTutor(String nombreTutor) {
+        this.nombreTutor = nombreTutor;
+    }
+
+    public String getNombreArea() {
+        return nombreArea;
+    }
+
+    public void setNombreArea(String nombreArea) {
+        this.nombreArea = nombreArea;
     }
     
     
