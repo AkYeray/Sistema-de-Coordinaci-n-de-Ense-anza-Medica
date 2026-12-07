@@ -16,6 +16,7 @@ import utilidades.ValidadorCampos;
  *  Controllers
  */
 public class ServicioCurso {
+    private static final int VALOR_MINIMO_NRC = 1;
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_DESCRIPCION = 255;
 
@@ -29,6 +30,10 @@ public class ServicioCurso {
     public boolean registrarCurso(Curso curso) throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(curso, "curso");
 
+        if (curso.getNrc() < VALOR_MINIMO_NRC) {
+            throw new IllegalArgumentException("El NRC del curso debe ser un número entero positivo.");
+        }
+
         String nombreNormalizado = ValidadorCampos.normalizarTexto(curso.getNombre());
         String descripcionNormalizada = ValidadorCampos.normalizarTexto(curso.getDescripcion());
 
@@ -39,5 +44,6 @@ public class ServicioCurso {
         curso.setDescripcion(descripcionNormalizada.isEmpty() ? null : descripcionNormalizada);
 
         return accesoDatosCurso.registrar(curso);
+
     }
 }

@@ -23,7 +23,7 @@ import modelo.pojo.Curso;
 public class CursoDAO implements ICursoDAO{
 
     private static final String CONSULTA_INSERTAR_CURSO =
-            "INSERT INTO Curso (nombre, descripcion) VALUES (?, ?)";
+            "INSERT INTO Curso (nrc, nombre, descripcion) VALUES (?, ?, ?)";
 
     private final Connection conexion;
 
@@ -34,12 +34,13 @@ public class CursoDAO implements ICursoDAO{
     @Override
     public boolean registrar(Curso curso) throws DAOException {
         try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_INSERTAR_CURSO)) {
-            sentenciaPreparada.setString(1, curso.getNombre());
+            sentenciaPreparada.setInt(1, curso.getNrc());
+            sentenciaPreparada.setString(2, curso.getNombre());
 
             if (curso.getDescripcion() != null && !curso.getDescripcion().isEmpty()) {
-                sentenciaPreparada.setString(2, curso.getDescripcion());
+                sentenciaPreparada.setString(3, curso.getDescripcion());
             } else {
-                sentenciaPreparada.setNull(2, Types.VARCHAR);
+                sentenciaPreparada.setNull(3, Types.VARCHAR);
             }
 
             int filasInsertadas = sentenciaPreparada.executeUpdate();
@@ -48,7 +49,7 @@ public class CursoDAO implements ICursoDAO{
         } catch (SQLException excepcion) {
             if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
                 throw new DAOException(
-                        "Ya existe un curso duplicado o se violó una restricción de integridad.",
+                        "Ya existe un curso registrado con ese NRC o se violó una restricción de integridad.",
                         excepcion
                 );
             }

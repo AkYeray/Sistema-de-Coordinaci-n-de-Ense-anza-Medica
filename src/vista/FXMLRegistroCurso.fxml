@@ -27,18 +27,24 @@
             <ColumnConstraints hgrow="ALWAYS" prefWidth="240"/>
         </columnConstraints>
 
-        <Label text="Nombre:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <TextField fx:id="campoNombreCurso"
-                   promptText="Nombre del curso"
+        <Label text="NRC:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="campoNumeroRegistroCurso"
+                   promptText="Ej. 12345"
                    GridPane.rowIndex="0"
                    GridPane.columnIndex="1"/>
 
-        <Label text="Descripción:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="campoNombreCurso"
+                   promptText="Nombre del curso"
+                   GridPane.rowIndex="1"
+                   GridPane.columnIndex="1"/>
+
+        <Label text="Descripción:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
         <TextArea fx:id="areaDescripcionCurso"
                   promptText="Descripción opcional del curso"
                   prefRowCount="3"
                   wrapText="true"
-                  GridPane.rowIndex="1"
+                  GridPane.rowIndex="2"
                   GridPane.columnIndex="1"/>
     </GridPane>
 

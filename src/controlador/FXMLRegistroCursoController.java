@@ -12,6 +12,7 @@ import javafx.scene.control.TextField;
 import modelo.pojo.Curso;
 import servicio.ServicioCurso;
 import utilidades.Utilidades;
+import utilidades.ValidadorCampos;
  
 /**
  *  Autor: Jhonatan Yeray Hernandez RIvera
@@ -20,6 +21,9 @@ import utilidades.Utilidades;
  */
 
 public class FXMLRegistroCursoController {
+
+    @FXML
+    private TextField campoNumeroRegistroCurso;
 
     @FXML
     private TextField campoNombreCurso;
@@ -35,11 +39,24 @@ public class FXMLRegistroCursoController {
 
     @FXML
     private void registrarCurso() {
-        Curso nuevoCurso = new Curso();
-        nuevoCurso.setNombre(campoNombreCurso.getText());
-        nuevoCurso.setDescripcion(areaDescripcionCurso.getText());
+        String textoNumeroRegistro = ValidadorCampos.normalizarTexto(campoNumeroRegistroCurso.getText());
+        if (textoNumeroRegistro.isEmpty()) {
+            Utilidades.mostrarAlertaSimple(
+                    "Campo obligatorio",
+                    "El campo 'NRC' es obligatorio.",
+                    Alert.AlertType.WARNING
+            );
+            return;
+        }
 
         try {
+            int numeroRegistroCurso = Integer.parseInt(textoNumeroRegistro);
+
+            Curso nuevoCurso = new Curso();
+            nuevoCurso.setNrc(numeroRegistroCurso);
+            nuevoCurso.setNombre(campoNombreCurso.getText());
+            nuevoCurso.setDescripcion(areaDescripcionCurso.getText());
+
             boolean registrado = servicioCurso.registrarCurso(nuevoCurso);
             if (registrado) {
                 Utilidades.mostrarAlertaSimple(
@@ -55,6 +72,12 @@ public class FXMLRegistroCursoController {
                         Alert.AlertType.WARNING
                 );
             }
+        } catch (NumberFormatException excepcionFormatoNumero) {
+            Utilidades.mostrarAlertaSimple(
+                    "Dato inválido",
+                    "El NRC debe ser un número entero válido.",
+                    Alert.AlertType.WARNING
+            );
         } catch (IllegalArgumentException excepcionValidacion) {
             Utilidades.mostrarAlertaSimple(
                     "Datos inválidos",
@@ -65,7 +88,7 @@ public class FXMLRegistroCursoController {
             if (esRegistroDuplicado(excepcionAccesoDatos)) {
                 Utilidades.mostrarAlertaSimple(
                         "Curso duplicado",
-                        "Ya existe un curso registrado con esos datos.",
+                        "Ya existe un curso registrado con ese NRC.",
                         Alert.AlertType.WARNING
                 );
             } else {
@@ -88,6 +111,7 @@ public class FXMLRegistroCursoController {
     }
 
     private void limpiarCampos() {
+        campoNumeroRegistroCurso.clear();
         campoNombreCurso.clear();
         areaDescripcionCurso.clear();
     }
