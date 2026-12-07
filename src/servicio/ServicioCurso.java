@@ -8,6 +8,7 @@ import excepciones.DAOException;
 import interfaz.ICursoDAO;
 import java.util.List;
 import modelo.pojo.Curso;
+import modelo.pojo.Horario;
 import utilidades.ValidadorCampos;
 
 /**
@@ -20,6 +21,8 @@ public class ServicioCurso {
     private static final int VALOR_MINIMO_NRC = 1;
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_DESCRIPCION = 255;
+    private static final int DIA_MINIMO = 1;
+    private static final int DIA_MAXIMO = 7;
 
     private final ICursoDAO accesoDatosCurso;
 
@@ -41,13 +44,60 @@ public class ServicioCurso {
         ValidadorCampos.exigirTextoRequeridoConLimite(nombreNormalizado, LONGITUD_MAXIMA_NOMBRE, "nombre del curso");
         ValidadorCampos.exigirLongitudMaxima(descripcionNormalizada, LONGITUD_MAXIMA_DESCRIPCION, "descripción");
 
+        validarHorario(curso.getHorario());
+
         curso.setNombre(nombreNormalizado);
         curso.setDescripcion(descripcionNormalizada.isEmpty() ? null : descripcionNormalizada);
 
         return accesoDatosCurso.registrar(curso);
     }
     
+    private void validarHorario(Horario horario) {
+        ValidadorCampos.exigirObjetoNoNulo(horario, "horario");
+        if (horario.getDia() == null || horario.getDia() < DIA_MINIMO
+                || horario.getDia() > DIA_MAXIMO) {
+            throw new IllegalArgumentException(
+                    "Selecciona el día del horario del curso.");
+        }
+        if (horario.getEntrada() == null || horario.getSalida() == null) {
+            throw new IllegalArgumentException(
+                    "Selecciona la hora de entrada y la hora de salida.");
+        }
+        if (!horario.getSalida().isAfter(horario.getEntrada())) {
+            throw new IllegalArgumentException(
+                    "La hora de salida debe ser posterior a la de entrada.");
+        }
+    }
+
     public List<Curso> obtenerTodosLosCursos() throws DAOException {
         return accesoDatosCurso.obtenerTodosLosCursos();
+    }
+
+    /**
+     * Busca los cursos activos por nombre para darlos de baja.
+     *
+     * @param nombre texto capturado en la búsqueda
+     * @return los cursos activos que coinciden con el nombre
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    public List<Curso> buscarCursosActivos(String nombre)
+            throws DAOException {
+        String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
+        ValidadorCampos.exigirTextoRequeridoConLimite(nombreNormalizado,
+                LONGITUD_MAXIMA_NOMBRE, "nombre del curso");
+        return accesoDatosCurso.buscarCursosActivosPorNombre(
+                nombreNormalizado);
+    }
+
+    /**
+     * Da de baja el curso; conserva sus inscripciones y constancias.
+     *
+     * @param curso curso seleccionado
+     * @return false si el curso ya no estaba activo
+     * @throws DAOException si no es posible actualizar la base de datos
+     */
+    public boolean darDeBajaCurso(Curso curso) throws DAOException {
+        ValidadorCampos.exigirObjetoNoNulo(curso, "curso");
+        return accesoDatosCurso.darDeBaja(curso.getNrc());
     }
 }

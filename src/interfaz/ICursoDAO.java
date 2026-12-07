@@ -21,4 +21,23 @@ public interface ICursoDAO {
             throws DAOException;
 
     List<Curso> obtenerTodosLosCursos() throws DAOException;
+
+    /**
+     * Busca los cursos activos cuyo nombre contiene el texto indicado.
+     *
+     * @param nombre texto a buscar en el nombre del curso
+     * @return los cursos activos encontrados, con su horario
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    List<Curso> buscarCursosActivosPorNombre(String nombre)
+            throws DAOException;
+
+    /**
+     * Da de baja un curso de forma lógica, conservando su historial.
+     *
+     * @param nrc número de registro del curso
+     * @return false si el curso no existe o ya estaba dado de baja
+     * @throws DAOException si no es posible actualizar la base de datos
+     */
+    boolean darDeBaja(Integer nrc) throws DAOException;
 }

@@ -24,19 +24,19 @@ import modelo.pojo.Asistencia;
 public class AsistenciaDAO implements IAsistenciaDAO {
 
     private static final String CONSULTA_INSERTAR_ASISTENCIA_ENTRADA =
-            "INSERT INTO Asistencia (matricula, nrc, id_area,"
+            "INSERT INTO Asistencia (matricula, nrc, idArea,"
             + " fecha_hora_entrada, fecha_hora_salida) VALUES (?, ?, ?, ?, ?)";
 
     private static final String CONSULTA_VERIFICAR_INSCRIPCION =
             "SELECT nrc FROM Inscripcion WHERE matricula = "
-            + "? ORDER BY fecha_inicio DESC LIMIT 1";
+            + "? ORDER BY fechaInicio DESC LIMIT 1";
     
     private static final String CONSULTA_ACTUALIZAR_SALIDA_ASISTENCIA =
             "UPDATE Asistencia SET fecha_hora_salida = ? WHERE id_asistencia = "
             + "? AND fecha_hora_salida IS NULL";
 
     private static final String CONSULTA_OBTENER_ASISTENCIA_ABIERTA =
-            "SELECT id_asistencia, matricula, nrc, id_area, fecha_hora_entrada, "
+            "SELECT id_asistencia, matricula, nrc, idArea, fecha_hora_entrada, "
             + "fecha_hora_salida "
             + "FROM Asistencia WHERE matricula = ? AND fecha_hora_salida "
             + "IS NULL "
@@ -109,7 +109,7 @@ public class AsistenciaDAO implements IAsistenciaDAO {
                     asistencia.setNumeroRegistroCurso(conjuntoResultados.getInt
                         ("nrc"));
                     asistencia.setIdentificadorArea(conjuntoResultados.getInt
-                        ("id_area"));
+                        ("idArea"));
                     Timestamp entradaSql = conjuntoResultados.getTimestamp
                         ("fecha_hora_entrada");
                     Timestamp salidaSql = conjuntoResultados.getTimestamp

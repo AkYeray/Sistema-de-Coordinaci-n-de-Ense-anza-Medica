@@ -19,7 +19,7 @@ import modelo.pojo.Inscripcion;
 public class InscripcionDAO implements IInscripcionDAO{
 
 private static final String CONSULTA_INSERTAR_INSCRIPCION =
-            "INSERT INTO Inscripcion (matricula, nrc, fecha_inicio, fecha_fin) VALUES (?, ?, ?, ?)";
+            "INSERT INTO Inscripcion (matricula, nrc, fechaInicio, fechaFin) VALUES (?, ?, ?, ?)";
 
     private final Connection conexion;
 

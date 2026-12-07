@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Los botones deshabilitados son casos de uso aún sin implementar -->
+<BorderPane prefHeight="560.0" prefWidth="760.0"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlador.FXMLMenuPersonalController">
+    <top>
+        <VBox spacing="4.0">
+            <padding>
+                <Insets bottom="10.0" left="25.0" right="25.0" top="20.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Coordinación de Enseñanza Médica">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnCerrarSesion" onAction="#cerrarSesion"
+                                text="Cerrar sesión" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblNombre">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label text="Personal" textFill="#555555" />
+                <Separator>
+                    <VBox.margin>
+                        <Insets top="8.0" />
+                    </VBox.margin>
+                </Separator>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <GridPane hgap="25.0" vgap="8.0">
+            <padding>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="5.0" />
+            </padding>
+            <children>
+                <Label text="Estudiantes" GridPane.columnIndex="0"
+                       GridPane.rowIndex="0">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="btnRegistrarEstudiante" maxWidth="Infinity"
+                        onAction="#abrirRegistrarEstudiante"
+                        text="Registrar estudiante"
+                        GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <Button fx:id="btnActualizarEstudiante" maxWidth="Infinity"
+                        onAction="#abrirConsultarEstudiante"
+                        text="Actualizar estudiante"
+                        GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <Button fx:id="btnAsignarArea" maxWidth="Infinity"
+                        onAction="#abrirConsultarEstudiante"
+                        text="Asignar área"
+                        GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <Button fx:id="btnAsignarTutor" disable="true"
+                        maxWidth="Infinity" text="Asignar tutor"
+                        GridPane.columnIndex="0" GridPane.rowIndex="4" />
+
+                <Label text="Cursos" GridPane.columnIndex="1"
+                       GridPane.rowIndex="0">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <Button fx:id="btnRegistrarCurso" maxWidth="Infinity"
+                        onAction="#abrirRegistrarCurso" text="Registrar curso"
+                        GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                <Button fx:id="btnAsignarCurso" maxWidth="Infinity"
+                        onAction="#abrirAsignarCurso" text="Asignar curso"
+                        GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                <Button fx:id="btnDarDeBajaCurso" maxWidth="Infinity"
+                        onAction="#abrirDarDeBajaCurso"
+                        text="Dar de baja curso"
+                        GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                <Button fx:id="btnAsignarCalificaciones" disable="true"
+                        maxWidth="Infinity" text="Asignar calificaciones"
+                        GridPane.columnIndex="1" GridPane.rowIndex="4" />
+
+                <Label text="Guardias" GridPane.columnIndex="0"
+                       GridPane.rowIndex="5">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                    <GridPane.margin>
+                        <Insets top="15.0" />
+                    </GridPane.margin>
+                </Label>
+                <Button fx:id="btnRegistrarGuardia" disable="true"
+                        maxWidth="Infinity" text="Registrar guardia"
+                        GridPane.columnIndex="0" GridPane.rowIndex="6" />
+                <Button fx:id="btnModificarGuardia" disable="true"
+                        maxWidth="Infinity" text="Modificar guardia"
+                        GridPane.columnIndex="0" GridPane.rowIndex="7" />
+
+                <Label text="Personal" GridPane.columnIndex="1"
+                       GridPane.rowIndex="5">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                    <GridPane.margin>
+                        <Insets top="15.0" />
+                    </GridPane.margin>
+                </Label>
+                <Button fx:id="btnRegistrarPersonal" disable="true"
+                        maxWidth="Infinity" text="Registrar personal"
+                        GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                <Button fx:id="btnModificarPersonal" disable="true"
+                        maxWidth="Infinity" text="Modificar personal"
+                        GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            </children>
+            <columnConstraints>
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0" />
+            </columnConstraints>
+        </GridPane>
+    </center>
+</BorderPane>

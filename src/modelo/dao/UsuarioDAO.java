@@ -22,9 +22,9 @@ public class UsuarioDAO implements IUsuarioDAO {
     @Override
     public Usuario buscarPorCredenciales(String username,
             String passwordCifrado) throws DAOException {
-        String consulta = "SELECT idUsuario, username, tipoUsuario, "
-                + "matricula, idTutor FROM Usuario "
-                + "WHERE username = ? AND password = ?";
+        String consulta = "SELECT idUsuario, nombreUsuario, tipoUsuario, "
+                + "matricula, id_tutor FROM Usuario "
+                + "WHERE nombreUsuario = ? AND contrasena = ?";
         try (Connection conexion = ConexionBaseDatos.obtenerConexion();
                 PreparedStatement sentencia =
                         conexion.prepareStatement(consulta)) {
@@ -44,9 +44,12 @@ public class UsuarioDAO implements IUsuarioDAO {
 
     @Override
     public boolean estaActivo(Integer idUsuario) throws DAOException {
-        String consulta = "SELECT COALESCE(p.estatus, TRUE) AS activo "
+        // La cuenta se bloquea si se desactivó o si el personal fue dado
+        // de baja
+        String consulta = "SELECT u.activo AND COALESCE(p.estatus, TRUE) "
+                + "AS activo "
                 + "FROM Usuario u "
-                + "LEFT JOIN Personal p ON p.id_tutor = u.idTutor "
+                + "LEFT JOIN Personal p ON p.id_tutor = u.id_tutor "
                 + "WHERE u.idUsuario = ?";
         try (Connection conexion = ConexionBaseDatos.obtenerConexion();
                 PreparedStatement sentencia =
@@ -64,11 +67,12 @@ public class UsuarioDAO implements IUsuarioDAO {
     public String obtenerNombreCompleto(Integer idUsuario)
             throws DAOException {
         String consulta = "SELECT COALESCE("
-                + "CONCAT(e.nombre, ' ', e.apellidos), p.nombre, u.username) "
+                + "CONCAT(e.nombre, ' ', e.apellidos), p.nombre, "
+                + "u.nombreUsuario) "
                 + "AS nombreCompleto "
                 + "FROM Usuario u "
                 + "LEFT JOIN Estudiante e ON e.matricula = u.matricula "
-                + "LEFT JOIN Personal p ON p.id_tutor = u.idTutor "
+                + "LEFT JOIN Personal p ON p.id_tutor = u.id_tutor "
                 + "WHERE u.idUsuario = ?";
         try (Connection conexion = ConexionBaseDatos.obtenerConexion();
                 PreparedStatement sentencia =
@@ -89,11 +93,11 @@ public class UsuarioDAO implements IUsuarioDAO {
             throws SQLException {
         Usuario usuario = new Usuario();
         usuario.setIdUsuario(resultado.getInt("idUsuario"));
-        usuario.setUsername(resultado.getString("username"));
+        usuario.setUsername(resultado.getString("nombreUsuario"));
         usuario.setTipoUsuario(resultado.getString("tipoUsuario"));
         usuario.setMatricula(resultado.getString("matricula"));
         // getInt devolvería 0 cuando la columna es nula
-        usuario.setIdTutor((Integer) resultado.getObject("idTutor"));
+        usuario.setIdTutor((Integer) resultado.getObject("id_tutor"));
         return usuario;
     }
 }

@@ -5,11 +5,15 @@
 package controlador;
 
 import excepciones.DAOException;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import modelo.pojo.Curso;
+import modelo.pojo.Horario;
 import servicio.ServicioCurso;
 import utilidades.Utilidades;
 import utilidades.ValidadorCampos;
@@ -31,10 +35,36 @@ public class FXMLRegistroCursoController {
     @FXML
     private TextArea areaDescripcionCurso;
 
+    @FXML
+    private ComboBox<String> selectorDia;
+
+    @FXML
+    private ComboBox<LocalTime> selectorHoraEntrada;
+
+    @FXML
+    private ComboBox<LocalTime> selectorHoraSalida;
+
+    private static final String[] DIAS_SEMANA = {"Lunes", "Martes",
+        "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
+    private static final LocalTime PRIMERA_HORA = LocalTime.of(7, 0);
+    private static final LocalTime ULTIMA_HORA = LocalTime.of(21, 0);
+    private static final int MINUTOS_ENTRE_HORAS = 30;
+
     private ServicioCurso servicioCurso;
 
     public void configurarServicio(ServicioCurso servicioCurso) {
         this.servicioCurso = servicioCurso;
+    }
+
+    @FXML
+    private void initialize() {
+        selectorDia.getItems().addAll(DIAS_SEMANA);
+        LocalTime hora = PRIMERA_HORA;
+        while (!hora.isAfter(ULTIMA_HORA)) {
+            selectorHoraEntrada.getItems().add(hora);
+            selectorHoraSalida.getItems().add(hora);
+            hora = hora.plusMinutes(MINUTOS_ENTRE_HORAS);
+        }
     }
 
     @FXML
@@ -56,6 +86,7 @@ public class FXMLRegistroCursoController {
             nuevoCurso.setNrc(numeroRegistroCurso);
             nuevoCurso.setNombre(campoNombreCurso.getText());
             nuevoCurso.setDescripcion(areaDescripcionCurso.getText());
+            nuevoCurso.setHorario(crearHorario());
 
             boolean registrado = servicioCurso.registrarCurso(nuevoCurso);
             if (registrado) {
@@ -101,6 +132,24 @@ public class FXMLRegistroCursoController {
         }
     }
 
+    private Horario crearHorario() {
+        Horario horario = new Horario();
+        // El día se guarda como número: 1 = Lunes ... 7 = Domingo
+        int indiceDia = selectorDia.getSelectionModel().getSelectedIndex();
+        horario.setDia(indiceDia < 0 ? null : indiceDia + 1);
+        LocalTime horaEntrada = selectorHoraEntrada.getValue();
+        LocalTime horaSalida = selectorHoraSalida.getValue();
+        // La BD guarda DATETIME; se usa la fecha del registro
+        LocalDate fechaRegistro = LocalDate.now();
+        if (horaEntrada != null) {
+            horario.setEntrada(fechaRegistro.atTime(horaEntrada));
+        }
+        if (horaSalida != null) {
+            horario.setSalida(fechaRegistro.atTime(horaSalida));
+        }
+        return horario;
+    }
+
     private boolean esRegistroDuplicado(DAOException excepcionAccesoDatos) {
         String mensaje = excepcionAccesoDatos.getMessage();
         if (mensaje == null) {
@@ -114,5 +163,8 @@ public class FXMLRegistroCursoController {
         campoNumeroRegistroCurso.clear();
         campoNombreCurso.clear();
         areaDescripcionCurso.clear();
+        selectorDia.getSelectionModel().clearSelection();
+        selectorHoraEntrada.getSelectionModel().clearSelection();
+        selectorHoraSalida.getSelectionModel().clearSelection();
     }
 }

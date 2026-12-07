@@ -9,13 +9,14 @@ INSERT INTO Personal (nombre, correo, rol, estatus) VALUES
 INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES
     ('S00000000', 'Estudiante', 'De Prueba');
 
-INSERT INTO Usuario (username, password, tipoUsuario, matricula, idTutor)
+INSERT INTO Usuario (nombreUsuario, contrasena, tipoUsuario, matricula,
+    id_tutor)
 VALUES
-    ('admin.prueba', SHA2('Prueba123', 256), 'ADMINISTRADOR', NULL,
+    ('admin.prueba', SHA2('Prueba123', 256), 'PERSONAL', NULL,
         (SELECT id_tutor FROM Personal
             WHERE correo = 'activo@prueba.test')),
     ('estudiante.prueba', SHA2('Prueba123', 256), 'ESTUDIANTE',
         'S00000000', NULL),
-    ('inactivo.prueba', SHA2('Prueba123', 256), 'TUTOR', NULL,
+    ('inactivo.prueba', SHA2('Prueba123', 256), 'PERSONAL', NULL,
         (SELECT id_tutor FROM Personal
             WHERE correo = 'inactivo@prueba.test'));

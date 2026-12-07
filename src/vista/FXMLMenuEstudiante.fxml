@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Los botones deshabilitados son casos de uso aún sin implementar -->
+<BorderPane prefHeight="420.0" prefWidth="560.0"
+            xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controlador.FXMLMenuEstudianteController">
+    <top>
+        <VBox spacing="4.0">
+            <padding>
+                <Insets bottom="10.0" left="25.0" right="25.0" top="20.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Coordinación de Enseñanza Médica">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnCerrarSesion" onAction="#cerrarSesion"
+                                text="Cerrar sesión" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblNombre">
+                    <font>
+                        <Font size="15.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblMatricula" textFill="#555555" />
+                <Separator>
+                    <VBox.margin>
+                        <Insets top="8.0" />
+                    </VBox.margin>
+                </Separator>
+            </children>
+        </VBox>
+    </top>
+    <center>
+        <VBox alignment="TOP_CENTER" maxWidth="320.0" spacing="10.0">
+            <padding>
+                <Insets top="25.0" />
+            </padding>
+            <children>
+                <Button fx:id="btnRegistrarAsistencia" maxWidth="Infinity"
+                        onAction="#abrirRegistrarAsistencia"
+                        text="Registrar asistencia" />
+                <Button fx:id="btnConsultarCursos" disable="true"
+                        maxWidth="Infinity" text="Mis cursos" />
+            </children>
+        </VBox>
+    </center>
+</BorderPane>

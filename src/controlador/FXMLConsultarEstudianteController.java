@@ -124,7 +124,7 @@ public class FXMLConsultarEstudianteController {
         }
 
         try {
-            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("vista/FXMLActualizarEstudiante.fxml"));
+            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("/vista/FXMLActualizarEstudiante.fxml"));
             Parent raizVista = cargadorVista.load();
 
             FXMLActualizarEstudianteController controladorActualizacion = cargadorVista.getController();
@@ -175,7 +175,7 @@ public class FXMLConsultarEstudianteController {
         }
 
         try {
-            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("vista/FXMLAsignarArea.fxml"));
+            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("/vista/FXMLAsignarArea.fxml"));
             Parent raizVista = cargadorVista.load();
 
             FXMLAsignarAreaController controladorAsignarArea = cargadorVista.getController();

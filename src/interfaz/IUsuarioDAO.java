@@ -26,7 +26,8 @@ public interface IUsuarioDAO {
      * Indica si el usuario puede acceder al sistema.
      *
      * @param idUsuario identificador del usuario
-     * @return false si pertenece a personal dado de baja
+     * @return false si la cuenta está desactivada o pertenece a personal
+     * dado de baja
      * @throws DAOException si no es posible consultar la base de datos
      */
     boolean estaActivo(Integer idUsuario) throws DAOException;

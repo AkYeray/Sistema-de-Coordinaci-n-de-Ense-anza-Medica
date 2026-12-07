@@ -13,6 +13,8 @@ public class Curso {
     private String nombre;
     private String descripcion;
     private Integer idHorario;
+    private Horario horario;
+    private Boolean estatus;
 
     public Curso() {
     }
@@ -46,6 +48,22 @@ public class Curso {
 
     public void setDescripcion(String descripcion) {
         this.descripcion = descripcion;
+    }
+
+    public Horario getHorario() {
+        return horario;
+    }
+
+    public void setHorario(Horario horario) {
+        this.horario = horario;
+    }
+
+    public Boolean getEstatus() {
+        return estatus;
+    }
+
+    public void setEstatus(Boolean estatus) {
+        this.estatus = estatus;
     }
 
     public Integer getIdHorario() {

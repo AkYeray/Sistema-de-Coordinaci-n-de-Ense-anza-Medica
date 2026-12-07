@@ -23,6 +23,8 @@ import utilidades.Utilidades;
  */
 public class FXMLInicioSesionController {
 
+    private static final String TIPO_ESTUDIANTE = "ESTUDIANTE";
+
     private final ServicioAutenticacion servicioAutenticacion =
             new ServicioAutenticacion(new UsuarioDAO());
 
@@ -68,12 +70,24 @@ public class FXMLInicioSesionController {
     }
 
     private void mostrarPantallaPrincipal(Autenticacion autenticacion) {
+        boolean esEstudiante = TIPO_ESTUDIANTE.equals(
+                autenticacion.getUsuario().getTipoUsuario());
+        String rutaVista = esEstudiante
+                ? "/vista/FXMLMenuEstudiante.fxml"
+                : "/vista/FXMLMenuPersonal.fxml";
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource(
-                    "/vista/FXMLPrincipal.fxml"));
+                    rutaVista));
             Parent vista = cargador.load();
-            FXMLPrincipalController controlador = cargador.getController();
-            controlador.inicializarInformacion(autenticacion);
+            if (esEstudiante) {
+                FXMLMenuEstudianteController controlador =
+                        cargador.getController();
+                controlador.inicializarInformacion(autenticacion);
+            } else {
+                FXMLMenuPersonalController controlador =
+                        cargador.getController();
+                controlador.inicializarInformacion(autenticacion);
+            }
             Stage escenario = (Stage) txtUsuario.getScene().getWindow();
             escenario.setScene(new Scene(vista));
             escenario.setTitle("Coordinación de Enseñanza Médica");

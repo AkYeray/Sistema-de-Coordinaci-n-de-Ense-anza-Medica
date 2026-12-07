@@ -27,7 +27,7 @@ public class AreaDAO implements IAreaDAO{
             "INSERT INTO Area (nombre, descripcion) VALUES (?, ?)";
     
     private static final String CONSULTA_OBTENER_TODAS_AREAS =
-            "SELECT id_area, nombre, descripcion FROM Area ORDER BY nombre";
+            "SELECT idArea, nombre, descripcion FROM Area ORDER BY nombre";
 
     private final Connection conexion;
 
@@ -69,7 +69,7 @@ public class AreaDAO implements IAreaDAO{
 
             while (conjuntoResultados.next()) {
                 Area area = new Area();
-                area.setIdArea(conjuntoResultados.getInt("id_area"));
+                area.setIdArea(conjuntoResultados.getInt("idArea"));
                 area.setNombre(conjuntoResultados.getString("nombre"));
                 area.setDescripcion(conjuntoResultados.getString("descripcion"));
                 listaAreas.add(area);
