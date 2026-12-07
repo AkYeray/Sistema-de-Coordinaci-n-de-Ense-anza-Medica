@@ -20,6 +20,7 @@ public class ServicioEstudiante {
     private static final int LONGITUD_MAXIMA_MATRICULA = 20;
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_APELLIDOS = 100;
+    private static final int VALOR_MINIMO_IDENTIFICADOR = 1;
 
     private final IEstudianteDAO accesoDatosEstudiante;
 
@@ -78,4 +79,15 @@ public class ServicioEstudiante {
     public List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException {
         return accesoDatosEstudiante.obtenerTodosLosEstudiantes();
     }
+    
+    public boolean asignarAreaAEstudiante(String matriculaEstudiante, int idArea) throws DAOException {
+    String matriculaNormalizada = ValidadorCampos.normalizarTexto(matriculaEstudiante);
+    ValidadorCampos.exigirTextoObligatorio(matriculaNormalizada, "matrícula");
+
+    if (idArea < VALOR_MINIMO_IDENTIFICADOR) {
+        throw new IllegalArgumentException("El identificador del área debe ser un número entero positivo.");
+    }
+
+    return accesoDatosEstudiante.asignarArea(matriculaNormalizada, idArea);
+}
 }

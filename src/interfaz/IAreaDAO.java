@@ -21,6 +21,6 @@ public interface IAreaDAO {
     Area buscarPorNombre(String nombre)
             throws DAOException;
 
-    List<Area> listarTodos()
+    List<Area> obtenerTodasLasAreas()
             throws DAOException;
 }

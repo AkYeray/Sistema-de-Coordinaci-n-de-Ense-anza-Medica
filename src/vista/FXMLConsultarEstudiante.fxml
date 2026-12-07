@@ -18,39 +18,41 @@
         <Insets top="24" right="28" bottom="24" left="28"/>
     </padding>
 
-    <Label text="Consultar Estudiante"/>
+    <Label text="Consulta de Estudiante"/>
 
     <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Matrícula:"/>
         <TextField fx:id="campoMatriculaBusqueda"
-                   promptText="Ingresa la matrícula (ej. S20012345)"
+                   promptText="Ingresa matrícula"
                    HBox.hgrow="ALWAYS"/>
         <Button text="Buscar" onAction="#consultarEstudiante" defaultButton="true"/>
     </HBox>
 
     <GridPane hgap="12" vgap="10">
         <columnConstraints>
-            <ColumnConstraints minWidth="110" prefWidth="130"/>
-            <ColumnConstraints hgrow="ALWAYS" prefWidth="220"/>
+            <ColumnConstraints minWidth="120" prefWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="240"/>
         </columnConstraints>
 
         <Label text="Matrícula:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaMatricula" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <Label fx:id="etiquetaMatricula" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaNombre" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <Label fx:id="etiquetaNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
         <Label text="Apellidos:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaApellidos" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <Label fx:id="etiquetaApellidos" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-        <Label text="ID Tutor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
-        <Label fx:id="etiquetaTutor" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <Label text="Tutor:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="etiquetaTutor" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Área:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="etiquetaArea" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
     </GridPane>
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button fx:id="botonActualizar"
-                text="Actualizar estudiante"
-                onAction="#abrirActualizarEstudiante"
-                disable="true"/>
+        <Button fx:id="botonActualizar" text="Actualizar" onAction="#abrirActualizarEstudiante"/>
+        <Button fx:id="botonAsignarArea" text="Asignar área" onAction="#abrirVentanaAsignarArea"/>
     </HBox>
 
 </VBox>

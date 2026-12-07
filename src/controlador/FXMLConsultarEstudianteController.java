@@ -20,6 +20,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
 import modelo.pojo.Estudiante;
+import servicio.ServicioArea;
 import servicio.ServicioEstudiante;
 import utilidades.Utilidades;
 
@@ -28,6 +29,7 @@ import utilidades.Utilidades;
  *  Fecha de creacion: 01/12/2026
  *  Descripcion: Clase controladora para la vista del CU-ConsutarEstudiante
  */
+
 public class FXMLConsultarEstudianteController {
 
     @FXML
@@ -46,20 +48,34 @@ public class FXMLConsultarEstudianteController {
     private Label etiquetaTutor;
 
     @FXML
+    private Label etiquetaArea;
+
+    @FXML
     private Button botonActualizar;
 
+    @FXML
+    private Button botonAsignarArea;
+
     private ServicioEstudiante servicioEstudiante;
+    private ServicioArea servicioArea;
     private Estudiante estudianteConsultado;
 
     public void configurarServicio(ServicioEstudiante servicioEstudiante) {
         this.servicioEstudiante = servicioEstudiante;
     }
 
+    public void configurarServicioArea(ServicioArea servicioArea) {
+        this.servicioArea = servicioArea;
+    }
+
+    public void configurarServicios(ServicioEstudiante servicioEstudiante, ServicioArea servicioArea) {
+        this.servicioEstudiante = servicioEstudiante;
+        this.servicioArea = servicioArea;
+    }
+
     @FXML
     private void initialize() {
-        if (botonActualizar != null) {
-            botonActualizar.setDisable(true);
-        }
+        establecerEstadoAcciones(false);
         limpiarResultadoConsulta();
     }
 
@@ -70,11 +86,11 @@ public class FXMLConsultarEstudianteController {
             if (encontrado != null) {
                 estudianteConsultado = encontrado;
                 mostrarDatosEstudiante(encontrado);
-                botonActualizar.setDisable(false);
+                establecerEstadoAcciones(true);
             } else {
                 estudianteConsultado = null;
                 limpiarResultadoConsulta();
-                botonActualizar.setDisable(true);
+                establecerEstadoAcciones(false);
                 Utilidades.mostrarAlertaSimple(
                         "Sin resultados",
                         "No se encontró ningún estudiante con esa matrícula.",
@@ -107,36 +123,103 @@ public class FXMLConsultarEstudianteController {
             return;
         }
 
+        try {
+            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("vista/FXMLActualizarEstudiante.fxml"));
+            Parent raizVista = cargadorVista.load();
+
+            FXMLActualizarEstudianteController controladorActualizacion = cargadorVista.getController();
+            controladorActualizacion.configurarServicio(servicioEstudiante);
+            controladorActualizacion.cargarEstudiante(estudianteConsultado);
+
+            Stage escenarioActualizacion = new Stage();
+            escenarioActualizacion.setTitle("Actualizar Estudiante");
+            escenarioActualizacion.setScene(new Scene(raizVista));
+            escenarioActualizacion.initModality(Modality.APPLICATION_MODAL);
+            escenarioActualizacion.showAndWait();
+
+            refrescarEstudianteConsultado();
+
+        } catch (IOException excepcionCargaVista) {
+            Utilidades.mostrarAlertaSimple(
+                    "Error de interfaz",
+                    "No se pudo abrir la ventana de actualización de estudiante.",
+                    Alert.AlertType.ERROR
+            );
+        } catch (DAOException excepcionAccesoDatos) {
+            Utilidades.mostrarAlertaSimple(
+                    "Error al actualizar vista",
+                    excepcionAccesoDatos.getMessage(),
+                    Alert.AlertType.ERROR
+            );
+        }
+    }
+
+    @FXML
+    private void abrirVentanaAsignarArea() {
         if (estudianteConsultado == null) {
-        Utilidades.mostrarAlertaSimple(
-                "Consulta requerida",
-                "Primero debes consultar un estudiante válido para poder actualizarlo.",
-                Alert.AlertType.WARNING
-        );
-        return;
+            Utilidades.mostrarAlertaSimple(
+                    "Sin estudiante seleccionado",
+                    "Primero consulta un estudiante antes de asignarle un área.",
+                    Alert.AlertType.WARNING
+            );
+            return;
+        }
+
+        if (servicioArea == null) {
+            Utilidades.mostrarAlertaSimple(
+                    "Servicio no configurado",
+                    "No se ha configurado el servicio de áreas para esta ventana.",
+                    Alert.AlertType.ERROR
+            );
+            return;
+        }
+
+        try {
+            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("vista/FXMLAsignarArea.fxml"));
+            Parent raizVista = cargadorVista.load();
+
+            FXMLAsignarAreaController controladorAsignarArea = cargadorVista.getController();
+            controladorAsignarArea.configurarDatos(estudianteConsultado, servicioEstudiante, servicioArea);
+
+            Stage ventanaModal = new Stage();
+            ventanaModal.setTitle("Asignar Área a Estudiante");
+            ventanaModal.initModality(Modality.APPLICATION_MODAL);
+            ventanaModal.setScene(new Scene(raizVista));
+            ventanaModal.showAndWait();
+
+            refrescarEstudianteConsultado();
+
+        } catch (IOException excepcionCargaVista) {
+            Utilidades.mostrarAlertaSimple(
+                    "Error de interfaz",
+                    "No fue posible abrir la ventana de asignar área.",
+                    Alert.AlertType.ERROR
+            );
+        } catch (DAOException excepcionAccesoDatos) {
+            Utilidades.mostrarAlertaSimple(
+                    "Error al actualizar vista",
+                    excepcionAccesoDatos.getMessage(),
+                    Alert.AlertType.ERROR
+            );
+        }
     }
 
-    try {
-        FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("vista/FXMLActualizarEstudiante.fxml"));
-        Parent raizVista = cargadorVista.load();
-
-        FXMLActualizarEstudianteController controladorActualizacion = cargadorVista.getController();
-        controladorActualizacion.configurarServicio(servicioEstudiante);
-        controladorActualizacion.cargarEstudiante(estudianteConsultado);
-
-        Stage escenarioActualizacion = new Stage();
-        escenarioActualizacion.setTitle("Actualizar Estudiante");
-        escenarioActualizacion.setScene(new Scene(raizVista));
-        escenarioActualizacion.initModality(Modality.APPLICATION_MODAL);
-        escenarioActualizacion.showAndWait();
-
-    } catch (IOException excepcionCargaVista) {
-        Utilidades.mostrarAlertaSimple(
-                "Error de interfaz",
-                "No se pudo abrir la ventana de actualización de estudiante.",
-                Alert.AlertType.ERROR
-        );
+    private void refrescarEstudianteConsultado() throws DAOException {
+        if (estudianteConsultado != null) {
+            estudianteConsultado = servicioEstudiante.consultarEstudiantePorMatricula(estudianteConsultado.getMatricula());
+            if (estudianteConsultado != null) {
+                mostrarDatosEstudiante(estudianteConsultado);
+            }
+        }
     }
+
+    private void establecerEstadoAcciones(boolean habilitar) {
+        if (botonActualizar != null) {
+            botonActualizar.setDisable(!habilitar);
+        }
+        if (botonAsignarArea != null) {
+            botonAsignarArea.setDisable(!habilitar);
+        }
     }
 
     private void mostrarDatosEstudiante(Estudiante estudiante) {
@@ -146,6 +229,13 @@ public class FXMLConsultarEstudianteController {
         etiquetaTutor.setText(
                 estudiante.getIdTutor() != null ? String.valueOf(estudiante.getIdTutor()) : "Sin tutor asignado"
         );
+        if (etiquetaArea != null) {
+            etiquetaArea.setText(
+                    estudiante.getIdArea() != null
+                            ? "Área #" + estudiante.getIdArea()
+                            : "Sin área asignada"
+            );
+        }
     }
 
     private void limpiarResultadoConsulta() {
@@ -153,6 +243,9 @@ public class FXMLConsultarEstudianteController {
         etiquetaNombre.setText("-");
         etiquetaApellidos.setText("-");
         etiquetaTutor.setText("-");
+        if (etiquetaArea != null) {
+            etiquetaArea.setText("-");
+        }
     }
 }
     

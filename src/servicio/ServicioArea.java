@@ -6,6 +6,7 @@ package servicio;
 
 import excepciones.DAOException;
 import interfaz.IAreaDAO;
+import java.util.List;
 import modelo.pojo.Area;
 import utilidades.ValidadorCampos;
 
@@ -39,5 +40,9 @@ public class ServicioArea {
         area.setDescripcion(descripcionNormalizada.isEmpty() ? null : descripcionNormalizada);
 
         return accesoDatosArea.registrar(area);
+    }
+    
+    public List<Area> obtenerTodasLasAreas() throws DAOException {
+        return accesoDatosArea.obtenerTodasLasAreas();
     }
 }

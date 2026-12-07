@@ -32,15 +32,18 @@ public class EstudianteDAO implements IEstudianteDAO{
             + "(?, ?, ?)";
     
     private static final String CONSULTA_BUSCAR_POR_MATRICULA =
-            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante WHERE"
+            "SELECT matricula, nombre, apellidos, id_tutor, id_area FROM Estudiante WHERE"
             + " matricula = ?";
     
     private static final String CONSULTA_ACTUALIZAR_ESTUDIANTE =
             "UPDATE Estudiante SET nombre = ?, apellidos = ? WHERE matricula = ?";
     
     private static final String CONSULTA_OBTENER_TODOS_ESTUDIANTES =
-            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante "
+            "SELECT matricula, nombre, apellidos, id_tutor, id_area FROM Estudiante "
             + "ORDER BY apellidos, nombre";
+    
+    private static final String CONSULTA_ASIGNAR_AREA_ESTUDIANTE =
+        "UPDATE Estudiante SET id_area = ? WHERE matricula = ?";
     
     private final Connection conexion;
 
@@ -112,6 +115,11 @@ public class EstudianteDAO implements IEstudianteDAO{
                     if (!resultado.wasNull()) {
                         estudianteEncontrado.setIdTutor(identificadorTutor);
                     }
+                    
+                    int identificadorArea = resultado.getInt("id_area");
+                    if (!resultado.wasNull()) {
+                        estudianteEncontrado.setIdArea(identificadorTutor);
+                    }
 
                     return estudianteEncontrado;
                 }
@@ -161,6 +169,12 @@ public class EstudianteDAO implements IEstudianteDAO{
                 } else {
                     estudiante.setIdTutor(null);
                 }
+                int identificadorArea = conjuntoResultados.getInt("id_area");
+                if (!conjuntoResultados.wasNull()) {
+                    estudiante.setIdArea(identificadorTutor);
+                } else {
+                    estudiante.setIdTutor(null);
+                }
 
                 listaEstudiantes.add(estudiante);
             }
@@ -169,6 +183,26 @@ public class EstudianteDAO implements IEstudianteDAO{
 
         } catch (SQLException excepcion) {
             throw new DAOException("Error al consultar el listado de estudiantes.", excepcion);
+        }
+    }
+    
+    @Override
+    public boolean asignarArea(String matriculaEstudiante, int identificadorArea) throws DAOException {
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_ASIGNAR_AREA_ESTUDIANTE)) {
+            sentenciaPreparada.setInt(1, identificadorArea);
+            sentenciaPreparada.setString(2, matriculaEstudiante);
+
+            int filasActualizadas = sentenciaPreparada.executeUpdate();
+            return filasActualizadas > 0;
+
+        } catch (SQLException excepcion) {
+            if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
+                throw new DAOException(
+                        "No se pudo asignar el área: verifique que el área exista en el catálogo.",
+                        excepcion
+                );
+            }
+            throw new DAOException("Error al asignar el área al estudiante en la base de datos.", excepcion);
         }
     }
 }

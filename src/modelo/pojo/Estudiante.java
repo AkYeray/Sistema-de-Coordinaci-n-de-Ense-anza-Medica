@@ -55,4 +55,14 @@ public class Estudiante {
     public void setIdTutor(Integer idTutor) {
         this.idTutor = idTutor;
     }
+
+    public Integer getIdArea() {
+        return idArea;
+    }
+
+    public void setIdArea(Integer idArea) {
+        this.idArea = idArea;
+    }
+    
+    
 }
