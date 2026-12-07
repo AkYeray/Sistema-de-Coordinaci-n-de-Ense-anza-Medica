@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="440.0" prefWidth="560.0" spacing="10.0"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controlador.FXMLAsignarTutorController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+    </padding>
+    <children>
+        <Label text="Asignar tutor">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        <GridPane hgap="12.0" vgap="6.0">
+            <columnConstraints>
+                <ColumnConstraints minWidth="90.0" />
+                <ColumnConstraints hgrow="ALWAYS" />
+            </columnConstraints>
+            <children>
+                <Label text="Matrícula:" GridPane.rowIndex="0" />
+                <Label fx:id="lblMatricula" GridPane.columnIndex="1"
+                       GridPane.rowIndex="0" />
+                <Label text="Nombre:" GridPane.rowIndex="1" />
+                <Label fx:id="lblNombre" GridPane.columnIndex="1"
+                       GridPane.rowIndex="1" />
+                <Label text="Apellidos:" GridPane.rowIndex="2" />
+                <Label fx:id="lblApellidos" GridPane.columnIndex="1"
+                       GridPane.rowIndex="2" />
+            </children>
+        </GridPane>
+        <Label text="Tutores (seleccione uno):">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Label>
+        <TableView fx:id="tblTutores" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colSeleccion" prefWidth="45.0"
+                             sortable="false" text="Sel" />
+                <TableColumn fx:id="colNombre" prefWidth="300.0"
+                             text="Nombre" />
+                <TableColumn fx:id="colNumeroPersonal" prefWidth="150.0"
+                             text="Número de personal" />
+            </columns>
+        </TableView>
+        <HBox alignment="CENTER_RIGHT">
+            <children>
+                <Button fx:id="btnAsignar" onAction="#asignarTutor"
+                        text="Asignar" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

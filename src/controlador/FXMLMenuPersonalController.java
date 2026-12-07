@@ -49,17 +49,20 @@ public class FXMLMenuPersonalController {
                                 new EstudianteDAO(conexion))));
     }
 
-    // CU-05 y CU-06 parten de la búsqueda del estudiante, como lo
+    // CU-05, CU-06 y CU-07 parten de la búsqueda del estudiante, como lo
     // implementa la consulta de estudiante
     @FXML
     private void abrirConsultarEstudiante() {
         GestorVentanas.<FXMLConsultarEstudianteController>abrirVentanaModal(
                 obtenerVentana(), "/vista/FXMLConsultarEstudiante.fxml",
-                "Buscar estudiante", (controlador, conexion) ->
-                        controlador.configurarServicios(
-                                new ServicioEstudiante(
-                                        new EstudianteDAO(conexion)),
-                                new ServicioArea(new AreaDAO(conexion))));
+                "Buscar estudiante", (controlador, conexion) -> {
+                    controlador.configurarServicios(
+                            new ServicioEstudiante(
+                                    new EstudianteDAO(conexion)),
+                            new ServicioArea(new AreaDAO(conexion)));
+                    controlador.configurarServicioPersonal(
+                            new ServicioPersonal(new PersonalDAO(conexion)));
+                });
     }
 
     @FXML

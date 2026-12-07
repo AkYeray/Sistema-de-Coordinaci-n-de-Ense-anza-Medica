@@ -28,5 +28,8 @@ public interface IEstudianteDAO {
     
     boolean asignarArea(String matricula, int identificadorArea)
             throws DAOException;
+
+    boolean asignarTutor(String matricula, int identificadorTutor)
+            throws DAOException;
 }
 

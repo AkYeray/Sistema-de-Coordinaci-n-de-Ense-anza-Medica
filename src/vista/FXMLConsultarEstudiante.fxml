@@ -53,6 +53,7 @@
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button fx:id="botonActualizar" text="Actualizar" onAction="#abrirActualizarEstudiante"/>
         <Button fx:id="botonAsignarArea" text="Asignar área" onAction="#abrirVentanaAsignarArea"/>
+        <Button fx:id="botonAsignarTutor" text="Asignar tutor" onAction="#abrirVentanaAsignarTutor"/>
     </HBox>
 
 </VBox>

@@ -66,4 +66,12 @@ public interface IPersonalDAO {
      */
     boolean actualizar(Personal personal, String correoAnterior)
             throws DAOException;
+
+    /**
+     * Obtiene el personal activo con rol Tutor.
+     *
+     * @return los tutores activos, ordenados por apellidos
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    List<Personal> obtenerTutoresActivos() throws DAOException;
 }

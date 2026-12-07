@@ -44,6 +44,11 @@ public class EstudianteDAO implements IEstudianteDAO{
     
     private static final String CONSULTA_ASIGNAR_AREA_ESTUDIANTE =
         "UPDATE Estudiante SET idArea = ? WHERE matricula = ?";
+
+    // PrC-03 del CU-07: solo se asigna si el estudiante aún no tiene tutor
+    private static final String CONSULTA_ASIGNAR_TUTOR_ESTUDIANTE =
+        "UPDATE Estudiante SET id_tutor = ? WHERE matricula = ? "
+        + "AND id_tutor IS NULL";
     
     private final Connection conexion;
 
@@ -206,6 +211,21 @@ public class EstudianteDAO implements IEstudianteDAO{
                 );
             }
             throw new DAOException("Error al asignar el área al estudiante en la base de datos.", excepcion);
+        }
+    }
+
+    @Override
+    public boolean asignarTutor(String matriculaEstudiante, int identificadorTutor) throws DAOException {
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_ASIGNAR_TUTOR_ESTUDIANTE)) {
+            sentenciaPreparada.setInt(1, identificadorTutor);
+            sentenciaPreparada.setString(2, matriculaEstudiante);
+
+            // false si el estudiante ya tenía tutor
+            int filasActualizadas = sentenciaPreparada.executeUpdate();
+            return filasActualizadas > 0;
+
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al asignar el tutor al estudiante en la base de datos.", excepcion);
         }
     }
 }

@@ -22,6 +22,7 @@ import javafx.stage.Stage;
 import modelo.pojo.Estudiante;
 import servicio.ServicioArea;
 import servicio.ServicioEstudiante;
+import servicio.ServicioPersonal;
 import utilidades.Utilidades;
 
 /**
@@ -59,8 +60,12 @@ public class FXMLConsultarEstudianteController {
     @FXML
     private Button botonAsignarArea;
 
+    @FXML
+    private Button botonAsignarTutor;
+
     private ServicioEstudiante servicioEstudiante;
     private ServicioArea servicioArea;
+    private ServicioPersonal servicioPersonal;
     private Estudiante estudianteConsultado;
 
     public void configurarServicio(ServicioEstudiante servicioEstudiante) {
@@ -74,6 +79,10 @@ public class FXMLConsultarEstudianteController {
     public void configurarServicios(ServicioEstudiante servicioEstudiante, ServicioArea servicioArea) {
         this.servicioEstudiante = servicioEstudiante;
         this.servicioArea = servicioArea;
+    }
+
+    public void configurarServicioPersonal(ServicioPersonal servicioPersonal) {
+        this.servicioPersonal = servicioPersonal;
     }
 
     @FXML
@@ -210,6 +219,44 @@ public class FXMLConsultarEstudianteController {
         }
     }
 
+    @FXML
+    private void abrirVentanaAsignarTutor() {
+        if (estudianteConsultado == null || servicioPersonal == null) {
+            return;
+        }
+
+        try {
+            FXMLLoader cargadorVista = new FXMLLoader(getClass().getResource("/vista/FXMLAsignarTutor.fxml"));
+            Parent raizVista = cargadorVista.load();
+
+            FXMLAsignarTutorController controladorAsignarTutor = cargadorVista.getController();
+            controladorAsignarTutor.configurarDatos(estudianteConsultado, servicioEstudiante, servicioPersonal);
+
+            Stage ventanaModal = new Stage();
+            ventanaModal.setTitle("Asignar Tutor a Estudiante");
+            ventanaModal.initModality(Modality.APPLICATION_MODAL);
+            ventanaModal.setScene(new Scene(raizVista));
+            ventanaModal.showAndWait();
+
+            refrescarEstudianteConsultado();
+            establecerEstadoAcciones(estudianteConsultado != null);
+
+        } catch (IOException excepcionCargaVista) {
+            Utilidades.mostrarAlertaSimple(
+                    "Error de interfaz",
+                    "No fue posible abrir la ventana de asignar tutor.",
+                    Alert.AlertType.ERROR
+            );
+        } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
+            Utilidades.mostrarAlertaSimple(
+                    "Error al actualizar vista",
+                    MENSAJE_ERROR_CONEXION,
+                    Alert.AlertType.ERROR
+            );
+        }
+    }
+
     private void refrescarEstudianteConsultado() throws DAOException {
         if (estudianteConsultado != null) {
             estudianteConsultado = servicioEstudiante.consultarEstudiantePorMatricula(estudianteConsultado.getMatricula());
@@ -225,6 +272,12 @@ public class FXMLConsultarEstudianteController {
         }
         if (botonAsignarArea != null) {
             botonAsignarArea.setDisable(!habilitar);
+        }
+        // PrC-03 del CU-07: solo se asigna tutor a quien aún no lo tiene
+        if (botonAsignarTutor != null) {
+            boolean tieneTutor = estudianteConsultado != null
+                    && estudianteConsultado.getIdTutor() != null;
+            botonAsignarTutor.setDisable(!habilitar || tieneTutor);
         }
     }
 

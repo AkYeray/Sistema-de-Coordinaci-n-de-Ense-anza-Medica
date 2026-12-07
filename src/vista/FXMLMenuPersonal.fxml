@@ -73,8 +73,9 @@
                         onAction="#abrirConsultarEstudiante"
                         text="Asignar área"
                         GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                <Button fx:id="btnAsignarTutor" disable="true"
-                        maxWidth="Infinity" text="Asignar tutor"
+                <Button fx:id="btnAsignarTutor" maxWidth="Infinity"
+                        onAction="#abrirConsultarEstudiante"
+                        text="Asignar tutor"
                         GridPane.columnIndex="0" GridPane.rowIndex="4" />
 
                 <Label text="Cursos" GridPane.columnIndex="1"

@@ -128,4 +128,15 @@ public class ServicioEstudiante {
 
     return accesoDatosEstudiante.asignarArea(matriculaNormalizada, idArea);
 }
+
+    public boolean asignarTutorAEstudiante(String matriculaEstudiante, int idTutor) throws DAOException {
+        String matriculaNormalizada = ValidadorCampos.normalizarTexto(matriculaEstudiante);
+        ValidadorCampos.exigirTextoObligatorio(matriculaNormalizada, "matrícula");
+
+        if (idTutor < VALOR_MINIMO_IDENTIFICADOR) {
+            throw new IllegalArgumentException("El identificador del tutor debe ser un número entero positivo.");
+        }
+
+        return accesoDatosEstudiante.asignarTutor(matriculaNormalizada, idTutor);
+    }
 }

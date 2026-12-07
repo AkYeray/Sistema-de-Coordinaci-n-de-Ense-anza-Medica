@@ -96,6 +96,16 @@ public class ServicioPersonal {
     }
 
     /**
+     * Obtiene los tutores que se pueden asignar a un estudiante.
+     *
+     * @return el personal activo con rol Tutor, ordenado por apellidos
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    public List<Personal> obtenerTutores() throws DAOException {
+        return accesoDatosPersonal.obtenerTutoresActivos();
+    }
+
+    /**
      * Valida y guarda los cambios del personal.
      *
      * @param personal personal con los datos modificados

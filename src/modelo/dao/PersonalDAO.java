@@ -43,6 +43,11 @@ public class PersonalDAO implements IPersonalDAO {
     private static final String CONSULTA_ACTUALIZAR_USUARIO =
             "UPDATE Usuario SET nombreUsuario = ? "
             + "WHERE id_tutor = ? AND nombreUsuario = ?";
+    // Solo el personal activo con rol Tutor puede asignarse a un estudiante
+    private static final String CONSULTA_TUTORES_ACTIVOS =
+            "SELECT id_tutor, nombre, apellidos, correo, rol, estatus "
+            + "FROM Personal WHERE rol = 'Tutor' AND estatus = TRUE "
+            + "ORDER BY apellidos, nombre";
     private static final String PREFIJO_VIOLACION_INTEGRIDAD = "23";
 
     private final Connection conexion;
@@ -113,6 +118,22 @@ public class PersonalDAO implements IPersonalDAO {
             return personalEncontrado;
         } catch (SQLException excepcion) {
             throw new DAOException("Error al buscar al personal.",
+                    excepcion);
+        }
+    }
+
+    @Override
+    public List<Personal> obtenerTutoresActivos() throws DAOException {
+        List<Personal> tutores = new ArrayList<>();
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_TUTORES_ACTIVOS);
+                ResultSet resultado = sentencia.executeQuery()) {
+            while (resultado.next()) {
+                tutores.add(convertirPersonal(resultado));
+            }
+            return tutores;
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al consultar los tutores.",
                     excepcion);
         }
     }
