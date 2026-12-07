@@ -10,7 +10,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Timestamp;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import modelo.pojo.Asistencia;
@@ -27,9 +26,13 @@ public class AsistenciaDAO implements IAsistenciaDAO {
             "INSERT INTO Asistencia (matricula, nrc, idArea,"
             + " fecha_hora_entrada, fecha_hora_salida) VALUES (?, ?, ?, ?, ?)";
 
+    // El horario del estudiante es el del curso vigente en que está inscrito
     private static final String CONSULTA_VERIFICAR_INSCRIPCION =
-            "SELECT nrc FROM Inscripcion WHERE matricula = "
-            + "? ORDER BY fechaInicio DESC LIMIT 1";
+            "SELECT i.nrc FROM Inscripcion i "
+            + "INNER JOIN Curso c ON c.nrc = i.nrc "
+            + "WHERE i.matricula = ? AND c.idHorario IS NOT NULL "
+            + "AND CURDATE() BETWEEN i.fechaInicio AND i.fechaFin "
+            + "ORDER BY i.fechaInicio DESC LIMIT 1";
     
     private static final String CONSULTA_ACTUALIZAR_SALIDA_ASISTENCIA =
             "UPDATE Asistencia SET fecha_hora_salida = ? WHERE id_asistencia = "
@@ -55,12 +58,14 @@ public class AsistenciaDAO implements IAsistenciaDAO {
             sentenciaPreparada.setString(1, asistencia.getMatricula());
             sentenciaPreparada.setInt(2, asistencia.getNumeroRegistroCurso());
             sentenciaPreparada.setInt(3, asistencia.getIdentificadorArea());
-            sentenciaPreparada.setTimestamp
-        (4, Timestamp.valueOf(asistencia.getFechaHoraAsistencia()));
+            // LocalDateTime se guarda tal cual; Timestamp lo convertiría a
+            // la zona horaria del servidor (UTC) y adelantaría la hora
+            sentenciaPreparada.setObject
+        (4, asistencia.getFechaHoraAsistencia());
 
             if (asistencia.getFechaHoraSalida() != null) {
-                sentenciaPreparada.setTimestamp
-        (5, Timestamp.valueOf(asistencia.getFechaHoraSalida()));
+                sentenciaPreparada.setObject
+        (5, asistencia.getFechaHoraSalida());
             } else {
                 sentenciaPreparada.setNull(5, Types.TIMESTAMP);
             }
@@ -79,8 +84,7 @@ public class AsistenciaDAO implements IAsistenciaDAO {
             LocalDateTime fechaHoraSalida) throws DAOException {
         try (PreparedStatement sentenciaPreparada = conexion.prepareStatement
         (CONSULTA_ACTUALIZAR_SALIDA_ASISTENCIA)) {
-            sentenciaPreparada.setTimestamp(1, Timestamp.valueOf
-        (fechaHoraSalida));
+            sentenciaPreparada.setObject(1, fechaHoraSalida);
             sentenciaPreparada.setInt(2, identificadorAsistencia);
 
             int filasActualizadas = sentenciaPreparada.executeUpdate();
@@ -110,19 +114,11 @@ public class AsistenciaDAO implements IAsistenciaDAO {
                         ("nrc"));
                     asistencia.setIdentificadorArea(conjuntoResultados.getInt
                         ("idArea"));
-                    Timestamp entradaSql = conjuntoResultados.getTimestamp
-                        ("fecha_hora_entrada");
-                    Timestamp salidaSql = conjuntoResultados.getTimestamp
-                        ("fecha_hora_salida");
-
-                    if (entradaSql != null) {
-                        asistencia.setFechaHoraAsistencia(entradaSql.
-                                toLocalDateTime());
-                    }
-                    if (salidaSql != null) {
-                        asistencia.setFechaHoraSalida(salidaSql.
-                                toLocalDateTime());
-                    }
+                    // Se lee como LocalDateTime para no aplicar la zona horaria
+                    asistencia.setFechaHoraAsistencia(conjuntoResultados
+                        .getObject("fecha_hora_entrada", LocalDateTime.class));
+                    asistencia.setFechaHoraSalida(conjuntoResultados
+                        .getObject("fecha_hora_salida", LocalDateTime.class));
                     return asistencia;
                 }
                 return null;

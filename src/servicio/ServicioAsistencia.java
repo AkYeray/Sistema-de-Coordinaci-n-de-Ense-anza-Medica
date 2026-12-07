@@ -22,7 +22,7 @@ public class ServicioAsistencia {
     public enum EstadoValidacionAsistencia {
         LISTO_PARA_ENTRADA,
         LISTO_PARA_SALIDA,
-        SIN_INSCRIPCION,
+        SIN_HORARIO,
         SIN_AREA
     }
 
@@ -62,6 +62,13 @@ public class ServicioAsistencia {
         }
     }
 
+    /** Mensaje del FA-01 del CU-01. */
+    public static final String MENSAJE_SIN_AREA =
+            "Sin registro a área no puede registrar asistencia";
+    /** Mensaje del FA-02 del CU-01. */
+    public static final String MENSAJE_SIN_HORARIO =
+            "Sin horario asignado no puede registrar asistencia";
+
     private final IAsistenciaDAO accesoDatosAsistencia;
     private final IEstudianteDAO accesoDatosEstudiante;
 
@@ -76,23 +83,24 @@ public class ServicioAsistencia {
         String matriculaNormalizada = ValidadorCampos.normalizarTexto(matriculaEstudiante);
         ValidadorCampos.exigirTextoObligatorio(matriculaNormalizada, "matrícula");
 
-        Integer numeroRegistroCurso = accesoDatosAsistencia.obtenerNumeroRegistroCursoInscrito(matriculaNormalizada);
-        if (numeroRegistroCurso == null) {
+        // El CU-01 revisa primero el área (FA-01) y después el horario (FA-02)
+        Estudiante estudiante = accesoDatosEstudiante.obtenerEstudiantePorMatricula(matriculaNormalizada);
+        Integer identificadorArea = estudiante != null ? estudiante.getIdArea() : null;
+        if (identificadorArea == null) {
             return new ResultadoValidacionAsistencia(
-                    EstadoValidacionAsistencia.SIN_INSCRIPCION,
+                    EstadoValidacionAsistencia.SIN_AREA,
                     null,
                     null,
                     null
             );
         }
 
-        Estudiante estudiante = accesoDatosEstudiante.obtenerEstudiantePorMatricula(matriculaNormalizada);
-        Integer identificadorArea = estudiante != null ? estudiante.getIdArea() : null;
-        if (identificadorArea == null) {
+        Integer numeroRegistroCurso = accesoDatosAsistencia.obtenerNumeroRegistroCursoInscrito(matriculaNormalizada);
+        if (numeroRegistroCurso == null) {
             return new ResultadoValidacionAsistencia(
-                    EstadoValidacionAsistencia.SIN_AREA,
-                    numeroRegistroCurso,
+                    EstadoValidacionAsistencia.SIN_HORARIO,
                     null,
+                    identificadorArea,
                     null
             );
         }
@@ -121,11 +129,11 @@ public class ServicioAsistencia {
 
         ResultadoValidacionAsistencia validacion = validarRequisitosEstudiante(matriculaNormalizada);
 
-        if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_INSCRIPCION) {
-            throw new IllegalStateException("El estudiante no cuenta con una inscripción registrada para registrar asistencia.");
-        }
         if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_AREA) {
-            throw new IllegalStateException("El estudiante no tiene un área asignada para registrar asistencia.");
+            throw new IllegalStateException(MENSAJE_SIN_AREA);
+        }
+        if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_HORARIO) {
+            throw new IllegalStateException(MENSAJE_SIN_HORARIO);
         }
         if (validacion.getEstado() == EstadoValidacionAsistencia.LISTO_PARA_SALIDA) {
             throw new IllegalStateException("El estudiante ya cuenta con una entrada registrada pendiente de salida.");
@@ -148,11 +156,11 @@ public class ServicioAsistencia {
 
         ResultadoValidacionAsistencia validacion = validarRequisitosEstudiante(matriculaNormalizada);
 
-        if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_INSCRIPCION) {
-            throw new IllegalStateException("El estudiante no cuenta con una inscripción registrada para registrar salida.");
-        }
         if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_AREA) {
-            throw new IllegalStateException("El estudiante no tiene un área asignada para registrar salida.");
+            throw new IllegalStateException("Sin registro a área no puede registrar salida");
+        }
+        if (validacion.getEstado() == EstadoValidacionAsistencia.SIN_HORARIO) {
+            throw new IllegalStateException("Sin horario asignado no puede registrar salida");
         }
         if (validacion.getEstado() != EstadoValidacionAsistencia.LISTO_PARA_SALIDA || validacion.getAsistenciaAbierta() == null) {
             throw new IllegalStateException("El estudiante no tiene una entrada abierta para registrar salida.");

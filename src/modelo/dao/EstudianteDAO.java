@@ -118,7 +118,7 @@ public class EstudianteDAO implements IEstudianteDAO{
                     
                     int identificadorArea = resultado.getInt("idArea");
                     if (!resultado.wasNull()) {
-                        estudianteEncontrado.setIdArea(identificadorTutor);
+                        estudianteEncontrado.setIdArea(identificadorArea);
                     }
 
                     return estudianteEncontrado;
@@ -171,9 +171,9 @@ public class EstudianteDAO implements IEstudianteDAO{
                 }
                 int identificadorArea = conjuntoResultados.getInt("idArea");
                 if (!conjuntoResultados.wasNull()) {
-                    estudiante.setIdArea(identificadorTutor);
+                    estudiante.setIdArea(identificadorArea);
                 } else {
-                    estudiante.setIdTutor(null);
+                    estudiante.setIdArea(null);
                 }
 
                 listaEstudiantes.add(estudiante);

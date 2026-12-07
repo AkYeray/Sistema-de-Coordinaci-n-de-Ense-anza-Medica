@@ -24,6 +24,8 @@ public class FXMLRegistrarAsistenciaController {
 
     private static final DateTimeFormatter FORMATO_FECHA_HORA =
             DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
 
     @FXML
     private Label etiquetaMatriculaEstudiante;
@@ -104,16 +106,15 @@ public class FXMLRegistrarAsistenciaController {
                     establecerBotones(false, true);
                     break;
 
-                case SIN_INSCRIPCION:
+                case SIN_HORARIO:
                     etiquetaFechaHoraEntrada.setText("-");
                     etiquetaFechaHoraSalida.setText("-");
-                    etiquetaEstadoRequisitos.setText("Sin inscripción "
-                            + "registrada");
+                    etiquetaEstadoRequisitos.setText("Sin horario asignado");
                     establecerBotones(false, false);
+                    // FA-02
                     Utilidades.mostrarAlertaSimple(
-                            "Inscripción requerida",
-                            "El estudiante no cuenta con una inscripción "
-                                    + "registrada para registrar asistencia.",
+                            "Horario requerido",
+                            ServicioAsistencia.MENSAJE_SIN_HORARIO,
                             Alert.AlertType.WARNING
                     );
                     break;
@@ -123,10 +124,10 @@ public class FXMLRegistrarAsistenciaController {
                     etiquetaFechaHoraSalida.setText("-");
                     etiquetaEstadoRequisitos.setText("Sin área asignada");
                     establecerBotones(false, false);
+                    // FA-01
                     Utilidades.mostrarAlertaSimple(
                             "Área requerida",
-                            "El estudiante no tiene un área asignada para "
-                                    + "registrar asistencia.",
+                            ServicioAsistencia.MENSAJE_SIN_AREA,
                             Alert.AlertType.WARNING
                     );
                     break;
@@ -141,9 +142,10 @@ public class FXMLRegistrarAsistenciaController {
             );
         } catch (DAOException excepcionAccesoDatos) {
             establecerBotones(false, false);
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error de validación",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -161,7 +163,7 @@ public class FXMLRegistrarAsistenciaController {
             if (registrada) {
                 Utilidades.mostrarAlertaSimple(
                         "Entrada registrada",
-                        "Registro de asistencia de entrada exitoso.",
+                        "Registro de asistencia exitoso",
                         Alert.AlertType.INFORMATION
                 );
                 evaluarEstadoAsistencia();
@@ -180,9 +182,10 @@ public class FXMLRegistrarAsistenciaController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al registrar entrada",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -219,9 +222,10 @@ public class FXMLRegistrarAsistenciaController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al registrar salida",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
