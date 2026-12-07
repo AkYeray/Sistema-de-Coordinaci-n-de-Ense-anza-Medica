@@ -13,16 +13,11 @@ import modelo.pojo.Curso;
  * @author akyer
  */
 public interface ICursoDAO {
-    void insertar(Curso curso) throws DAOException;
-
-    void actualizar(Curso curso) throws DAOException;
+    boolean registrar(Curso curso) throws DAOException;
 
     void eliminar(Integer nrc) throws DAOException;
 
     Curso buscarPorNrc(Integer nrc)
-            throws DAOException;
-
-    List<Curso> buscarPorHorario(Integer idHorario)
             throws DAOException;
 
     List<Curso> listarTodos()
