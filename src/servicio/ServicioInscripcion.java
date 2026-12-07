@@ -10,8 +10,10 @@ import modelo.pojo.Inscripcion;
 import utilidades.ValidadorCampos;
 
 /**
- *
- * @author akyer
+*   Autor: Jhonatan Yeray Hernandez RIvera
+ *  Fecha de creacion: 01/12/2026
+ *  Descripcion: clase intermedia de la clase InscripcionDAO y su determinados 
+ *  Controllers
  */
 public class ServicioInscripcion {
     private final IInscripcionDAO accesoDatosInscripcion;

@@ -13,11 +13,7 @@ import modelo.pojo.Area;
  * @author akyer
  */
 public interface IAreaDAO {
-        void insertar(Area area) throws DAOException;
-
-    void actualizar(Area area) throws DAOException;
-
-    void eliminar(Integer idArea) throws DAOException;
+    boolean registrar (Area area) throws DAOException;
 
     Area buscarPorId(Integer idArea)
             throws DAOException;
