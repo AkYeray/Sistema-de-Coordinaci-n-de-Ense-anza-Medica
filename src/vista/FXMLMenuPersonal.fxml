@@ -107,8 +107,9 @@
                         <Insets top="15.0" />
                     </GridPane.margin>
                 </Label>
-                <Button fx:id="btnRegistrarGuardia" disable="true"
-                        maxWidth="Infinity" text="Registrar guardia"
+                <Button fx:id="btnRegistrarGuardia" maxWidth="Infinity"
+                        onAction="#abrirRegistrarGuardia"
+                        text="Registrar guardia"
                         GridPane.columnIndex="0" GridPane.rowIndex="6" />
                 <Button fx:id="btnModificarGuardia" disable="true"
                         maxWidth="Infinity" text="Modificar guardia"

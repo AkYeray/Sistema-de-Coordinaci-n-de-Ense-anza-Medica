@@ -10,22 +10,16 @@ package modelo.pojo;
  */
 public class Guardia {
     private Integer idGuardia;
-    private String zonaDeGuardia;
-    private String matricula;
-    private Integer idArea;
-    private Integer idHorario;
+    private String nombre;
+    private String descripcion;
 
     public Guardia() {
     }
 
-    public Guardia(Integer idGuardia, String zonaDeGuardia,
-                   String matricula, Integer idArea,
-                   Integer idHorario) {
+    public Guardia(Integer idGuardia, String nombre, String descripcion) {
         this.idGuardia = idGuardia;
-        this.zonaDeGuardia = zonaDeGuardia;
-        this.matricula = matricula;
-        this.idArea = idArea;
-        this.idHorario = idHorario;
+        this.nombre = nombre;
+        this.descripcion = descripcion;
     }
 
     public Integer getIdGuardia() {
@@ -36,36 +30,20 @@ public class Guardia {
         this.idGuardia = idGuardia;
     }
 
-    public String getZonaDeGuardia() {
-        return zonaDeGuardia;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setZonaDeGuardia(String zonaDeGuardia) {
-        this.zonaDeGuardia = zonaDeGuardia;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
-    public String getMatricula() {
-        return matricula;
+    public String getDescripcion() {
+        return descripcion;
     }
 
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
     }
 
-    public Integer getIdArea() {
-        return idArea;
-    }
-
-    public void setIdArea(Integer idArea) {
-        this.idArea = idArea;
-    }
-
-    public Integer getIdHorario() {
-        return idHorario;
-    }
-
-    public void setIdHorario(Integer idHorario) {
-        this.idHorario = idHorario;
-    }
-    
 }

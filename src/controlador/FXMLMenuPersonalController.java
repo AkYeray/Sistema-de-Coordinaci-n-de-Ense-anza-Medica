@@ -7,11 +7,13 @@ import javafx.stage.Window;
 import modelo.dao.AreaDAO;
 import modelo.dao.CursoDAO;
 import modelo.dao.EstudianteDAO;
+import modelo.dao.GuardiaDAO;
 import modelo.dao.InscripcionDAO;
 import modelo.pojo.Autenticacion;
 import servicio.ServicioArea;
 import servicio.ServicioCurso;
 import servicio.ServicioEstudiante;
+import servicio.ServicioGuardia;
 import servicio.ServicioInscripcion;
 import utilidades.GestorVentanas;
 
@@ -98,6 +100,15 @@ public class FXMLMenuPersonalController {
                                 new ServicioCurso(new CursoDAO(conexion)),
                                 new ServicioInscripcion(
                                         new InscripcionDAO(conexion))));
+    }
+
+    @FXML
+    private void abrirRegistrarGuardia() {
+        GestorVentanas.<FXMLRegistroGuardiaController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLRegistroGuardia.fxml",
+                "Registrar guardia", (controlador, conexion) ->
+                        controlador.configurarServicio(new ServicioGuardia(
+                                new GuardiaDAO(conexion))));
     }
 
     @FXML
