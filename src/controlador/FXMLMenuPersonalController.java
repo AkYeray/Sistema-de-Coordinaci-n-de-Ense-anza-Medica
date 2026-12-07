@@ -90,6 +90,17 @@ public class FXMLMenuPersonalController {
     }
 
     @FXML
+    private void abrirAsignarCalificaciones() {
+        GestorVentanas.<FXMLAsignarCalificacionController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLAsignarCalificacion.fxml",
+                "Asignar calificaciones", (controlador, conexion) ->
+                        controlador.configurarServicios(
+                                new ServicioCurso(new CursoDAO(conexion)),
+                                new ServicioInscripcion(
+                                        new InscripcionDAO(conexion))));
+    }
+
+    @FXML
     private void cerrarSesion() {
         GestorVentanas.cerrarSesion((Stage) obtenerVentana());
     }

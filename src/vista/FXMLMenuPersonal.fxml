@@ -93,8 +93,9 @@
                         onAction="#abrirDarDeBajaCurso"
                         text="Dar de baja curso"
                         GridPane.columnIndex="1" GridPane.rowIndex="3" />
-                <Button fx:id="btnAsignarCalificaciones" disable="true"
-                        maxWidth="Infinity" text="Asignar calificaciones"
+                <Button fx:id="btnAsignarCalificaciones" maxWidth="Infinity"
+                        onAction="#abrirAsignarCalificaciones"
+                        text="Asignar calificaciones"
                         GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
                 <Label text="Guardias" GridPane.columnIndex="0"

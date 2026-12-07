@@ -47,6 +47,17 @@ public class CursoDAO implements ICursoDAO{
             + "WHERE c.estatus = TRUE AND c.nombre LIKE ? "
             + "ORDER BY c.nombre";
 
+    // Concluido: alguna inscripción del curso terminó antes de hoy
+    private static final String CONSULTA_BUSCAR_CURSOS_CONCLUIDOS =
+            "SELECT c.nrc, c.nombre, c.descripcion, c.estatus, "
+            + "h.idHorario, h.dia, h.Entrada, h.Salida "
+            + "FROM Curso c "
+            + "INNER JOIN Horario h ON h.idHorario = c.idHorario "
+            + "WHERE c.estatus = TRUE AND c.nombre LIKE ? "
+            + "AND EXISTS (SELECT 1 FROM Inscripcion i "
+            + "WHERE i.nrc = c.nrc AND i.fechaFin < CURDATE()) "
+            + "ORDER BY c.nombre";
+
     private static final String CONSULTA_DAR_DE_BAJA_CURSO =
             "UPDATE Curso SET estatus = FALSE "
             + "WHERE nrc = ? AND estatus = TRUE";
@@ -185,6 +196,25 @@ public class CursoDAO implements ICursoDAO{
             return cursosEncontrados;
         } catch (SQLException excepcion) {
             throw new DAOException("Error al buscar los cursos activos.",
+                    excepcion);
+        }
+    }
+
+    @Override
+    public List<Curso> buscarCursosConcluidosPorNombre(String nombre)
+            throws DAOException {
+        List<Curso> cursosEncontrados = new ArrayList<>();
+        try (PreparedStatement sentencia = conexion.prepareStatement(
+                CONSULTA_BUSCAR_CURSOS_CONCLUIDOS)) {
+            sentencia.setString(1, "%" + nombre + "%");
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    cursosEncontrados.add(convertirCursoConHorario(resultado));
+                }
+            }
+            return cursosEncontrados;
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al buscar los cursos concluidos.",
                     excepcion);
         }
     }

@@ -15,6 +15,9 @@ public class Inscripcion {
     private Integer nrcCurso;
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
+    private Float calificacion;
+    private Integer anioResidencia;
+    private Estudiante estudiante;
 
     public Inscripcion() {
     }
@@ -49,6 +52,30 @@ public class Inscripcion {
 
     public void setFechaInicio(LocalDate fechaInicio) {
         this.fechaInicio = fechaInicio;
+    }
+
+    public Float getCalificacion() {
+        return calificacion;
+    }
+
+    public void setCalificacion(Float calificacion) {
+        this.calificacion = calificacion;
+    }
+
+    public Integer getAnioResidencia() {
+        return anioResidencia;
+    }
+
+    public void setAnioResidencia(Integer anioResidencia) {
+        this.anioResidencia = anioResidencia;
+    }
+
+    public Estudiante getEstudiante() {
+        return estudiante;
+    }
+
+    public void setEstudiante(Estudiante estudiante) {
+        this.estudiante = estudiante;
     }
 
     public LocalDate getFechaFin() {

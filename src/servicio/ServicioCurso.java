@@ -90,6 +90,22 @@ public class ServicioCurso {
     }
 
     /**
+     * Busca los cursos concluidos por nombre para asignar calificaciones.
+     *
+     * @param nombre texto capturado en la búsqueda
+     * @return los cursos con inscripciones cuyo periodo ya terminó
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    public List<Curso> buscarCursosConcluidos(String nombre)
+            throws DAOException {
+        String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
+        ValidadorCampos.exigirTextoRequeridoConLimite(nombreNormalizado,
+                LONGITUD_MAXIMA_NOMBRE, "nombre del curso");
+        return accesoDatosCurso.buscarCursosConcluidosPorNombre(
+                nombreNormalizado);
+    }
+
+    /**
      * Da de baja el curso; conserva sus inscripciones y constancias.
      *
      * @param curso curso seleccionado

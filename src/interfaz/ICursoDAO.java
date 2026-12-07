@@ -40,4 +40,15 @@ public interface ICursoDAO {
      * @throws DAOException si no es posible actualizar la base de datos
      */
     boolean darDeBaja(Integer nrc) throws DAOException;
+
+    /**
+     * Busca los cursos activos con al menos una inscripción cuyo periodo
+     * ya concluyó.
+     *
+     * @param nombre texto a buscar en el nombre del curso
+     * @return los cursos concluidos encontrados, con su horario
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    List<Curso> buscarCursosConcluidosPorNombre(String nombre)
+            throws DAOException;
 }

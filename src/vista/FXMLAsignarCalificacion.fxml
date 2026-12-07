@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<!-- Las dos pantallas del prototipo comparten la ventana; solo una
+     está visible a la vez -->
+<StackPane prefHeight="500.0" prefWidth="780.0"
+           xmlns="http://javafx.com/javafx/8"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controlador.FXMLAsignarCalificacionController">
+    <children>
+        <VBox fx:id="vbxCursos" spacing="10.0">
+            <padding>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+            </padding>
+            <children>
+                <Label text="Asignar calificaciones">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Label text="Buscar curso concluido por nombre:">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <HBox spacing="10.0">
+                    <children>
+                        <TextField fx:id="txtNombreCurso"
+                                   onAction="#buscarCursos"
+                                   promptText="Ej. Cardiología, Pediatría..."
+                                   HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnBuscar" onAction="#buscarCursos"
+                                text="Buscar" />
+                    </children>
+                </HBox>
+                <Label text="Cursos encontrados (seleccione uno):">
+                    <VBox.margin>
+                        <Insets top="10.0" />
+                    </VBox.margin>
+                </Label>
+                <TableView fx:id="tblCursos" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colSeleccionCurso"
+                                     prefWidth="45.0" sortable="false"
+                                     text="Sel" />
+                        <TableColumn fx:id="colNombreCurso"
+                                     prefWidth="200.0" text="Nombre" />
+                        <TableColumn fx:id="colDescripcion"
+                                     prefWidth="280.0" text="Descripción" />
+                        <TableColumn fx:id="colHorario" prefWidth="180.0"
+                                     text="Horario" />
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Button fx:id="btnVerEstudiantes"
+                                onAction="#verEstudiantes"
+                                text="Ver estudiantes" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+        <VBox fx:id="vbxEstudiantes" managed="false" spacing="10.0"
+              visible="false">
+            <padding>
+                <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+            </padding>
+            <children>
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <children>
+                        <Label text="Estudiantes del curso">
+                            <font>
+                                <Font name="System Bold" size="18.0" />
+                            </font>
+                        </Label>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnVolverCursos"
+                                onAction="#volverACursos"
+                                text="Volver a cursos" />
+                    </children>
+                </HBox>
+                <Label fx:id="lblCurso" textFill="#555555" />
+                <TableView fx:id="tblEstudiantes" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colSeleccionEstudiante"
+                                     prefWidth="45.0" sortable="false"
+                                     text="Sel" />
+                        <TableColumn fx:id="colNombreEstudiante"
+                                     prefWidth="150.0" text="Nombre" />
+                        <TableColumn fx:id="colApellidos" prefWidth="190.0"
+                                     text="Apellidos" />
+                        <TableColumn fx:id="colMatricula" prefWidth="120.0"
+                                     text="Matrícula" />
+                        <TableColumn fx:id="colCalificacion" prefWidth="80.0"
+                                     text="Calif." />
+                        <TableColumn fx:id="colEstatus" prefWidth="110.0"
+                                     text="Estatus" />
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                    <children>
+                        <Button fx:id="btnFinalizar" onAction="#finalizar"
+                                text="Finalizar" />
+                        <Button fx:id="btnCalificar" onAction="#calificar"
+                                text="Calificar" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</StackPane>
