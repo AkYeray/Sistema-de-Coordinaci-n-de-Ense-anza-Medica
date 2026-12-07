@@ -9,12 +9,14 @@ import modelo.dao.CursoDAO;
 import modelo.dao.EstudianteDAO;
 import modelo.dao.GuardiaDAO;
 import modelo.dao.InscripcionDAO;
+import modelo.dao.PersonalDAO;
 import modelo.pojo.Autenticacion;
 import servicio.ServicioArea;
 import servicio.ServicioCurso;
 import servicio.ServicioEstudiante;
 import servicio.ServicioGuardia;
 import servicio.ServicioInscripcion;
+import servicio.ServicioPersonal;
 import utilidades.GestorVentanas;
 
 /**
@@ -118,6 +120,15 @@ public class FXMLMenuPersonalController {
                 "Modificar guardia", (controlador, conexion) ->
                         controlador.configurarServicio(new ServicioGuardia(
                                 new GuardiaDAO(conexion))));
+    }
+
+    @FXML
+    private void abrirRegistrarPersonal() {
+        GestorVentanas.<FXMLRegistroPersonalController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLRegistroPersonal.fxml",
+                "Registrar personal", (controlador, conexion) ->
+                        controlador.configurarServicio(new ServicioPersonal(
+                                new PersonalDAO(conexion))));
     }
 
     @FXML

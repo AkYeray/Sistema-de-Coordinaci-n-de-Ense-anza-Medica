@@ -67,7 +67,8 @@ public class UsuarioDAO implements IUsuarioDAO {
     public String obtenerNombreCompleto(Integer idUsuario)
             throws DAOException {
         String consulta = "SELECT COALESCE("
-                + "CONCAT(e.nombre, ' ', e.apellidos), p.nombre, "
+                + "CONCAT(e.nombre, ' ', e.apellidos), "
+                + "TRIM(CONCAT(p.nombre, ' ', p.apellidos)), "
                 + "u.nombreUsuario) "
                 + "AS nombreCompleto "
                 + "FROM Usuario u "

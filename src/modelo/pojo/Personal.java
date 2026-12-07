@@ -11,6 +11,7 @@ package modelo.pojo;
 public class Personal {
     private Integer idPersonal;
     private String nombre;
+    private String apellidos;
     private String correo;
     private String rol;
     private Boolean estatus;
@@ -18,9 +19,11 @@ public class Personal {
     public Personal() {
     }
 
-    public Personal(Integer idPersonal, String nombre, String correo, String rol, Boolean estatus) {
+    public Personal(Integer idPersonal, String nombre, String apellidos,
+            String correo, String rol, Boolean estatus) {
         this.idPersonal = idPersonal;
         this.nombre = nombre;
+        this.apellidos = apellidos;
         this.correo = correo;
         this.rol = rol;
         this.estatus = estatus;
@@ -40,6 +43,14 @@ public class Personal {
 
     public void setNombre(String nombre) {
         this.nombre = nombre;
+    }
+
+    public String getApellidos() {
+        return apellidos;
+    }
+
+    public void setApellidos(String apellidos) {
+        this.apellidos = apellidos;
     }
 
     public String getCorreo() {
