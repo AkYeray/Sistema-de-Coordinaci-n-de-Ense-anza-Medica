@@ -5,7 +5,7 @@
 package modelo.pojo;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
+import java.time.LocalDateTime;
 
 /**
  *
@@ -13,25 +13,24 @@ import java.time.LocalTime;
  */
 public class Asistencia {
     private Integer idAsistencia;
-    private LocalDate fecha;
-    private LocalTime horaEntrada;
-    private LocalTime horaSalida;
-    private String tipoRegistro;
     private String matricula;
-
+    private int numeroRegistroCurso;
+    private int identificadorArea;
+    private LocalDateTime fechaHoraAsistencia;
+    private LocalDateTime fechaHoraSalida;
+    
     public Asistencia() {
     }
 
-    public Asistencia(Integer idAsistencia, LocalDate fecha,
-                      LocalTime horaEntrada, LocalTime horaSalida,
-                      String tipoRegistro, String matricula) {
-        this.idAsistencia = idAsistencia;
-        this.fecha = fecha;
-        this.horaEntrada = horaEntrada;
-        this.horaSalida = horaSalida;
-        this.tipoRegistro = tipoRegistro;
+    public Asistencia(String matricula, int numeroRegistroCurso, int identificadorArea, LocalDateTime fechaHoraAsistencia, LocalDateTime fechaHoraSalida) {
         this.matricula = matricula;
+        this.numeroRegistroCurso = numeroRegistroCurso;
+        this.identificadorArea = identificadorArea;
+        this.fechaHoraAsistencia = fechaHoraAsistencia;
+        this.fechaHoraSalida = fechaHoraSalida;
     }
+
+
 
     public Integer getIdAsistencia() {
         return idAsistencia;
@@ -41,36 +40,20 @@ public class Asistencia {
         this.idAsistencia = idAsistencia;
     }
 
-    public LocalDate getFecha() {
-        return fecha;
+    public LocalDateTime getFechaHoraAsistencia() {
+        return fechaHoraAsistencia;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+    public void setFechaHoraAsistencia(LocalDateTime fechaHoraAsistencia) {
+        this.fechaHoraAsistencia = fechaHoraAsistencia;
     }
 
-    public LocalTime getHoraEntrada() {
-        return horaEntrada;
+    public LocalDateTime getFechaHoraSalida() {
+        return fechaHoraSalida;
     }
 
-    public void setHoraEntrada(LocalTime horaEntrada) {
-        this.horaEntrada = horaEntrada;
-    }
-
-    public LocalTime getHoraSalida() {
-        return horaSalida;
-    }
-
-    public void setHoraSalida(LocalTime horaSalida) {
-        this.horaSalida = horaSalida;
-    }
-
-    public String getTipoRegistro() {
-        return tipoRegistro;
-    }
-
-    public void setTipoRegistro(String tipoRegistro) {
-        this.tipoRegistro = tipoRegistro;
+    public void setFechaHoraSalida(LocalDateTime fechaHoraSalida) {
+        this.fechaHoraSalida = fechaHoraSalida;
     }
 
     public String getMatricula() {
@@ -80,5 +63,21 @@ public class Asistencia {
     public void setMatricula(String matricula) {
         this.matricula = matricula;
     }
-    
+
+    public int getNumeroRegistroCurso() {
+        return numeroRegistroCurso;
+    }
+
+    public void setNumeroRegistroCurso(int numeroRegistroCurso) {
+        this.numeroRegistroCurso = numeroRegistroCurso;
+    }
+
+    public int getIdentificadorArea() {
+        return identificadorArea;
+    }
+
+    public void setIdentificadorArea(int identificadorArea) {
+        this.identificadorArea = identificadorArea;
+    }
+        
 }

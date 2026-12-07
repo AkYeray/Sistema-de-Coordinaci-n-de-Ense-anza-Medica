@@ -6,6 +6,7 @@ package interfaz;
 
 import excepciones.DAOException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 import modelo.pojo.Asistencia;
 
@@ -14,25 +15,19 @@ import modelo.pojo.Asistencia;
  * @author akyer
  */
 public interface IAsistenciaDAO {
-        void insertar(Asistencia asistencia)
+
+    boolean registrarEntrada(Asistencia asistencia) throws DAOException;
+    
+    boolean registrarSalida(int identificadorAsistencia,
+            LocalDateTime fechaHoraSalida) throws DAOException;
+
+    boolean tieneInscripcionRegistrada(String matriculaEstudiante) 
             throws DAOException;
 
-    void actualizar(Asistencia asistencia)
+    Integer obtenerNumeroRegistroCursoInscrito(String matriculaEstudiante)
             throws DAOException;
 
-    void eliminar(Integer idAsistencia)
-            throws DAOException;
-
-    Asistencia buscarPorId(Integer idAsistencia)
-            throws DAOException;
-
-    List<Asistencia> buscarPorMatricula(String matricula)
-            throws DAOException;
-
-    List<Asistencia> buscarPorFecha(LocalDate fecha)
-            throws DAOException;
-
-    List<Asistencia> listarTodos()
+    Asistencia obtenerAsistenciaAbiertaPorMatricula(String matriculaEstudiante)
             throws DAOException;
 }
 
