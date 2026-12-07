@@ -6,10 +6,12 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import modelo.dao.AsistenciaDAO;
 import modelo.dao.EstudianteDAO;
+import modelo.dao.InscripcionDAO;
 import modelo.pojo.Autenticacion;
 import modelo.pojo.Estudiante;
 import servicio.ServicioAsistencia;
 import servicio.ServicioEstudiante;
+import servicio.ServicioInscripcion;
 import utilidades.GestorVentanas;
 
 /**
@@ -52,6 +54,15 @@ public class FXMLMenuEstudianteController {
                             new AsistenciaDAO(conexion), estudianteDAO));
                     controlador.cargarEstudiante(estudiante);
                 });
+    }
+
+    @FXML
+    private void abrirMisCursos() {
+        GestorVentanas.<FXMLMisCursosController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLMisCursos.fxml", "Mis cursos",
+                (controlador, conexion) -> controlador.cargarCursos(
+                        new ServicioInscripcion(
+                                new InscripcionDAO(conexion)), matricula));
     }
 
     @FXML

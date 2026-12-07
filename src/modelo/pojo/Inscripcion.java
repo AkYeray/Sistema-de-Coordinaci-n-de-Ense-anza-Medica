@@ -18,6 +18,10 @@ public class Inscripcion {
     private Float calificacion;
     private Integer anioResidencia;
     private Estudiante estudiante;
+    private Curso curso;
+    private Boolean revisionSolicitada;
+    // null indica que la inscripción aún no tiene constancia
+    private Boolean constanciaValidada;
 
     public Inscripcion() {
     }
@@ -76,6 +80,30 @@ public class Inscripcion {
 
     public void setEstudiante(Estudiante estudiante) {
         this.estudiante = estudiante;
+    }
+
+    public Curso getCurso() {
+        return curso;
+    }
+
+    public void setCurso(Curso curso) {
+        this.curso = curso;
+    }
+
+    public Boolean getRevisionSolicitada() {
+        return revisionSolicitada;
+    }
+
+    public void setRevisionSolicitada(Boolean revisionSolicitada) {
+        this.revisionSolicitada = revisionSolicitada;
+    }
+
+    public Boolean getConstanciaValidada() {
+        return constanciaValidada;
+    }
+
+    public void setConstanciaValidada(Boolean constanciaValidada) {
+        this.constanciaValidada = constanciaValidada;
     }
 
     public LocalDate getFechaFin() {

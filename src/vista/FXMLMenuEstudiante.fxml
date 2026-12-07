@@ -56,8 +56,8 @@
                 <Button fx:id="btnRegistrarAsistencia" maxWidth="Infinity"
                         onAction="#abrirRegistrarAsistencia"
                         text="Registrar asistencia" />
-                <Button fx:id="btnConsultarCursos" disable="true"
-                        maxWidth="Infinity" text="Mis cursos" />
+                <Button fx:id="btnConsultarCursos" maxWidth="Infinity"
+                        onAction="#abrirMisCursos" text="Mis cursos" />
             </children>
         </VBox>
     </center>

@@ -13,9 +13,12 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import modelo.pojo.Curso;
 import modelo.pojo.Estudiante;
+import modelo.pojo.Horario;
 import modelo.pojo.Inscripcion;
 
 /**
@@ -43,6 +46,25 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
     private static final String CONSULTA_REGISTRAR_CALIFICACION =
             "UPDATE Inscripcion SET calificacion = ?, anioResidencia = ? "
             + "WHERE matricula = ? AND nrc = ? AND calificacion IS NULL";
+
+    private static final String CONSULTA_INSCRIPCIONES_ESTUDIANTE =
+            "SELECT i.matricula, i.nrc, i.fechaInicio, i.fechaFin, "
+            + "i.calificacion, i.anioResidencia, i.revisionSolicitada, "
+            + "c.nombre, c.descripcion, c.estatus, "
+            + "h.idHorario, h.dia, h.Entrada, h.Salida, "
+            + "co.estadoValidacion "
+            + "FROM Inscripcion i "
+            + "INNER JOIN Curso c ON c.nrc = i.nrc "
+            + "LEFT JOIN Horario h ON h.idHorario = c.idHorario "
+            + "LEFT JOIN Constancia co "
+            + "ON co.matricula = i.matricula AND co.nrc = i.nrc "
+            + "WHERE i.matricula = ? "
+            + "ORDER BY i.fechaInicio DESC, c.nombre";
+
+    private static final String CONSULTA_SOLICITAR_REVISION =
+            "UPDATE Inscripcion SET revisionSolicitada = TRUE "
+            + "WHERE matricula = ? AND nrc = ? "
+            + "AND calificacion IS NOT NULL AND revisionSolicitada = FALSE";
 
     private final Connection conexion;
 
@@ -124,6 +146,84 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
             throw new DAOException("Error al registrar la calificación.",
                     excepcion);
         }
+    }
+
+    @Override
+    public List<Inscripcion> obtenerInscripcionesPorEstudiante(
+            String matricula) throws DAOException {
+        List<Inscripcion> inscripciones = new ArrayList<>();
+        try (PreparedStatement sentencia = conexion.prepareStatement(
+                CONSULTA_INSCRIPCIONES_ESTUDIANTE)) {
+            sentencia.setString(1, matricula);
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    inscripciones.add(
+                            convertirInscripcionConCurso(resultado));
+                }
+            }
+            return inscripciones;
+        } catch (SQLException excepcion) {
+            throw new DAOException(
+                    "Error al consultar los cursos del estudiante.",
+                    excepcion);
+        }
+    }
+
+    @Override
+    public boolean solicitarRevision(String matricula, Integer nrc)
+            throws DAOException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_SOLICITAR_REVISION)) {
+            sentencia.setString(1, matricula);
+            sentencia.setInt(2, nrc);
+            return sentencia.executeUpdate() > 0;
+        } catch (SQLException excepcion) {
+            throw new DAOException(
+                    "Error al solicitar la revisión de la calificación.",
+                    excepcion);
+        }
+    }
+
+    private Inscripcion convertirInscripcionConCurso(ResultSet resultado)
+            throws SQLException {
+        Curso curso = new Curso();
+        curso.setNrc(resultado.getInt("nrc"));
+        curso.setNombre(resultado.getString("nombre"));
+        curso.setDescripcion(resultado.getString("descripcion"));
+        curso.setEstatus(resultado.getBoolean("estatus"));
+        // El curso puede no tener horario asignado
+        if (resultado.getObject("idHorario") != null) {
+            Horario horario = new Horario();
+            horario.setIdHorario(resultado.getInt("idHorario"));
+            horario.setDia(resultado.getInt("dia"));
+            // Se lee como LocalDateTime para no aplicar la zona horaria
+            horario.setEntrada(resultado.getObject("Entrada",
+                    LocalDateTime.class));
+            horario.setSalida(resultado.getObject("Salida",
+                    LocalDateTime.class));
+            curso.setHorario(horario);
+        }
+
+        Inscripcion inscripcion = new Inscripcion();
+        inscripcion.setMatriculaEstudiante(resultado.getString("matricula"));
+        inscripcion.setNrcCurso(curso.getNrc());
+        inscripcion.setFechaInicio(resultado.getObject("fechaInicio",
+                LocalDate.class));
+        inscripcion.setFechaFin(resultado.getObject("fechaFin",
+                LocalDate.class));
+        BigDecimal calificacion = resultado.getBigDecimal("calificacion");
+        inscripcion.setCalificacion(calificacion == null
+                ? null : calificacion.floatValue());
+        inscripcion.setAnioResidencia(
+                (Integer) resultado.getObject("anioResidencia"));
+        inscripcion.setRevisionSolicitada(
+                resultado.getBoolean("revisionSolicitada"));
+        // getBoolean devolvería false cuando no existe la constancia
+        Object estadoValidacion = resultado.getObject("estadoValidacion");
+        inscripcion.setConstanciaValidada(estadoValidacion == null
+                ? null : resultado.getBoolean("estadoValidacion"));
+        inscripcion.setCurso(curso);
+        return inscripcion;
     }
 
     private Inscripcion convertirInscripcion(ResultSet resultado)

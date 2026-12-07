@@ -48,4 +48,28 @@ public interface IInscripcionDAO {
      */
     boolean registrarCalificacion(Inscripcion inscripcion)
             throws DAOException;
+
+    /**
+     * Obtiene las inscripciones del estudiante con su curso, horario y
+     * estado de constancia, incluidas las de cursos dados de baja.
+     *
+     * @param matricula matrícula del estudiante
+     * @return las inscripciones del estudiante, de la más reciente a la
+     * más antigua
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    List<Inscripcion> obtenerInscripcionesPorEstudiante(String matricula)
+            throws DAOException;
+
+    /**
+     * Marca la solicitud de revisión de una calificación registrada que aún
+     * no tenía solicitud.
+     *
+     * @param matricula matrícula del estudiante
+     * @param nrc número de registro del curso
+     * @return false si no hay calificación o ya se había solicitado
+     * @throws DAOException si no es posible actualizar la base de datos
+     */
+    boolean solicitarRevision(String matricula, Integer nrc)
+            throws DAOException;
 }
