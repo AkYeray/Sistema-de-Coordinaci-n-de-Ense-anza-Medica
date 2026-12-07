@@ -10,12 +10,6 @@ import servicio.ServicioEstudiante;
 import utilidades.Utilidades;
 import utilidades.ValidadorCampos;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: Clase controladora para la vista del CU-ActualizarEstudiante
- */
-
 public class FXMLActualizarEstudianteController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -31,7 +25,6 @@ public class FXMLActualizarEstudianteController {
     private TextField campoApellidos;
 
     private ServicioEstudiante servicioEstudiante;
-    // Datos cargados al abrir, para detectar si se modificó algún campo
     private Estudiante estudianteOriginal;
 
     public void configurarServicio(ServicioEstudiante servicioEstudiante) {
@@ -58,7 +51,6 @@ public class FXMLActualizarEstudianteController {
         estudianteModificado.setApellidos(campoApellidos.getText());
 
         if (!hayCambios()) {
-            // FA-01
             Utilidades.mostrarAlertaSimple(
                     "Sin modificación",
                     "No se ha modificado algún campo",
@@ -84,7 +76,6 @@ public class FXMLActualizarEstudianteController {
                 );
             }
         } catch (IllegalArgumentException excepcionValidacion) {
-            // FA-02: se agrega el detalle para saber qué campo corregir
             Utilidades.mostrarAlertaSimple(
                     "Campos no válidos",
                     ServicioEstudiante.MENSAJE_CAMPOS_NO_VALIDOS + "\n"
@@ -92,7 +83,6 @@ public class FXMLActualizarEstudianteController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar",
                     MENSAJE_ERROR_CONEXION,

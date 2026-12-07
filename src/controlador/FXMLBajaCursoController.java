@@ -22,11 +22,6 @@ import modelo.pojo.Horario;
 import servicio.ServicioCurso;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-11 Dar de baja curso.
- */
 public class FXMLBajaCursoController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -84,7 +79,6 @@ public class FXMLBajaCursoController {
             tblCursos.setItems(FXCollections.observableArrayList(
                     cursosEncontrados));
             if (cursosEncontrados.isEmpty()) {
-                // FA-02
                 Utilidades.mostrarAlertaSimple("Sin resultados",
                         "No se encontraron cursos con ese nombre",
                         Alert.AlertType.INFORMATION);
@@ -93,7 +87,6 @@ public class FXMLBajaCursoController {
             Utilidades.mostrarAlertaSimple("Dato requerido",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
@@ -110,7 +103,6 @@ public class FXMLBajaCursoController {
             return;
         }
         if (!confirmarBaja(cursoSeleccionado)) {
-            // FA-01
             Utilidades.mostrarAlertaSimple("Operación cancelada",
                     "Operación cancelada", Alert.AlertType.INFORMATION);
             return;
@@ -123,14 +115,12 @@ public class FXMLBajaCursoController {
                         "Curso dado de baja exitosamente",
                         Alert.AlertType.INFORMATION);
             } else {
-                // Otro usuario pudo darlo de baja después de la búsqueda
                 tblCursos.getItems().remove(cursoSeleccionado);
                 Utilidades.mostrarAlertaSimple("Sin cambios",
                         "El curso ya no está activo.",
                         Alert.AlertType.WARNING);
             }
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
@@ -150,7 +140,6 @@ public class FXMLBajaCursoController {
         return respuesta.isPresent() && respuesta.get() == btnConfirmar;
     }
 
-    // El prototipo marca la selección con un botón de opción por fila
     private void configurarColumnaSeleccion() {
         colSeleccion.setCellFactory(columna -> new TableCell<Curso, Void>() {
             private final RadioButton rbSeleccion = new RadioButton();

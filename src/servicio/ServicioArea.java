@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package servicio;
 
 import excepciones.DAOException;
@@ -10,12 +6,6 @@ import java.util.List;
 import modelo.pojo.Area;
 import utilidades.ValidadorCampos;
 
-/**
- * Autor: Hernandez Rivera Jhonatan Yeray
- * Fecha creación: 05/12/2026
- * Descripción: clase intermedia de la clase AreaDAO y su determinados 
- *  Controllers
- */
 public class ServicioArea {
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_DESCRIPCION = 255;

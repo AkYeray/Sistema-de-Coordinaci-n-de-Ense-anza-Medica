@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controlador;
 
 import excepciones.DAOException;
@@ -18,12 +14,6 @@ import servicio.ServicioCurso;
 import utilidades.Utilidades;
 import utilidades.ValidadorCampos;
  
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 05/12/2026
- *  Descripcion: Controlador De la vista del CU-RegistrarCurso
- */
-
 public class FXMLRegistroCursoController {
 
     @FXML
@@ -134,12 +124,10 @@ public class FXMLRegistroCursoController {
 
     private Horario crearHorario() {
         Horario horario = new Horario();
-        // El día se guarda como número: 1 = Lunes ... 7 = Domingo
         int indiceDia = selectorDia.getSelectionModel().getSelectedIndex();
         horario.setDia(indiceDia < 0 ? null : indiceDia + 1);
         LocalTime horaEntrada = selectorHoraEntrada.getValue();
         LocalTime horaSalida = selectorHoraSalida.getValue();
-        // La BD guarda DATETIME; se usa la fecha del registro
         LocalDate fechaRegistro = LocalDate.now();
         if (horaEntrada != null) {
             horario.setEntrada(fechaRegistro.atTime(horaEntrada));

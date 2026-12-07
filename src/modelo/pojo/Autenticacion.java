@@ -1,10 +1,5 @@
 package modelo.pojo;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Resultado de un intento de inicio de sesión.
- */
 public class Autenticacion {
 
     private final boolean accesoPermitido;

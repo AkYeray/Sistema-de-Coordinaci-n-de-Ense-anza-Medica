@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo;
 
 import java.io.IOException;
@@ -11,11 +7,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.Properties;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: Clase que permite realizar la conexion a la base de datos
- */
 public class ConexionBaseDatos {
     private static final Properties  propiedades = new Properties();
 

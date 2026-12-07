@@ -12,11 +12,6 @@ import modelo.pojo.Guardia;
 import servicio.ServicioGuardia;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-14 Registrar guardia.
- */
 public class FXMLRegistroGuardiaController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -42,7 +37,6 @@ public class FXMLRegistroGuardiaController {
 
     @FXML
     private void initialize() {
-        // Limitar la captura evita datos que la base de datos rechazaría
         limitarLongitud(txtNombre, ServicioGuardia.LONGITUD_MAXIMA_NOMBRE);
         limitarLongitud(txtDescripcion,
                 ServicioGuardia.LONGITUD_MAXIMA_DESCRIPCION);
@@ -54,7 +48,6 @@ public class FXMLRegistroGuardiaController {
         boolean descripcionVacia = marcarSiVacio(txtDescripcion);
         try {
             if (nombreVacio || descripcionVacia) {
-                // FA-02: se muestra el mismo mensaje que valida el servicio
                 throw new IllegalArgumentException(
                         "Existen campos vacíos o con datos inválidos");
             }
@@ -65,17 +58,14 @@ public class FXMLRegistroGuardiaController {
                     Alert.AlertType.INFORMATION);
             cerrarVentana();
         } catch (IllegalArgumentException excepcion) {
-            // FA-02 y FA-03
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // FA-01: se cierra sin registrar la guardia
     @FXML
     private void cancelar() {
         cerrarVentana();

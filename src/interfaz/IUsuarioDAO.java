@@ -3,12 +3,6 @@ package interfaz;
 import excepciones.DAOException;
 import modelo.pojo.Usuario;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Contrato de las consultas de usuarios que requiere el inicio
- * de sesión.
- */
 public interface IUsuarioDAO {
 
     /**

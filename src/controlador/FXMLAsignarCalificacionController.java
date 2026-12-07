@@ -28,11 +28,6 @@ import servicio.ServicioCurso;
 import servicio.ServicioInscripcion;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-12 Asignar calificaciones.
- */
 public class FXMLAsignarCalificacionController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -129,7 +124,6 @@ public class FXMLAsignarCalificacionController {
             tblCursos.setItems(FXCollections.observableArrayList(
                     cursosEncontrados));
             if (cursosEncontrados.isEmpty()) {
-                // FA-01
                 Utilidades.mostrarAlertaSimple("Sin resultados",
                         "No se encontraron cursos concluidos con ese nombre",
                         Alert.AlertType.INFORMATION);
@@ -138,7 +132,6 @@ public class FXMLAsignarCalificacionController {
             Utilidades.mostrarAlertaSimple("Dato requerido",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
@@ -181,12 +174,10 @@ public class FXMLAsignarCalificacionController {
         try {
             servicioInscripcion.verificarSinCalificacion(inscripcion);
         } catch (IllegalArgumentException excepcion) {
-            // FA-02
             Utilidades.mostrarAlertaSimple("Calificación existente",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
             return;
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
             return;
@@ -208,14 +199,12 @@ public class FXMLAsignarCalificacionController {
                             cursoSeleccionado.getNrc())));
             return true;
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
             return false;
         }
     }
 
-    // Se reutiliza el servicio de esta ventana para no abrir otra conexión
     private boolean abrirCapturaCalificacion(Inscripcion inscripcion) {
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource(
@@ -247,7 +236,6 @@ public class FXMLAsignarCalificacionController {
         pantallaVisible.setManaged(true);
     }
 
-    // El prototipo marca la selección con un botón de opción por fila
     private <T> void configurarColumnaSeleccion(TableView<T> tabla,
             TableColumn<T, Void> columna) {
         columna.setCellFactory(celdas -> new TableCell<T, Void>() {

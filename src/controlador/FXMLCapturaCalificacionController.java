@@ -14,12 +14,6 @@ import modelo.pojo.Inscripcion;
 import servicio.ServicioInscripcion;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la captura de calificación del CU-12 Asignar
- * calificaciones.
- */
 public class FXMLCapturaCalificacionController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -89,26 +83,22 @@ public class FXMLCapturaCalificacionController {
                         Alert.AlertType.INFORMATION);
                 cerrarVentana();
             } else {
-                // Otra persona pudo calificarlo mientras se capturaba
                 Utilidades.mostrarAlertaSimple("Sin cambios",
                         "El estudiante ya tiene una calificación registrada "
                         + "en este curso", Alert.AlertType.WARNING);
                 cerrarVentana();
             }
         } catch (IllegalArgumentException excepcion) {
-            // FA-04 y FA-05
             inscripcion.setCalificacion(null);
             inscripcion.setAnioResidencia(null);
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // FA-03: se cierra sin guardar
     @FXML
     private void cancelar() {
         cerrarVentana();

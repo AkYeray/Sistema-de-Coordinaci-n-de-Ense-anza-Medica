@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.dao;
 
 import excepciones.DAOException;
@@ -15,13 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.pojo.Estudiante;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: clase que integra las consultas a la base de datos de
- *  Estudiante
- *  
- */
 public class EstudianteDAO implements IEstudianteDAO{
     
     private static final String CONSULTA_EXISTE_POR_MATRICULA =
@@ -45,7 +34,6 @@ public class EstudianteDAO implements IEstudianteDAO{
     private static final String CONSULTA_ASIGNAR_AREA_ESTUDIANTE =
         "UPDATE Estudiante SET idArea = ? WHERE matricula = ?";
 
-    // PrC-03 del CU-07: solo se asigna si el estudiante aún no tiene tutor
     private static final String CONSULTA_ASIGNAR_TUTOR_ESTUDIANTE =
         "UPDATE Estudiante SET id_tutor = ? WHERE matricula = ? "
         + "AND id_tutor IS NULL";
@@ -80,8 +68,6 @@ public class EstudianteDAO implements IEstudianteDAO{
 
         String matriculaLimpia = estudiante.getMatricula() != null ? estudiante.getMatricula().trim() : "";
 
-        // FA-02: una matrícula repetida no es error de conexión, se informa
-        // con false
         if (buscarPorMatricula(matriculaLimpia)) {
             return false;
         }
@@ -95,7 +81,6 @@ public class EstudianteDAO implements IEstudianteDAO{
             return filasInsertadas > 0;
 
         } catch (SQLException excepcion) {
-            // Otro usuario pudo registrar la misma matrícula al mismo tiempo
             if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
                 return false;
             }
@@ -220,7 +205,6 @@ public class EstudianteDAO implements IEstudianteDAO{
             sentenciaPreparada.setInt(1, identificadorTutor);
             sentenciaPreparada.setString(2, matriculaEstudiante);
 
-            // false si el estudiante ya tenía tutor
             int filasActualizadas = sentenciaPreparada.executeUpdate();
             return filasActualizadas > 0;
 

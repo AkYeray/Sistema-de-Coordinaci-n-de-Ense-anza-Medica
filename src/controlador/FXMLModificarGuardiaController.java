@@ -22,11 +22,6 @@ import modelo.pojo.Guardia;
 import servicio.ServicioGuardia;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la búsqueda del CU-15 Modificar guardia.
- */
 public class FXMLModificarGuardiaController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -73,7 +68,6 @@ public class FXMLModificarGuardiaController {
             tblGuardias.setItems(FXCollections.observableArrayList(
                     guardiasEncontradas));
             if (guardiasEncontradas.isEmpty()) {
-                // FA-01
                 Utilidades.mostrarAlertaSimple("Sin resultados",
                         "No se encontraron guardias con ese nombre",
                         Alert.AlertType.INFORMATION);
@@ -82,13 +76,11 @@ public class FXMLModificarGuardiaController {
             Utilidades.mostrarAlertaSimple("Dato requerido",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // El prototipo coloca un botón "Modificar" en cada fila
     private void configurarColumnaModificar() {
         colModificar.setCellFactory(columna ->
                 new TableCell<Guardia, Void>() {
@@ -107,7 +99,6 @@ public class FXMLModificarGuardiaController {
         });
     }
 
-    // Se reutiliza el servicio de esta ventana para no abrir otra conexión
     private void abrirEdicion(Guardia guardia) {
         tblGuardias.getSelectionModel().select(guardia);
         try {

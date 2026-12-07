@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.dao;
 
 import excepciones.DAOException;
@@ -14,19 +10,12 @@ import java.sql.Types;
 import java.time.LocalDateTime;
 import modelo.pojo.Asistencia;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 06/12/2026
- *  Descripcion: clase que integra las consultas a la base de datos de
- *  Asistencia
- */
 public class AsistenciaDAO implements IAsistenciaDAO {
 
     private static final String CONSULTA_INSERTAR_ASISTENCIA_ENTRADA =
             "INSERT INTO Asistencia (matricula, nrc, idArea,"
             + " fecha_hora_entrada, fecha_hora_salida) VALUES (?, ?, ?, ?, ?)";
 
-    // El horario del estudiante es el del curso vigente en que está inscrito
     private static final String CONSULTA_VERIFICAR_INSCRIPCION =
             "SELECT i.nrc FROM Inscripcion i "
             + "INNER JOIN Curso c ON c.nrc = i.nrc "
@@ -58,8 +47,6 @@ public class AsistenciaDAO implements IAsistenciaDAO {
             sentenciaPreparada.setString(1, asistencia.getMatricula());
             sentenciaPreparada.setInt(2, asistencia.getNumeroRegistroCurso());
             sentenciaPreparada.setInt(3, asistencia.getIdentificadorArea());
-            // LocalDateTime se guarda tal cual; Timestamp lo convertiría a
-            // la zona horaria del servidor (UTC) y adelantaría la hora
             sentenciaPreparada.setObject
         (4, asistencia.getFechaHoraAsistencia());
 
@@ -114,7 +101,6 @@ public class AsistenciaDAO implements IAsistenciaDAO {
                         ("nrc"));
                     asistencia.setIdentificadorArea(conjuntoResultados.getInt
                         ("idArea"));
-                    // Se lee como LocalDateTime para no aplicar la zona horaria
                     asistencia.setFechaHoraAsistencia(conjuntoResultados
                         .getObject("fecha_hora_entrada", LocalDateTime.class));
                     asistencia.setFechaHoraSalida(conjuntoResultados

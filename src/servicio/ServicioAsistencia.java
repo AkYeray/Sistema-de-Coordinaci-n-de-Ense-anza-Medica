@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package servicio;
 
 import excepciones.DAOException;
@@ -12,11 +8,6 @@ import modelo.pojo.Asistencia;
 import modelo.pojo.Estudiante;
 import utilidades.ValidadorCampos;
 
-/**
- * Autor: Hernandez Rivera Jhonatan Yeray Fecha creación: 05/12/2026
- * Descripción: clase intermedia de la clase AsistenciaDAO y su determinados
- * Controllers
- */
 public class ServicioAsistencia {
 
     public enum EstadoValidacionAsistencia {
@@ -83,7 +74,6 @@ public class ServicioAsistencia {
         String matriculaNormalizada = ValidadorCampos.normalizarTexto(matriculaEstudiante);
         ValidadorCampos.exigirTextoObligatorio(matriculaNormalizada, "matrícula");
 
-        // El CU-01 revisa primero el área (FA-01) y después el horario (FA-02)
         Estudiante estudiante = accesoDatosEstudiante.obtenerEstudiantePorMatricula(matriculaNormalizada);
         Integer identificadorArea = estudiante != null ? estudiante.getIdArea() : null;
         if (identificadorArea == null) {

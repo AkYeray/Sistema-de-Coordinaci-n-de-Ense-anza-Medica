@@ -19,12 +19,6 @@ import servicio.ServicioInscripcion;
 import servicio.ServicioPersonal;
 import utilidades.GestorVentanas;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Pantalla de inicio del personal con los casos de uso que le
- * corresponden.
- */
 public class FXMLMenuPersonalController {
 
     @FXML
@@ -49,8 +43,6 @@ public class FXMLMenuPersonalController {
                                 new EstudianteDAO(conexion))));
     }
 
-    // CU-05, CU-06 y CU-07 parten de la búsqueda del estudiante, como lo
-    // implementa la consulta de estudiante
     @FXML
     private void abrirConsultarEstudiante() {
         GestorVentanas.<FXMLConsultarEstudianteController>abrirVentanaModal(

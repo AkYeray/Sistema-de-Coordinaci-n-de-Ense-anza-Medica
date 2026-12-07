@@ -20,12 +20,6 @@ import modelo.pojo.Inscripcion;
 import servicio.ServicioInscripcion;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-19 Consultar cursos, donde el
- * estudiante revisa sus cursos, calificaciones y constancias.
- */
 public class FXMLMisCursosController {
 
     private static final String MENSAJE_ERROR_CONSULTA =
@@ -105,21 +99,18 @@ public class FXMLMisCursosController {
             cargarAnios();
             aplicarFiltros();
             if (inscripciones.isEmpty()) {
-                // FA-01; se muestra cuando la ventana ya está visible
                 Platform.runLater(() -> Utilidades.mostrarAlertaSimple(
                         "Sin cursos", "No tiene cursos asignados. "
                         + "Contacte a administración.",
                         Alert.AlertType.INFORMATION));
             }
         } catch (DAOException excepcion) {
-            // EX-01
             Platform.runLater(() -> Utilidades.mostrarAlertaSimple(
                     "Error de consulta", MENSAJE_ERROR_CONSULTA,
                     Alert.AlertType.ERROR));
         }
     }
 
-    // Los filtros trabajan sobre la lista ya consultada
     @FXML
     private void aplicarFiltros() {
         String anio = cbAnio.getValue();
@@ -138,7 +129,6 @@ public class FXMLMisCursosController {
         tblCursos.setItems(FXCollections.observableArrayList(filtradas));
     }
 
-    // FA-02: la solicitud queda guardada para que el personal la revise
     @FXML
     private void solicitarRevision() {
         Inscripcion inscripcion = tblCursos.getSelectionModel()
@@ -156,14 +146,12 @@ public class FXMLMisCursosController {
             Utilidades.mostrarAlertaSimple("Aviso",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de consulta",
                     MENSAJE_ERROR_CONSULTA, Alert.AlertType.ERROR);
         }
     }
 
     private void cargarAnios() {
-        // TreeSet ordena los años y quita los repetidos
         TreeSet<String> anios = new TreeSet<>();
         for (Inscripcion inscripcion : inscripciones) {
             anios.add(obtenerAnio(inscripcion));
@@ -192,7 +180,6 @@ public class FXMLMisCursosController {
                 + describirConstancia(inscripcion.getConstanciaValidada()));
         lblCalendario.setText("Calendario: " + formatearHorario(
                 inscripcion.getCurso().getHorario()));
-        // La descarga se habilitará cuando exista el archivo de constancia
         boolean constanciaValidada = Boolean.TRUE.equals(
                 inscripcion.getConstanciaValidada());
         btnDescargarConstancia.setDisable(true);

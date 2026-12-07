@@ -1,14 +1,5 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controlador;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: Controlador De la vista del CU-RegistrarEstudiante
- */
 import excepciones.DAOException;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -53,7 +44,6 @@ public class FXMLRegistroEstudianteController {
                 );
                 limpiarCampos();
             } else {
-                // FA-02
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
                         "Registro duplicado",
@@ -61,7 +51,6 @@ public class FXMLRegistroEstudianteController {
                 );
             }
         } catch (IllegalArgumentException excepcionValidacion) {
-            // FA-01: se agrega el detalle para saber qué campo corregir
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Datos inválidos",
@@ -69,7 +58,6 @@ public class FXMLRegistroEstudianteController {
                             + excepcionValidacion.getMessage()
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             mostrarAlerta(
                     Alert.AlertType.ERROR,
                     "Error de base de datos",

@@ -22,11 +22,6 @@ import modelo.pojo.Personal;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la búsqueda del CU-17 Modificar personal.
- */
 public class FXMLModificarPersonalController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -78,7 +73,6 @@ public class FXMLModificarPersonalController {
             tblPersonal.setItems(FXCollections.observableArrayList(
                     personalEncontrado));
             if (personalEncontrado.isEmpty()) {
-                // FA-01
                 Utilidades.mostrarAlertaSimple("Sin resultados",
                         "No se encontraron cuentas de personal con ese "
                         + "criterio de búsqueda",
@@ -88,13 +82,11 @@ public class FXMLModificarPersonalController {
             Utilidades.mostrarAlertaSimple("Dato requerido",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // El prototipo coloca un botón "Modificar" en cada fila
     private void configurarColumnaModificar() {
         colModificar.setCellFactory(columna ->
                 new TableCell<Personal, Void>() {
@@ -113,7 +105,6 @@ public class FXMLModificarPersonalController {
         });
     }
 
-    // Se reutiliza el servicio de esta ventana para no abrir otra conexión
     private void abrirEdicion(Personal personal) {
         tblPersonal.getSelectionModel().select(personal);
         try {

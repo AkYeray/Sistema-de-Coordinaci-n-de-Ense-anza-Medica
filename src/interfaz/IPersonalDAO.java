@@ -1,17 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package interfaz;
 
 import excepciones.DAOException;
 import java.util.List;
 import modelo.pojo.Personal;
 
-/**
- *
- * @author akyer
- */
 public interface IPersonalDAO {
     /**
      * Indica si ya hay personal registrado con el correo dado.

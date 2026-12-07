@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package controlador;
 
 import excepciones.DAOException;
@@ -15,11 +11,6 @@ import modelo.pojo.Estudiante;
 import servicio.ServicioAsistencia;
 import utilidades.Utilidades;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 05/12/2026
- *  Descripcion: Controlador De la vista del CU-RegistrarAsistencia
- */
 public class FXMLRegistrarAsistenciaController {
 
     private static final DateTimeFormatter FORMATO_FECHA_HORA =
@@ -111,7 +102,6 @@ public class FXMLRegistrarAsistenciaController {
                     etiquetaFechaHoraSalida.setText("-");
                     etiquetaEstadoRequisitos.setText("Sin horario asignado");
                     establecerBotones(false, false);
-                    // FA-02
                     Utilidades.mostrarAlertaSimple(
                             "Horario requerido",
                             ServicioAsistencia.MENSAJE_SIN_HORARIO,
@@ -124,7 +114,6 @@ public class FXMLRegistrarAsistenciaController {
                     etiquetaFechaHoraSalida.setText("-");
                     etiquetaEstadoRequisitos.setText("Sin área asignada");
                     establecerBotones(false, false);
-                    // FA-01
                     Utilidades.mostrarAlertaSimple(
                             "Área requerida",
                             ServicioAsistencia.MENSAJE_SIN_AREA,
@@ -142,7 +131,6 @@ public class FXMLRegistrarAsistenciaController {
             );
         } catch (DAOException excepcionAccesoDatos) {
             establecerBotones(false, false);
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error de validación",
                     MENSAJE_ERROR_CONEXION,
@@ -182,7 +170,6 @@ public class FXMLRegistrarAsistenciaController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al registrar entrada",
                     MENSAJE_ERROR_CONEXION,
@@ -222,7 +209,6 @@ public class FXMLRegistrarAsistenciaController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al registrar salida",
                     MENSAJE_ERROR_CONEXION,

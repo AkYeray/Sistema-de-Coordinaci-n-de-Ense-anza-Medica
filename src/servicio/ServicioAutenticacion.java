@@ -6,11 +6,6 @@ import modelo.pojo.Autenticacion;
 import modelo.pojo.Usuario;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Reglas para permitir o negar el inicio de sesión.
- */
 public class ServicioAutenticacion {
 
     private final IUsuarioDAO usuarioDAO;

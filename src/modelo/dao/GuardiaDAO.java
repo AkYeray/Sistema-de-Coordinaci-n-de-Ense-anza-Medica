@@ -10,11 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.pojo.Guardia;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Acceso a datos de las guardias en la base de datos.
- */
 public class GuardiaDAO implements IGuardiaDAO {
 
     private static final String CONSULTA_INSERTAR_GUARDIA =
@@ -50,7 +45,6 @@ public class GuardiaDAO implements IGuardiaDAO {
             sentencia.setString(2, guardia.getDescripcion());
             return sentencia.executeUpdate() > 0;
         } catch (SQLException excepcion) {
-            // Otra persona pudo registrar el mismo nombre tras la validación
             if (excepcion.getSQLState() != null && excepcion.getSQLState()
                     .startsWith(PREFIJO_VIOLACION_INTEGRIDAD)) {
                 return false;
@@ -120,7 +114,6 @@ public class GuardiaDAO implements IGuardiaDAO {
             sentencia.setInt(3, guardia.getIdGuardia());
             return sentencia.executeUpdate() > 0;
         } catch (SQLException excepcion) {
-            // Otra persona pudo usar el mismo nombre tras la validación
             if (excepcion.getSQLState() != null && excepcion.getSQLState()
                     .startsWith(PREFIJO_VIOLACION_INTEGRIDAD)) {
                 return false;

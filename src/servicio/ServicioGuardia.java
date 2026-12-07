@@ -6,12 +6,6 @@ import java.util.List;
 import modelo.pojo.Guardia;
 import utilidades.ValidadorCampos;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Reglas de negocio para el registro, la búsqueda y la
- * modificación de guardias.
- */
 public class ServicioGuardia {
 
     /** Longitud máxima del nombre, igual a la columna de la base de datos. */
@@ -88,7 +82,6 @@ public class ServicioGuardia {
         }
     }
 
-    // Normaliza los textos de la guardia para guardarlos sin espacios extra
     private void validarDatos(Guardia guardia) {
         ValidadorCampos.exigirObjetoNoNulo(guardia, "guardia");
         String nombre = ValidadorCampos.normalizarTexto(guardia.getNombre());

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.dao;
 
 import excepciones.DAOException;
@@ -18,13 +14,6 @@ import java.util.List;
 import modelo.pojo.Curso;
 import modelo.pojo.Horario;
 
-/**
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: clase que integra las consultas a la base de datos de
- *  Curso
- */
 public class CursoDAO implements ICursoDAO{
 
     private static final String CONSULTA_INSERTAR_CURSO =
@@ -34,7 +23,6 @@ public class CursoDAO implements ICursoDAO{
     private static final String CONSULTA_INSERTAR_HORARIO =
             "INSERT INTO Horario (dia, Entrada, Salida) VALUES (?, ?, ?)";
     
-    // Un curso dado de baja ya no está disponible para nuevas asignaciones
     private static final String CONSULTA_OBTENER_TODOS_CURSOS =
             "SELECT nrc, nombre, descripcion FROM Curso "
             + "WHERE estatus = TRUE ORDER BY nombre";
@@ -47,7 +35,6 @@ public class CursoDAO implements ICursoDAO{
             + "WHERE c.estatus = TRUE AND c.nombre LIKE ? "
             + "ORDER BY c.nombre";
 
-    // Concluido: alguna inscripción del curso terminó antes de hoy
     private static final String CONSULTA_BUSCAR_CURSOS_CONCLUIDOS =
             "SELECT c.nrc, c.nombre, c.descripcion, c.estatus, "
             + "h.idHorario, h.dia, h.Entrada, h.Salida "
@@ -71,8 +58,6 @@ public class CursoDAO implements ICursoDAO{
     @Override
     public boolean registrar(Curso curso) throws DAOException {
         try {
-            // El horario y el curso se guardan juntos para no dejar un
-            // horario sin curso cuando el registro del curso falla
             conexion.setAutoCommit(false);
             int identificadorHorario = insertarHorario(curso.getHorario());
             boolean registrado = insertarCurso(curso, identificadorHorario);
@@ -98,8 +83,6 @@ public class CursoDAO implements ICursoDAO{
         try (PreparedStatement sentencia = conexion.prepareStatement(
                 CONSULTA_INSERTAR_HORARIO, Statement.RETURN_GENERATED_KEYS)) {
             sentencia.setInt(1, horario.getDia());
-            // LocalDateTime se guarda tal cual; Timestamp lo convertiría a
-            // la zona horaria del servidor (UTC) y adelantaría la hora
             sentencia.setObject(2, horario.getEntrada());
             sentencia.setObject(3, horario.getSalida());
             sentencia.executeUpdate();
@@ -134,7 +117,6 @@ public class CursoDAO implements ICursoDAO{
         try {
             conexion.rollback();
         } catch (SQLException excepcion) {
-            // El error original es el que se informa al usuario
         }
     }
 
@@ -142,19 +124,18 @@ public class CursoDAO implements ICursoDAO{
         try {
             conexion.setAutoCommit(true);
         } catch (SQLException excepcion) {
-            // La conexión se cierra al cerrar la ventana
         }
     }
 
 
     @Override
     public void eliminar(Integer nrc) throws DAOException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
     public Curso buscarPorNrc(Integer nrc) throws DAOException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
@@ -236,7 +217,6 @@ public class CursoDAO implements ICursoDAO{
         Horario horario = new Horario();
         horario.setIdHorario(resultado.getInt("idHorario"));
         horario.setDia(resultado.getInt("dia"));
-        // Se lee como LocalDateTime para no aplicar la zona horaria
         horario.setEntrada(resultado.getObject("Entrada",
                 LocalDateTime.class));
         horario.setSalida(resultado.getObject("Salida",

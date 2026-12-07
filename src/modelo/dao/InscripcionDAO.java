@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.dao;
 
 import excepciones.DAOException;
@@ -21,10 +17,6 @@ import modelo.pojo.Estudiante;
 import modelo.pojo.Horario;
 import modelo.pojo.Inscripcion;
 
-/**
- *
- * @author akyer
- */
 public class InscripcionDAO implements IInscripcionDAO{
 
 private static final String CONSULTA_INSERTAR_INSCRIPCION =
@@ -42,7 +34,6 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
             "SELECT calificacion IS NOT NULL AS calificada "
             + "FROM Inscripcion WHERE matricula = ? AND nrc = ?";
 
-    // La condición evita sobrescribir una calificación ya registrada
     private static final String CONSULTA_REGISTRAR_CALIFICACION =
             "UPDATE Inscripcion SET calificacion = ?, anioResidencia = ? "
             + "WHERE matricula = ? AND nrc = ? AND calificacion IS NULL";
@@ -191,12 +182,10 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
         curso.setNombre(resultado.getString("nombre"));
         curso.setDescripcion(resultado.getString("descripcion"));
         curso.setEstatus(resultado.getBoolean("estatus"));
-        // El curso puede no tener horario asignado
         if (resultado.getObject("idHorario") != null) {
             Horario horario = new Horario();
             horario.setIdHorario(resultado.getInt("idHorario"));
             horario.setDia(resultado.getInt("dia"));
-            // Se lee como LocalDateTime para no aplicar la zona horaria
             horario.setEntrada(resultado.getObject("Entrada",
                     LocalDateTime.class));
             horario.setSalida(resultado.getObject("Salida",
@@ -218,7 +207,6 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
                 (Integer) resultado.getObject("anioResidencia"));
         inscripcion.setRevisionSolicitada(
                 resultado.getBoolean("revisionSolicitada"));
-        // getBoolean devolvería false cuando no existe la constancia
         Object estadoValidacion = resultado.getObject("estadoValidacion");
         inscripcion.setConstanciaValidada(estadoValidacion == null
                 ? null : resultado.getBoolean("estadoValidacion"));
@@ -243,7 +231,6 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
         BigDecimal calificacion = resultado.getBigDecimal("calificacion");
         inscripcion.setCalificacion(calificacion == null
                 ? null : calificacion.floatValue());
-        // getInt devolvería 0 cuando la columna es nula
         inscripcion.setAnioResidencia(
                 (Integer) resultado.getObject("anioResidencia"));
         inscripcion.setEstudiante(estudiante);

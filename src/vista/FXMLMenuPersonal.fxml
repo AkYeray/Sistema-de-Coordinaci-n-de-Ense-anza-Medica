@@ -12,7 +12,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Los botones deshabilitados son casos de uso aún sin implementar -->
 <BorderPane prefHeight="560.0" prefWidth="760.0"
             xmlns="http://javafx.com/javafx/8"
             xmlns:fx="http://javafx.com/fxml/1"

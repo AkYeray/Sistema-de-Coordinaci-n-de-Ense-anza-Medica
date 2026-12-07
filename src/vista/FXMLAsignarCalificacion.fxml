@@ -12,8 +12,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<!-- Las dos pantallas del prototipo comparten la ventana; solo una
-     está visible a la vez -->
 <StackPane prefHeight="500.0" prefWidth="780.0"
            xmlns="http://javafx.com/javafx/8"
            xmlns:fx="http://javafx.com/fxml/1"

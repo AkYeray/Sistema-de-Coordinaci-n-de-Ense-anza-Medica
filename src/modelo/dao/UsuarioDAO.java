@@ -9,11 +9,6 @@ import java.sql.SQLException;
 import modelo.ConexionBaseDatos;
 import modelo.pojo.Usuario;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Acceso a los datos de los usuarios en la base de datos.
- */
 public class UsuarioDAO implements IUsuarioDAO {
 
     private static final String MENSAJE_ERROR_CONSULTA =
@@ -44,8 +39,6 @@ public class UsuarioDAO implements IUsuarioDAO {
 
     @Override
     public boolean estaActivo(Integer idUsuario) throws DAOException {
-        // La cuenta se bloquea si se desactivó o si el personal fue dado
-        // de baja
         String consulta = "SELECT u.activo AND COALESCE(p.estatus, TRUE) "
                 + "AS activo "
                 + "FROM Usuario u "
@@ -97,7 +90,6 @@ public class UsuarioDAO implements IUsuarioDAO {
         usuario.setUsername(resultado.getString("nombreUsuario"));
         usuario.setTipoUsuario(resultado.getString("tipoUsuario"));
         usuario.setMatricula(resultado.getString("matricula"));
-        // getInt devolvería 0 cuando la columna es nula
         usuario.setIdTutor((Integer) resultado.getObject("id_tutor"));
         return usuario;
     }

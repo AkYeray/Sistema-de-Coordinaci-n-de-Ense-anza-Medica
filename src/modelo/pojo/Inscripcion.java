@@ -1,15 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.pojo;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author akyer
- */
 public class Inscripcion {
     private String matriculaEstudiante;
     private Integer nrcCurso;
@@ -20,7 +12,6 @@ public class Inscripcion {
     private Estudiante estudiante;
     private Curso curso;
     private Boolean revisionSolicitada;
-    // null indica que la inscripción aún no tiene constancia
     private Boolean constanciaValidada;
 
     public Inscripcion() {

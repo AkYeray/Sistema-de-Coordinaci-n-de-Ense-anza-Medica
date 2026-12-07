@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package modelo.dao;
 
 import excepciones.DAOException;
@@ -15,12 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.pojo.Area;
 
-/**
- * Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 05/12/2026
- *  Descripcion: clase que integra las consultas a la base de datos de
- *  Area
- */
 public class AreaDAO implements IAreaDAO{
 
     private static final String CONSULTA_INSERTAR_AREA =
@@ -84,12 +74,12 @@ public class AreaDAO implements IAreaDAO{
     
     @Override
     public Area buscarPorId(Integer idArea) throws DAOException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     @Override
     public Area buscarPorNombre(String nombre) throws DAOException {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     

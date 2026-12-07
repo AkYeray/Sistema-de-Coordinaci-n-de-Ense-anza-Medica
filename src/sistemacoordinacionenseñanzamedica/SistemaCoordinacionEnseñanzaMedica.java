@@ -9,11 +9,6 @@ import javafx.scene.control.Alert;
 import javafx.stage.Stage;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Clase principal que abre la vista de inicio de sesión.
- */
 public class SistemaCoordinacionEnseñanzaMedica extends Application {
 
     @Override

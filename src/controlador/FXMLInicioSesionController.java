@@ -16,11 +16,6 @@ import modelo.pojo.Autenticacion;
 import servicio.ServicioAutenticacion;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 01/12/2026
- * Descripción: Controlador de la vista de inicio de sesión.
- */
 public class FXMLInicioSesionController {
 
     private static final String TIPO_ESTUDIANTE = "ESTUDIANTE";

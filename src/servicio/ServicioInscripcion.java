@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package servicio;
 
 import excepciones.DAOException;
@@ -11,12 +7,6 @@ import java.util.List;
 import modelo.pojo.Inscripcion;
 import utilidades.ValidadorCampos;
 
-/**
-*   Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: clase intermedia de la clase InscripcionDAO y su determinados 
- *  Controllers
- */
 public class ServicioInscripcion {
     private static final float CALIFICACION_MINIMA = 0f;
     private static final float CALIFICACION_MAXIMA = 10f;

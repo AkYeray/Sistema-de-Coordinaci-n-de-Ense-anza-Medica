@@ -1,7 +1,3 @@
-   /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package servicio;
 
 import excepciones.DAOException;
@@ -11,12 +7,6 @@ import modelo.pojo.Curso;
 import modelo.pojo.Horario;
 import utilidades.ValidadorCampos;
 
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 05/12/2026
- *  Descripcion: clase intermedia de la clase CursoDAO y su determinados 
- *  Controllers
- */
 public class ServicioCurso {
     private static final int VALOR_MINIMO_NRC = 1;
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;

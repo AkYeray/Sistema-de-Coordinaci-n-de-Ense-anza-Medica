@@ -13,12 +13,6 @@ import javafx.stage.Stage;
 import javafx.stage.Window;
 import modelo.ConexionBaseDatos;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Abre las ventanas de los casos de uso con una conexión a la
- * base de datos que se cierra al cerrar la ventana.
- */
 public class GestorVentanas {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -109,7 +103,6 @@ public class GestorVentanas {
         try {
             conexion.close();
         } catch (SQLException excepcion) {
-            // La ventana ya se cerró; no hay nada que avisar al usuario
         }
     }
 }

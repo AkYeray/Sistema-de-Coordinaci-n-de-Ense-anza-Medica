@@ -13,12 +13,6 @@ import modelo.pojo.Personal;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la ventana de edición del CU-17 Modificar
- * personal.
- */
 public class FXMLEdicionPersonalController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -45,7 +39,6 @@ public class FXMLEdicionPersonalController {
     private void initialize() {
         cbRol.setItems(FXCollections.observableArrayList(
                 ServicioPersonal.ROLES));
-        // Limitar la captura evita datos que la base de datos rechazaría
         limitarLongitud(txtNombre, ServicioPersonal.LONGITUD_MAXIMA_NOMBRE);
         limitarLongitud(txtApellidos,
                 ServicioPersonal.LONGITUD_MAXIMA_NOMBRE);
@@ -65,7 +58,6 @@ public class FXMLEdicionPersonalController {
         txtNombre.setText(personal.getNombre());
         txtApellidos.setText(personal.getApellidos());
         txtCorreo.setText(personal.getCorreo());
-        // Un rol fuera del catálogo queda vacío para que se elija uno válido
         if (ServicioPersonal.ROLES.contains(personal.getRol())) {
             cbRol.setValue(personal.getRol());
         }
@@ -83,12 +75,10 @@ public class FXMLEdicionPersonalController {
     @FXML
     private void actualizarPersonal() {
         if (!validarCampos()) {
-            // FA-03
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     MENSAJE_DATOS_INVALIDOS, Alert.AlertType.WARNING);
             return;
         }
-        // Se edita una copia para no alterar la fila de la búsqueda si falla
         Personal personalModificado = new Personal(personal.getIdPersonal(),
                 txtNombre.getText(), txtApellidos.getText(),
                 txtCorreo.getText(), cbRol.getValue(),
@@ -102,23 +92,19 @@ public class FXMLEdicionPersonalController {
                     Alert.AlertType.INFORMATION);
             cerrarVentana();
         } catch (IllegalArgumentException excepcion) {
-            // FA-03 y FA-04
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // FA-02: se cierra sin guardar los cambios
     @FXML
     private void cancelar() {
         cerrarVentana();
     }
 
-    // Marca cada campo con error para que el personal lo identifique
     private boolean validarCampos() {
         boolean nombreValido = marcarCampo(txtNombre,
                 !estaVacio(txtNombre.getText()));

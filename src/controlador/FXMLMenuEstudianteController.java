@@ -14,12 +14,6 @@ import servicio.ServicioEstudiante;
 import servicio.ServicioInscripcion;
 import utilidades.GestorVentanas;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Pantalla de inicio del estudiante con los casos de uso que le
- * corresponden.
- */
 public class FXMLMenuEstudianteController {
 
     @FXML

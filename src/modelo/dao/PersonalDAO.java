@@ -11,11 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 import modelo.pojo.Personal;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Acceso a datos del personal y de su cuenta de acceso.
- */
 public class PersonalDAO implements IPersonalDAO {
 
     private static final String CONSULTA_EXISTE_CORREO =
@@ -39,11 +34,9 @@ public class PersonalDAO implements IPersonalDAO {
     private static final String CONSULTA_ACTUALIZAR_PERSONAL =
             "UPDATE Personal SET nombre = ?, apellidos = ?, correo = ?, "
             + "rol = ? WHERE id_tutor = ?";
-    // Solo cambia el usuario si era el correo; otros usuarios se conservan
     private static final String CONSULTA_ACTUALIZAR_USUARIO =
             "UPDATE Usuario SET nombreUsuario = ? "
             + "WHERE id_tutor = ? AND nombreUsuario = ?";
-    // Solo el personal activo con rol Tutor puede asignarse a un estudiante
     private static final String CONSULTA_TUTORES_ACTIVOS =
             "SELECT id_tutor, nombre, apellidos, correo, rol, estatus "
             + "FROM Personal WHERE rol = 'Tutor' AND estatus = TRUE "
@@ -76,7 +69,6 @@ public class PersonalDAO implements IPersonalDAO {
         }
     }
 
-    // Personal y Usuario se guardan juntos para no dejar personal sin cuenta
     @Override
     public boolean registrar(Personal personal, String contrasenaCifrada)
             throws DAOException {
@@ -90,7 +82,6 @@ public class PersonalDAO implements IPersonalDAO {
             return true;
         } catch (SQLException excepcion) {
             deshacerCambios();
-            // Otra persona pudo registrar el mismo correo tras la validación
             if (excepcion.getSQLState() != null && excepcion.getSQLState()
                     .startsWith(PREFIJO_VIOLACION_INTEGRIDAD)) {
                 return false;
@@ -156,7 +147,6 @@ public class PersonalDAO implements IPersonalDAO {
         }
     }
 
-    // Personal y Usuario se actualizan juntos para que el acceso no se pierda
     @Override
     public boolean actualizar(Personal personal, String correoAnterior)
             throws DAOException {
@@ -169,7 +159,6 @@ public class PersonalDAO implements IPersonalDAO {
             return true;
         } catch (SQLException excepcion) {
             deshacerCambios();
-            // Otra persona pudo usar el mismo correo tras la validación
             if (excepcion.getSQLState() != null && excepcion.getSQLState()
                     .startsWith(PREFIJO_VIOLACION_INTEGRIDAD)) {
                 return false;
@@ -249,7 +238,6 @@ public class PersonalDAO implements IPersonalDAO {
         try {
             conexion.rollback();
         } catch (SQLException excepcion) {
-            // Si falla, la transacción se descarta al cerrar la conexión
         }
     }
 
@@ -257,7 +245,6 @@ public class PersonalDAO implements IPersonalDAO {
         try {
             conexion.setAutoCommit(true);
         } catch (SQLException excepcion) {
-            // La conexión se cierra al cerrar la ventana
         }
     }
 }

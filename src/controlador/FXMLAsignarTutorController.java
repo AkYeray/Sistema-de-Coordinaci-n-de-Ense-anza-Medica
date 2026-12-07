@@ -21,11 +21,6 @@ import servicio.ServicioEstudiante;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-07 Asignar tutor.
- */
 public class FXMLAsignarTutorController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -91,14 +86,12 @@ public class FXMLAsignarTutorController {
             tblTutores.setItems(FXCollections.observableArrayList(tutores));
             if (tutores.isEmpty()) {
                 btnAsignar.setDisable(true);
-                // FA-01; se muestra cuando la ventana ya está visible
                 Platform.runLater(() -> Utilidades.mostrarAlertaSimple(
                         "Sin tutores", MENSAJE_SIN_TUTORES,
                         Alert.AlertType.INFORMATION));
             }
         } catch (DAOException excepcion) {
             btnAsignar.setDisable(true);
-            // EX-01
             Platform.runLater(() -> Utilidades.mostrarAlertaSimple(
                     "Error de conexión", MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR));
@@ -122,7 +115,6 @@ public class FXMLAsignarTutorController {
                 Utilidades.mostrarAlertaSimple("Asignación exitosa",
                         "Asignación exitosa", Alert.AlertType.INFORMATION);
             } else {
-                // Otro usuario pudo asignarle tutor después de la consulta
                 Utilidades.mostrarAlertaSimple("Sin cambios",
                         "El estudiante ya tiene un tutor asignado",
                         Alert.AlertType.WARNING);
@@ -132,13 +124,11 @@ public class FXMLAsignarTutorController {
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // El tutor se marca con un botón de opción por fila, como en el CU-11
     private void configurarColumnaSeleccion() {
         colSeleccion.setCellFactory(columna ->
                 new TableCell<Personal, Void>() {

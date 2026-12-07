@@ -11,12 +11,6 @@ import modelo.pojo.Personal;
 import utilidades.Utilidades;
 import utilidades.ValidadorCampos;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Reglas de negocio para el registro, la búsqueda y la
- * modificación del personal y de su cuenta de acceso.
- */
 public class ServicioPersonal {
 
     /** Longitud máxima del nombre y de los apellidos. */
@@ -29,7 +23,6 @@ public class ServicioPersonal {
 
     private static final Pattern PATRON_CORREO = Pattern.compile(
             "^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
-    // Se omiten caracteres parecidos (0/O, 1/l/I) para dictarla sin errores
     private static final String CARACTERES_CONTRASENA =
             "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
     private static final int LONGITUD_CONTRASENA = 10;
@@ -137,13 +130,11 @@ public class ServicioPersonal {
         return correo != null && PATRON_CORREO.matcher(correo).matches();
     }
 
-    // Normaliza los textos para guardarlos sin espacios extra
     private void validarDatos(Personal personal) {
         ValidadorCampos.exigirObjetoNoNulo(personal, "personal");
         String nombre = ValidadorCampos.normalizarTexto(personal.getNombre());
         String apellidos = ValidadorCampos.normalizarTexto(
                 personal.getApellidos());
-        // En minúsculas, el usuario para iniciar sesión es predecible
         String correo = ValidadorCampos.normalizarTexto(
                 personal.getCorreo()).toLowerCase();
         if (!esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)

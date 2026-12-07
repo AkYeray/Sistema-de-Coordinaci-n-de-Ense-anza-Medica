@@ -13,11 +13,6 @@ import modelo.pojo.Personal;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
 
-/**
- * Autor: Laurencio López Martínez
- * Fecha creación: 07/12/2026
- * Descripción: Controlador de la vista del CU-16 Registrar personal.
- */
 public class FXMLRegistroPersonalController {
 
     private static final String MENSAJE_ERROR_CONEXION =
@@ -51,7 +46,6 @@ public class FXMLRegistroPersonalController {
     private void initialize() {
         cbRol.setItems(FXCollections.observableArrayList(
                 ServicioPersonal.ROLES));
-        // Limitar la captura evita datos que la base de datos rechazaría
         limitarLongitud(txtNombre, ServicioPersonal.LONGITUD_MAXIMA_NOMBRE);
         limitarLongitud(txtApellidos,
                 ServicioPersonal.LONGITUD_MAXIMA_NOMBRE);
@@ -61,7 +55,6 @@ public class FXMLRegistroPersonalController {
     @FXML
     private void registrarPersonal() {
         if (!validarCampos()) {
-            // FA-02
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     MENSAJE_DATOS_INVALIDOS, Alert.AlertType.WARNING);
             return;
@@ -72,7 +65,6 @@ public class FXMLRegistroPersonalController {
         try {
             String contrasenaTemporal =
                     servicioPersonal.registrarPersonal(personal);
-            // Sin servidor de correo, la contraseña se entrega en persona
             Utilidades.mostrarAlertaSimple("Confirmación",
                     "Personal registrado exitosamente\n\n"
                     + "Usuario: " + personal.getCorreo() + "\n"
@@ -80,23 +72,19 @@ public class FXMLRegistroPersonalController {
                     Alert.AlertType.INFORMATION);
             cerrarVentana();
         } catch (IllegalArgumentException excepcion) {
-            // FA-02 y FA-03
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     excepcion.getMessage(), Alert.AlertType.WARNING);
         } catch (DAOException excepcion) {
-            // EX-01
             Utilidades.mostrarAlertaSimple("Error de conexión",
                     MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
-    // FA-01: se cierra sin registrar al personal
     @FXML
     private void cancelar() {
         cerrarVentana();
     }
 
-    // Marca cada campo con error para que el personal lo identifique
     private boolean validarCampos() {
         boolean nombreValido = marcarCampo(txtNombre,
                 !estaVacio(txtNombre.getText()));

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/javafx/FXMLController.java to edit this template
- */
 package controlador;
 
 import excepciones.DAOException;
@@ -24,12 +20,6 @@ import servicio.ServicioArea;
 import servicio.ServicioEstudiante;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
-
-/**
- *  Autor: Jhonatan Yeray Hernandez RIvera
- *  Fecha de creacion: 01/12/2026
- *  Descripcion: Clase controladora para la vista del CU-ConsutarEstudiante
- */
 
 public class FXMLConsultarEstudianteController {
 
@@ -116,7 +106,6 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al consultar",
                     MENSAJE_ERROR_CONEXION,
@@ -159,7 +148,6 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.ERROR
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar vista",
                     MENSAJE_ERROR_CONEXION,
@@ -210,7 +198,6 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.ERROR
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar vista",
                     MENSAJE_ERROR_CONEXION,
@@ -248,7 +235,6 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.ERROR
             );
         } catch (DAOException excepcionAccesoDatos) {
-            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar vista",
                     MENSAJE_ERROR_CONEXION,
@@ -273,7 +259,6 @@ public class FXMLConsultarEstudianteController {
         if (botonAsignarArea != null) {
             botonAsignarArea.setDisable(!habilitar);
         }
-        // PrC-03 del CU-07: solo se asigna tutor a quien aún no lo tiene
         if (botonAsignarTutor != null) {
             boolean tieneTutor = estudianteConsultado != null
                     && estudianteConsultado.getIdTutor() != null;
