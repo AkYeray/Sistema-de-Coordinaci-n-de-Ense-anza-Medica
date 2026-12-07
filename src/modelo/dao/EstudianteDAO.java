@@ -19,6 +19,10 @@ public class EstudianteDAO implements IEstudianteDAO{
     private static final String CONSULTA_INSERTAR_ESTUDIANTE =
             "INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES "
             + "(?, ?, ?)";
+
+    private static final String CONSULTA_INSERTAR_USUARIO =
+            "INSERT INTO Usuario (nombreUsuario, contrasena, tipoUsuario, "
+            + "matricula, activo) VALUES (?, ?, 'ESTUDIANTE', ?, TRUE)";
     
     private static final String CONSULTA_BUSCAR_POR_MATRICULA =
             "SELECT matricula, nombre, apellidos, id_tutor, idArea FROM Estudiante WHERE"
@@ -61,7 +65,8 @@ public class EstudianteDAO implements IEstudianteDAO{
     }
     
     @Override
-    public boolean registrar(Estudiante estudiante)throws DAOException{
+    public boolean registrar(Estudiante estudiante, String contrasenaCifrada)
+            throws DAOException {
         if (estudiante == null) {
             throw new DAOException("El objeto estudiante no puede ser nulo.");
         }
@@ -72,19 +77,25 @@ public class EstudianteDAO implements IEstudianteDAO{
             return false;
         }
 
-        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_INSERTAR_ESTUDIANTE)) {
-            sentenciaPreparada.setString(1, matriculaLimpia);
-            sentenciaPreparada.setString(2, estudiante.getNombre());
-            sentenciaPreparada.setString(3, estudiante.getApellidos());
-
-            int filasInsertadas = sentenciaPreparada.executeUpdate();
-            return filasInsertadas > 0;
-
+        try {
+            conexion.setAutoCommit(false);
+            try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_INSERTAR_ESTUDIANTE)) {
+                sentenciaPreparada.setString(1, matriculaLimpia);
+                sentenciaPreparada.setString(2, estudiante.getNombre());
+                sentenciaPreparada.setString(3, estudiante.getApellidos());
+                sentenciaPreparada.executeUpdate();
+            }
+            insertarUsuario(matriculaLimpia, contrasenaCifrada);
+            conexion.commit();
+            return true;
         } catch (SQLException excepcion) {
+            deshacerCambios();
             if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
                 return false;
             }
             throw new DAOException("Error al registrar el estudiante en la base de datos.", excepcion);
+        } finally {
+            restablecerConfirmacionAutomatica();
         }
     }
     @Override
@@ -210,6 +221,31 @@ public class EstudianteDAO implements IEstudianteDAO{
 
         } catch (SQLException excepcion) {
             throw new DAOException("Error al asignar el tutor al estudiante en la base de datos.", excepcion);
+        }
+    }
+
+    private void insertarUsuario(String matricula, String contrasenaCifrada)
+            throws SQLException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_INSERTAR_USUARIO)) {
+            sentencia.setString(1, matricula);
+            sentencia.setString(2, contrasenaCifrada);
+            sentencia.setString(3, matricula);
+            sentencia.executeUpdate();
+        }
+    }
+
+    private void deshacerCambios() {
+        try {
+            conexion.rollback();
+        } catch (SQLException excepcion) {
+        }
+    }
+
+    private void restablecerConfirmacionAutomatica() {
+        try {
+            conexion.setAutoCommit(true);
+        } catch (SQLException excepcion) {
         }
     }
 }

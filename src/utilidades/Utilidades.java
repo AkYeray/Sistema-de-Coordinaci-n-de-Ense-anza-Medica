@@ -3,9 +3,15 @@ package utilidades;
 import java.io.UnsupportedEncodingException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import javafx.scene.control.Alert;
 
 public class Utilidades {
+    private static final String CARACTERES_CONTRASENA =
+            "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
+    private static final int LONGITUD_CONTRASENA = 10;
+    private static final SecureRandom GENERADOR_ALEATORIO = new SecureRandom();
+
     public static String generarCifradoSHA256(String dato) throws RuntimeException{  
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -41,5 +47,15 @@ public class Utilidades {
         alerta.setHeaderText(null);
         alerta.setContentText(contenido);
         alerta.showAndWait();
+    }
+
+    public static String generarContrasenaTemporal() {
+        StringBuilder contrasena = new StringBuilder(LONGITUD_CONTRASENA);
+        for (int i = 0; i < LONGITUD_CONTRASENA; i++) {
+            contrasena.append(CARACTERES_CONTRASENA.charAt(
+                    GENERADOR_ALEATORIO.nextInt(
+                            CARACTERES_CONTRASENA.length())));
+        }
+        return contrasena.toString();
     }
 }

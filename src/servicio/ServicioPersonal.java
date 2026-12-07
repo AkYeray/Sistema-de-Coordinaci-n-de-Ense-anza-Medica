@@ -2,7 +2,6 @@ package servicio;
 
 import excepciones.DAOException;
 import interfaz.IPersonalDAO;
-import java.security.SecureRandom;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -23,16 +22,12 @@ public class ServicioPersonal {
 
     private static final Pattern PATRON_CORREO = Pattern.compile(
             "^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
-    private static final String CARACTERES_CONTRASENA =
-            "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789";
-    private static final int LONGITUD_CONTRASENA = 10;
     private static final String MENSAJE_DATOS_INVALIDOS =
             "Existen campos vacíos o con datos inválidos";
     private static final String MENSAJE_CORREO_DUPLICADO =
             "Ya existe una cuenta registrada con este correo";
 
     private final IPersonalDAO accesoDatosPersonal;
-    private final SecureRandom generadorAleatorio = new SecureRandom();
 
     /**
      * Crea el servicio con el acceso a datos del personal.
@@ -60,7 +55,7 @@ public class ServicioPersonal {
         if (accesoDatosPersonal.existeCorreo(personal.getCorreo())) {
             throw new IllegalArgumentException(MENSAJE_CORREO_DUPLICADO);
         }
-        String contrasenaTemporal = generarContrasenaTemporal();
+        String contrasenaTemporal = Utilidades.generarContrasenaTemporal();
         if (!accesoDatosPersonal.registrar(personal,
                 Utilidades.generarCifradoSHA256(contrasenaTemporal))) {
             throw new IllegalArgumentException(MENSAJE_CORREO_DUPLICADO);
@@ -147,15 +142,5 @@ public class ServicioPersonal {
         personal.setNombre(nombre);
         personal.setApellidos(apellidos);
         personal.setCorreo(correo);
-    }
-
-    private String generarContrasenaTemporal() {
-        StringBuilder contrasena = new StringBuilder(LONGITUD_CONTRASENA);
-        for (int i = 0; i < LONGITUD_CONTRASENA; i++) {
-            contrasena.append(CARACTERES_CONTRASENA.charAt(
-                    generadorAleatorio.nextInt(
-                            CARACTERES_CONTRASENA.length())));
-        }
-        return contrasena.toString();
     }
 }

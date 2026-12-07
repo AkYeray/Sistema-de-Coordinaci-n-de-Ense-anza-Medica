@@ -35,12 +35,14 @@ public class FXMLRegistroEstudianteController {
         nuevoEstudiante.setApellidos(campoApellidos.getText());
 
         try {
-            boolean registrado = servicioEstudiante.registrarEstudiante(nuevoEstudiante);
-            if (registrado) {
+            String contrasenaTemporal = servicioEstudiante.registrarEstudiante(nuevoEstudiante);
+            if (contrasenaTemporal != null) {
                 mostrarAlerta(
                         Alert.AlertType.INFORMATION,
                         "Registro exitoso",
-                        "Registro exitoso"
+                        "Registro exitoso\n\n"
+                                + "Usuario: " + nuevoEstudiante.getMatricula() + "\n"
+                                + "Contraseña temporal: " + contrasenaTemporal
                 );
                 limpiarCampos();
             } else {

@@ -4,6 +4,7 @@ import excepciones.DAOException;
 import interfaz.IEstudianteDAO;
 import java.util.List;
 import modelo.pojo.Estudiante;
+import utilidades.Utilidades;
 import utilidades.ValidadorCampos;
 
 public class ServicioEstudiante {
@@ -28,7 +29,7 @@ public class ServicioEstudiante {
         this.accesoDatosEstudiante = accesoDatosEstudiante;
     }
 
-    public boolean registrarEstudiante(Estudiante estudiante) throws DAOException {
+    public String registrarEstudiante(Estudiante estudiante) throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(estudiante, "estudiante");
 
         String matriculaNormalizada = ValidadorCampos.normalizarTexto(estudiante.getMatricula());
@@ -47,10 +48,15 @@ public class ServicioEstudiante {
         validarFormato(estudiante);
 
         if (accesoDatosEstudiante.buscarPorMatricula(estudiante.getMatricula())) {
-            return false;
+            return null;
         }
 
-        return accesoDatosEstudiante.registrar(estudiante);
+        String contrasenaTemporal = Utilidades.generarContrasenaTemporal();
+        if (!accesoDatosEstudiante.registrar(estudiante,
+                Utilidades.generarCifradoSHA256(contrasenaTemporal))) {
+            return null;
+        }
+        return contrasenaTemporal;
     }
 
     private void validarFormato(Estudiante estudiante) {

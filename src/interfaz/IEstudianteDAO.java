@@ -6,7 +6,8 @@ import modelo.pojo.Estudiante;
 
 public interface IEstudianteDAO {
 
-    boolean registrar(Estudiante estudiante) throws DAOException;
+    boolean registrar(Estudiante estudiante, String contrasenaCifrada)
+            throws DAOException;
 
     boolean buscarPorMatricula(String matricula) throws DAOException;
 
