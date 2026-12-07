@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 import modelo.pojo.Guardia;
 import servicio.ServicioGuardia;
 import utilidades.Utilidades;
+import utilidades.ValidadorCampos;
 
 public class FXMLRegistroGuardiaController {
 
@@ -72,8 +73,7 @@ public class FXMLRegistroGuardiaController {
     }
 
     private boolean marcarSiVacio(TextInputControl campo) {
-        boolean vacio = campo.getText() == null
-                || campo.getText().trim().isEmpty();
+        boolean vacio = ValidadorCampos.estaVacio(campo.getText());
         campo.setStyle(vacio ? ESTILO_CAMPO_ERROR : "");
         return vacio;
     }

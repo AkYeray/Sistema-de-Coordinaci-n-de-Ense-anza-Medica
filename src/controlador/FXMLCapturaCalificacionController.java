@@ -13,6 +13,7 @@ import modelo.pojo.Estudiante;
 import modelo.pojo.Inscripcion;
 import servicio.ServicioInscripcion;
 import utilidades.Utilidades;
+import utilidades.ValidadorCampos;
 
 public class FXMLCapturaCalificacionController {
 
@@ -105,8 +106,8 @@ public class FXMLCapturaCalificacionController {
     }
 
     private Float leerCalificacion() {
-        String texto = txtCalificacion.getText() == null
-                ? "" : txtCalificacion.getText().trim();
+        String texto = ValidadorCampos.normalizarTexto(
+                txtCalificacion.getText());
         if (texto.isEmpty()) {
             return null;
         }

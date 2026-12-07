@@ -55,12 +55,12 @@ public class ServicioGuardia {
      * @throws DAOException si no es posible consultar la base de datos
      */
     public List<Guardia> buscarGuardias(String nombre) throws DAOException {
-        String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
-        if (nombreNormalizado.isEmpty()) {
+        if (ValidadorCampos.estaVacio(nombre)) {
             throw new IllegalArgumentException(
                     "Escribe el nombre de la guardia a buscar.");
         }
-        return accesoDatosGuardia.buscarPorNombre(nombreNormalizado);
+        return accesoDatosGuardia.buscarPorNombre(
+                ValidadorCampos.normalizarTexto(nombre));
     }
 
     /**
@@ -87,16 +87,12 @@ public class ServicioGuardia {
         String nombre = ValidadorCampos.normalizarTexto(guardia.getNombre());
         String descripcion = ValidadorCampos.normalizarTexto(
                 guardia.getDescripcion());
-        if (!esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)
-                || !esTextoValido(descripcion,
+        if (!ValidadorCampos.esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)
+                || !ValidadorCampos.esTextoValido(descripcion,
                         LONGITUD_MAXIMA_DESCRIPCION)) {
             throw new IllegalArgumentException(MENSAJE_DATOS_INVALIDOS);
         }
         guardia.setNombre(nombre);
         guardia.setDescripcion(descripcion);
-    }
-
-    private boolean esTextoValido(String texto, int longitudMaxima) {
-        return !texto.isEmpty() && texto.length() <= longitudMaxima;
     }
 }

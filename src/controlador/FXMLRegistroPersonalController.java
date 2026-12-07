@@ -12,6 +12,7 @@ import javafx.stage.Stage;
 import modelo.pojo.Personal;
 import servicio.ServicioPersonal;
 import utilidades.Utilidades;
+import utilidades.ValidadorCampos;
 
 public class FXMLRegistroPersonalController {
 
@@ -87,12 +88,13 @@ public class FXMLRegistroPersonalController {
 
     private boolean validarCampos() {
         boolean nombreValido = marcarCampo(txtNombre,
-                !estaVacio(txtNombre.getText()));
+                !ValidadorCampos.estaVacio(txtNombre.getText()));
         boolean apellidosValidos = marcarCampo(txtApellidos,
-                !estaVacio(txtApellidos.getText()));
+                !ValidadorCampos.estaVacio(txtApellidos.getText()));
         boolean correoValido = marcarCampo(txtCorreo,
                 ServicioPersonal.esCorreoValido(
-                        txtCorreo.getText().trim()));
+                        ValidadorCampos.normalizarTexto(
+                                txtCorreo.getText())));
         boolean rolValido = marcarCampo(cbRol, cbRol.getValue() != null);
         return nombreValido && apellidosValidos && correoValido && rolValido;
     }
@@ -100,10 +102,6 @@ public class FXMLRegistroPersonalController {
     private boolean marcarCampo(Control campo, boolean valido) {
         campo.setStyle(valido ? "" : ESTILO_CAMPO_ERROR);
         return valido;
-    }
-
-    private boolean estaVacio(String texto) {
-        return texto == null || texto.trim().isEmpty();
     }
 
     private void limitarLongitud(TextField campo, int longitudMaxima) {

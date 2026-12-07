@@ -78,14 +78,12 @@ public class ServicioPersonal {
      */
     public List<Personal> buscarPersonal(String criterio)
             throws DAOException {
-        String criterioNormalizado = ValidadorCampos.normalizarTexto(
-                criterio);
-        if (criterioNormalizado.isEmpty()) {
+        if (ValidadorCampos.estaVacio(criterio)) {
             throw new IllegalArgumentException(
                     "Escribe el nombre o correo del personal a buscar.");
         }
         return accesoDatosPersonal.buscarPorNombreOCorreo(
-                criterioNormalizado);
+                ValidadorCampos.normalizarTexto(criterio));
     }
 
     /**
@@ -137,9 +135,11 @@ public class ServicioPersonal {
                 personal.getApellidos());
         String correo = ValidadorCampos.normalizarTexto(
                 personal.getCorreo()).toLowerCase();
-        if (!esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)
-                || !esTextoValido(apellidos, LONGITUD_MAXIMA_NOMBRE)
-                || correo.length() > LONGITUD_MAXIMA_CORREO
+        if (!ValidadorCampos.esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)
+                || !ValidadorCampos.esTextoValido(apellidos,
+                        LONGITUD_MAXIMA_NOMBRE)
+                || !ValidadorCampos.esTextoValido(correo,
+                        LONGITUD_MAXIMA_CORREO)
                 || !esCorreoValido(correo)
                 || !ROLES.contains(personal.getRol())) {
             throw new IllegalArgumentException(MENSAJE_DATOS_INVALIDOS);
@@ -147,10 +147,6 @@ public class ServicioPersonal {
         personal.setNombre(nombre);
         personal.setApellidos(apellidos);
         personal.setCorreo(correo);
-    }
-
-    private boolean esTextoValido(String texto, int longitudMaxima) {
-        return !texto.isEmpty() && texto.length() <= longitudMaxima;
     }
 
     private String generarContrasenaTemporal() {

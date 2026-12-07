@@ -11,8 +11,18 @@ public class ValidadorCampos {
         return texto == null ? "" : texto.trim();
     }
 
+    public static boolean estaVacio(String valor) {
+        return normalizarTexto(valor).isEmpty();
+    }
+
+    public static boolean esTextoValido(String valor, int longitudMaxima) {
+        String textoNormalizado = normalizarTexto(valor);
+        return !textoNormalizado.isEmpty()
+                && textoNormalizado.length() <= longitudMaxima;
+    }
+
     public static void exigirTextoObligatorio(String valor, String nombreCampo) {
-        if (normalizarTexto(valor).isEmpty()) {
+        if (estaVacio(valor)) {
             throw new IllegalArgumentException("El campo '" + nombreCampo + "' es obligatorio.");
         }
     }
