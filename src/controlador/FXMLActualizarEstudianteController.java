@@ -8,6 +8,7 @@ import javafx.stage.Stage;
 import modelo.pojo.Estudiante;
 import servicio.ServicioEstudiante;
 import utilidades.Utilidades;
+import utilidades.ValidadorCampos;
 
 /**
  *  Autor: Jhonatan Yeray Hernandez RIvera
@@ -16,6 +17,9 @@ import utilidades.Utilidades;
  */
 
 public class FXMLActualizarEstudianteController {
+
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
 
     @FXML
     private TextField campoMatricula;
@@ -27,6 +31,8 @@ public class FXMLActualizarEstudianteController {
     private TextField campoApellidos;
 
     private ServicioEstudiante servicioEstudiante;
+    // Datos cargados al abrir, para detectar si se modificó algún campo
+    private Estudiante estudianteOriginal;
 
     public void configurarServicio(ServicioEstudiante servicioEstudiante) {
         this.servicioEstudiante = servicioEstudiante;
@@ -36,6 +42,7 @@ public class FXMLActualizarEstudianteController {
         if (estudiante == null) {
             return;
         }
+        estudianteOriginal = estudiante;
         campoMatricula.setText(estudiante.getMatricula());
         campoMatricula.setEditable(false);
         campoNombre.setText(estudiante.getNombre());
@@ -50,13 +57,22 @@ public class FXMLActualizarEstudianteController {
         estudianteModificado.setNombre(campoNombre.getText());
         estudianteModificado.setApellidos(campoApellidos.getText());
 
+        if (!hayCambios()) {
+            // FA-01
+            Utilidades.mostrarAlertaSimple(
+                    "Sin modificación",
+                    "No se ha modificado algún campo",
+                    Alert.AlertType.INFORMATION
+            );
+            return;
+        }
 
         try {           
             boolean actualizado = servicioEstudiante.actualizarEstudiante(estudianteModificado);
             if (actualizado) {
                 Utilidades.mostrarAlertaSimple(
                         "Actualización exitosa",
-                        "Los datos del estudiante fueron actualizados correctamente.",
+                        "Actualización exitosa",
                         Alert.AlertType.INFORMATION
                 );
                 cerrarVentana();
@@ -68,18 +84,32 @@ public class FXMLActualizarEstudianteController {
                 );
             }
         } catch (IllegalArgumentException excepcionValidacion) {
+            // FA-02: se agrega el detalle para saber qué campo corregir
             Utilidades.mostrarAlertaSimple(
-                    "Datos inválidos",
-                    excepcionValidacion.getMessage(),
+                    "Campos no válidos",
+                    ServicioEstudiante.MENSAJE_CAMPOS_NO_VALIDOS + "\n"
+                            + excepcionValidacion.getMessage(),
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
+    }
+
+    private boolean hayCambios() {
+        if (estudianteOriginal == null) {
+            return true;
+        }
+        String nombre = ValidadorCampos.normalizarTexto(campoNombre.getText());
+        String apellidos = ValidadorCampos.normalizarTexto(
+                campoApellidos.getText());
+        return !nombre.equals(estudianteOriginal.getNombre())
+                || !apellidos.equals(estudianteOriginal.getApellidos());
     }
 
     @FXML

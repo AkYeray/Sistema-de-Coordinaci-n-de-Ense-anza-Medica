@@ -32,6 +32,9 @@ import utilidades.Utilidades;
 
 public class FXMLConsultarEstudianteController {
 
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
+
     @FXML
     private TextField campoMatriculaBusqueda;
 
@@ -104,9 +107,10 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.WARNING
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al consultar",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -146,9 +150,10 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.ERROR
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar vista",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -196,9 +201,10 @@ public class FXMLConsultarEstudianteController {
                     Alert.AlertType.ERROR
             );
         } catch (DAOException excepcionAccesoDatos) {
+            // EX-01
             Utilidades.mostrarAlertaSimple(
                     "Error al actualizar vista",
-                    excepcionAccesoDatos.getMessage(),
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }

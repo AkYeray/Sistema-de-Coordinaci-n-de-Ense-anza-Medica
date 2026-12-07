@@ -29,6 +29,9 @@ public class ServicioEstudiante {
     /** Mensaje del FA-01 del CU-04. */
     public static final String MENSAJE_DATOS_INVALIDOS =
             "Los datos ingresados son inválidos";
+    /** Mensaje del FA-02 del CU-05. */
+    public static final String MENSAJE_CAMPOS_NO_VALIDOS =
+            "Campos no válidos";
 
     private final IEstudianteDAO accesoDatosEstudiante;
 
@@ -70,6 +73,11 @@ public class ServicioEstudiante {
             throw new IllegalArgumentException(
                     "La matrícula debe ser una S seguida de 8 dígitos.");
         }
+        validarFormatoNombre(estudiante);
+    }
+
+    // Nombre y apellidos solo admiten letras (CU-04 y CU-05)
+    private void validarFormatoNombre(Estudiante estudiante) {
         if (!estudiante.getNombre().matches(PATRON_NOMBRE)
                 || !estudiante.getApellidos().matches(PATRON_NOMBRE)) {
             throw new IllegalArgumentException(
@@ -98,6 +106,10 @@ public class ServicioEstudiante {
         estudiante.setMatricula(matriculaNormalizada);
         estudiante.setNombre(nombreNormalizado);
         estudiante.setApellidos(apellidosNormalizados);
+
+        // FA-02 del CU-05: la matrícula no se modifica, solo se revisan
+        // nombre y apellidos
+        validarFormatoNombre(estudiante);
 
         return accesoDatosEstudiante.actualizar(estudiante);
     }

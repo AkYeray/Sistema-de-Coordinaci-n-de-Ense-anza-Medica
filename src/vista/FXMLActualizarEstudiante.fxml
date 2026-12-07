@@ -47,7 +47,7 @@
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
         <Button text="Cancelar" onAction="#cancelarActualizacion"/>
-        <Button text="Guardar cambios" onAction="#guardarCambios" defaultButton="true"/>
+        <Button text="Actualizar" onAction="#guardarCambios" defaultButton="true"/>
     </HBox>
 
 </VBox>
