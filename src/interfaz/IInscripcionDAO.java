@@ -13,24 +13,6 @@ import modelo.pojo.Inscripcion;
  * @author akyer
  */
 public interface IInscripcionDAO {
-    void insertar(Inscripcion inscripcion)
-            throws DAOException;
-
-    void actualizar(Inscripcion inscripcion)
-            throws DAOException;
-
-    void eliminar(String matricula, Integer nrc)
-            throws DAOException;
-
-    Inscripcion buscar(String matricula, Integer nrc)
-            throws DAOException;
-
-    List<Inscripcion> buscarPorMatricula(String matricula)
-            throws DAOException;
-
-    List<Inscripcion> buscarPorCurso(Integer nrc)
-            throws DAOException;
-
-    List<Inscripcion> listarTodos()
+    boolean registrar(Inscripcion inscripcion)
             throws DAOException;
 }

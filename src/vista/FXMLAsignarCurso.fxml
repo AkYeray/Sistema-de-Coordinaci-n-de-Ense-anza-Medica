@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controlador.FXMLAsignarCursoController"
+      spacing="16">
+
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <Label text="Asignar Curso a Estudiante"/>
+
+    <GridPane hgap="12" vgap="12">
+        <columnConstraints>
+            <ColumnConstraints minWidth="120" prefWidth="140"/>
+            <ColumnConstraints hgrow="ALWAYS" prefWidth="260"/>
+        </columnConstraints>
+
+        <Label text="Estudiante:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="selectorEstudiante"
+                  promptText="Selecciona un estudiante"
+                  maxWidth="Infinity"
+                  GridPane.rowIndex="0"
+                  GridPane.columnIndex="1"/>
+
+        <Label text="Curso:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="selectorCurso"
+                  promptText="Selecciona un curso"
+                  maxWidth="Infinity"
+                  GridPane.rowIndex="1"
+                  GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de inicio:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="selectorFechaInicio"
+                    promptText="Fecha de inicio"
+                    maxWidth="Infinity"
+                    GridPane.rowIndex="2"
+                    GridPane.columnIndex="1"/>
+
+        <Label text="Fecha de fin:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="selectorFechaFin"
+                    promptText="Fecha de fin"
+                    maxWidth="Infinity"
+                    GridPane.rowIndex="3"
+                    GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Asignar curso" onAction="#asignarCurso" defaultButton="true"/>
+    </HBox>
+
+</VBox>

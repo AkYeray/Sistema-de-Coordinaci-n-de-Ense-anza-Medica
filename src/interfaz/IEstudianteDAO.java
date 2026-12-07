@@ -23,5 +23,7 @@ public interface IEstudianteDAO {
             throws DAOException;
     
     boolean actualizar(Estudiante estudiante) throws DAOException;
+    
+    List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException;
 }
 

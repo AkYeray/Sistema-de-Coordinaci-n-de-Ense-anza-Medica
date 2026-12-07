@@ -4,6 +4,8 @@
  */
 package utilidades;
 
+import java.time.LocalDate;
+
 /**
  *  Autor: Jhonatan Yeray Hernandez RIvera
  *  Fecha de creacion: 01/12/2026
@@ -45,4 +47,18 @@ public class ValidadorCampos {
         }
     }
 
+    public static void exigirRangoFechasValido(
+        LocalDate fechaInicio,
+        LocalDate fechaFin,
+        String nombreFechaInicio,
+        String nombreFechaFin) {
+        exigirObjetoNoNulo(fechaInicio, nombreFechaInicio);
+        exigirObjetoNoNulo(fechaFin, nombreFechaFin);
+
+        if (fechaFin.isBefore(fechaInicio)) {
+            throw new IllegalArgumentException(
+                "La '" + nombreFechaFin + "' no puede ser anterior a la '" + nombreFechaInicio + "'."
+            );
+        }
+    }
 }

@@ -11,6 +11,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
+import java.util.ArrayList;
+import java.util.List;
 import modelo.pojo.Estudiante;
 
 /**
@@ -26,13 +28,19 @@ public class EstudianteDAO implements IEstudianteDAO{
             "SELECT 1 FROM Estudiante WHERE matricula = ?";
 
     private static final String CONSULTA_INSERTAR_ESTUDIANTE =
-            "INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES (?, ?, ?)";
+            "INSERT INTO Estudiante (matricula, nombre, apellidos) VALUES "
+            + "(?, ?, ?)";
     
     private static final String CONSULTA_BUSCAR_POR_MATRICULA =
-            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante WHERE matricula = ?";
+            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante WHERE"
+            + " matricula = ?";
     
     private static final String CONSULTA_ACTUALIZAR_ESTUDIANTE =
             "UPDATE Estudiante SET nombre = ?, apellidos = ? WHERE matricula = ?";
+    
+    private static final String CONSULTA_OBTENER_TODOS_ESTUDIANTES =
+            "SELECT matricula, nombre, apellidos, id_tutor FROM Estudiante "
+            + "ORDER BY apellidos, nombre";
     
     private final Connection conexion;
 
@@ -131,6 +139,36 @@ public class EstudianteDAO implements IEstudianteDAO{
                 );
             }
             throw new DAOException("Error al actualizar el estudiante en la base de datos.", excepcion);
+        }
+    }
+    
+    @Override
+    public List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException {
+        List<Estudiante> listaEstudiantes = new ArrayList<>();
+
+        try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_OBTENER_TODOS_ESTUDIANTES);
+             ResultSet conjuntoResultados = sentenciaPreparada.executeQuery()) {
+
+            while (conjuntoResultados.next()) {
+                Estudiante estudiante = new Estudiante();
+                estudiante.setMatricula(conjuntoResultados.getString("matricula"));
+                estudiante.setNombre(conjuntoResultados.getString("nombre"));
+                estudiante.setApellidos(conjuntoResultados.getString("apellidos"));
+
+                int identificadorTutor = conjuntoResultados.getInt("id_tutor");
+                if (!conjuntoResultados.wasNull()) {
+                    estudiante.setIdTutor(identificadorTutor);
+                } else {
+                    estudiante.setIdTutor(null);
+                }
+
+                listaEstudiantes.add(estudiante);
+            }
+
+            return listaEstudiantes;
+
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al consultar el listado de estudiantes.", excepcion);
         }
     }
 }

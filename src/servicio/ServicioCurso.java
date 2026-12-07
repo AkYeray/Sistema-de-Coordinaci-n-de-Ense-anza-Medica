@@ -6,6 +6,7 @@ package servicio;
 
 import excepciones.DAOException;
 import interfaz.ICursoDAO;
+import java.util.List;
 import modelo.pojo.Curso;
 import utilidades.ValidadorCampos;
 
@@ -44,6 +45,9 @@ public class ServicioCurso {
         curso.setDescripcion(descripcionNormalizada.isEmpty() ? null : descripcionNormalizada);
 
         return accesoDatosCurso.registrar(curso);
-
+    }
+    
+    public List<Curso> obtenerTodosLosCursos() throws DAOException {
+        return accesoDatosCurso.obtenerTodosLosCursos();
     }
 }

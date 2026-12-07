@@ -20,6 +20,5 @@ public interface ICursoDAO {
     Curso buscarPorNrc(Integer nrc)
             throws DAOException;
 
-    List<Curso> listarTodos()
-            throws DAOException;
+    List<Curso> obtenerTodosLosCursos() throws DAOException;
 }

@@ -11,8 +11,8 @@ import java.time.LocalDate;
  * @author akyer
  */
 public class Inscripcion {
-    private String matricula;
-    private Integer nrc;
+    private String matriculaEstudiante;
+    private Integer nrcCurso;
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
 
@@ -21,26 +21,26 @@ public class Inscripcion {
 
     public Inscripcion(String matricula, Integer nrc, LocalDate fechaInicio,
             LocalDate fechaFin) {
-        this.matricula = matricula;
-        this.nrc = nrc;
+        this.matriculaEstudiante = matricula;
+        this.nrcCurso = nrc;
         this.fechaInicio = fechaInicio;
         this.fechaFin = fechaFin;
     }
 
-    public String getMatricula() {
-        return matricula;
+    public String getMatriculaEstudiante() {
+        return matriculaEstudiante;
     }
 
-    public void setMatricula(String matricula) {
-        this.matricula = matricula;
+    public void setMatriculaEstudiante(String matriculaEstudiante) {
+        this.matriculaEstudiante = matriculaEstudiante;
     }
 
-    public Integer getNrc() {
-        return nrc;
+    public Integer getNrcCurso() {
+        return nrcCurso;
     }
 
-    public void setNrc(Integer nrc) {
-        this.nrc = nrc;
+    public void setNrcCurso(Integer nrcCurso) {
+        this.nrcCurso = nrcCurso;
     }
 
     public LocalDate getFechaInicio() {

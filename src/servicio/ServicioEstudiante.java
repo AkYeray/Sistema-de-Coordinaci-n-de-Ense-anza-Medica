@@ -6,6 +6,7 @@ package servicio;
 
 import excepciones.DAOException;
 import interfaz.IEstudianteDAO;
+import java.util.List;
 import modelo.pojo.Estudiante;
 import utilidades.ValidadorCampos;
 
@@ -72,5 +73,9 @@ public class ServicioEstudiante {
         estudiante.setApellidos(apellidosNormalizados);
 
         return accesoDatosEstudiante.actualizar(estudiante);
+    }
+
+    public List<Estudiante> obtenerTodosLosEstudiantes() throws DAOException {
+        return accesoDatosEstudiante.obtenerTodosLosEstudiantes();
     }
 }
