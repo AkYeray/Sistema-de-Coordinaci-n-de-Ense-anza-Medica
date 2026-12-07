@@ -132,6 +132,15 @@ public class FXMLMenuPersonalController {
     }
 
     @FXML
+    private void abrirModificarPersonal() {
+        GestorVentanas.<FXMLModificarPersonalController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLModificarPersonal.fxml",
+                "Modificar personal", (controlador, conexion) ->
+                        controlador.configurarServicio(new ServicioPersonal(
+                                new PersonalDAO(conexion))));
+    }
+
+    @FXML
     private void cerrarSesion() {
         GestorVentanas.cerrarSesion((Stage) obtenerVentana());
     }

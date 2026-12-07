@@ -14,8 +14,8 @@ import utilidades.ValidadorCampos;
 /**
  * Autor: Laurencio López Martínez
  * Fecha creación: 07/12/2026
- * Descripción: Reglas de negocio para el registro del personal y de su
- * cuenta de acceso.
+ * Descripción: Reglas de negocio para el registro, la búsqueda y la
+ * modificación del personal y de su cuenta de acceso.
  */
 public class ServicioPersonal {
 
@@ -73,6 +73,48 @@ public class ServicioPersonal {
             throw new IllegalArgumentException(MENSAJE_CORREO_DUPLICADO);
         }
         return contrasenaTemporal;
+    }
+
+    /**
+     * Busca al personal por nombre, apellidos o correo para modificarlo.
+     *
+     * @param criterio texto capturado en la búsqueda
+     * @return el personal que coincide con el criterio
+     * @throws IllegalArgumentException si no se escribió un criterio
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    public List<Personal> buscarPersonal(String criterio)
+            throws DAOException {
+        String criterioNormalizado = ValidadorCampos.normalizarTexto(
+                criterio);
+        if (criterioNormalizado.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Escribe el nombre o correo del personal a buscar.");
+        }
+        return accesoDatosPersonal.buscarPorNombreOCorreo(
+                criterioNormalizado);
+    }
+
+    /**
+     * Valida y guarda los cambios del personal.
+     *
+     * @param personal personal con los datos modificados
+     * @param correoAnterior correo que tenía antes de la modificación
+     * @throws IllegalArgumentException si hay campos vacíos, inválidos o el
+     * correo lo usa otra cuenta
+     * @throws DAOException si no es posible acceder a la base de datos
+     */
+    public void actualizarPersonal(Personal personal, String correoAnterior)
+            throws DAOException {
+        validarDatos(personal);
+        ValidadorCampos.exigirObjetoNoNulo(personal.getIdPersonal(),
+                "idPersonal");
+        if (accesoDatosPersonal.existeOtroCorreo(personal.getCorreo(),
+                personal.getIdPersonal())
+                || !accesoDatosPersonal.actualizar(personal,
+                        correoAnterior)) {
+            throw new IllegalArgumentException(MENSAJE_CORREO_DUPLICADO);
+        }
     }
 
     /**

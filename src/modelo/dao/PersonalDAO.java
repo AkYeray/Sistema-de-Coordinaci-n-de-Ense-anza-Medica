@@ -7,6 +7,8 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 import modelo.pojo.Personal;
 
 /**
@@ -25,6 +27,22 @@ public class PersonalDAO implements IPersonalDAO {
     private static final String CONSULTA_INSERTAR_USUARIO =
             "INSERT INTO Usuario (nombreUsuario, contrasena, tipoUsuario, "
             + "id_tutor, activo) VALUES (?, ?, 'PERSONAL', ?, TRUE)";
+    private static final String CONSULTA_BUSCAR_PERSONAL =
+            "SELECT id_tutor, nombre, apellidos, correo, rol, estatus "
+            + "FROM Personal "
+            + "WHERE CONCAT(nombre, ' ', apellidos) LIKE ? OR correo LIKE ? "
+            + "ORDER BY apellidos, nombre";
+    private static final String CONSULTA_EXISTE_OTRO_CORREO =
+            "SELECT 1 FROM Personal WHERE correo = ? AND id_tutor <> ? "
+            + "UNION SELECT 1 FROM Usuario WHERE nombreUsuario = ? "
+            + "AND (id_tutor IS NULL OR id_tutor <> ?)";
+    private static final String CONSULTA_ACTUALIZAR_PERSONAL =
+            "UPDATE Personal SET nombre = ?, apellidos = ?, correo = ?, "
+            + "rol = ? WHERE id_tutor = ?";
+    // Solo cambia el usuario si era el correo; otros usuarios se conservan
+    private static final String CONSULTA_ACTUALIZAR_USUARIO =
+            "UPDATE Usuario SET nombreUsuario = ? "
+            + "WHERE id_tutor = ? AND nombreUsuario = ?";
     private static final String PREFIJO_VIOLACION_INTEGRIDAD = "23";
 
     private final Connection conexion;
@@ -77,6 +95,103 @@ public class PersonalDAO implements IPersonalDAO {
         } finally {
             restablecerConfirmacionAutomatica();
         }
+    }
+
+    @Override
+    public List<Personal> buscarPorNombreOCorreo(String criterio)
+            throws DAOException {
+        List<Personal> personalEncontrado = new ArrayList<>();
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_BUSCAR_PERSONAL)) {
+            sentencia.setString(1, "%" + criterio + "%");
+            sentencia.setString(2, "%" + criterio + "%");
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                while (resultado.next()) {
+                    personalEncontrado.add(convertirPersonal(resultado));
+                }
+            }
+            return personalEncontrado;
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al buscar al personal.",
+                    excepcion);
+        }
+    }
+
+    @Override
+    public boolean existeOtroCorreo(String correo, Integer idPersonal)
+            throws DAOException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_EXISTE_OTRO_CORREO)) {
+            sentencia.setString(1, correo);
+            sentencia.setInt(2, idPersonal);
+            sentencia.setString(3, correo);
+            sentencia.setInt(4, idPersonal);
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                return resultado.next();
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al verificar el correo del "
+                    + "personal.", excepcion);
+        }
+    }
+
+    // Personal y Usuario se actualizan juntos para que el acceso no se pierda
+    @Override
+    public boolean actualizar(Personal personal, String correoAnterior)
+            throws DAOException {
+        try {
+            conexion.setAutoCommit(false);
+            actualizarDatosPersonal(personal);
+            actualizarNombreUsuario(personal.getCorreo(),
+                    personal.getIdPersonal(), correoAnterior);
+            conexion.commit();
+            return true;
+        } catch (SQLException excepcion) {
+            deshacerCambios();
+            // Otra persona pudo usar el mismo correo tras la validación
+            if (excepcion.getSQLState() != null && excepcion.getSQLState()
+                    .startsWith(PREFIJO_VIOLACION_INTEGRIDAD)) {
+                return false;
+            }
+            throw new DAOException("Error al actualizar al personal.",
+                    excepcion);
+        } finally {
+            restablecerConfirmacionAutomatica();
+        }
+    }
+
+    private void actualizarDatosPersonal(Personal personal)
+            throws SQLException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_ACTUALIZAR_PERSONAL)) {
+            sentencia.setString(1, personal.getNombre());
+            sentencia.setString(2, personal.getApellidos());
+            sentencia.setString(3, personal.getCorreo());
+            sentencia.setString(4, personal.getRol());
+            sentencia.setInt(5, personal.getIdPersonal());
+            sentencia.executeUpdate();
+        }
+    }
+
+    private void actualizarNombreUsuario(String correoNuevo,
+            int idPersonal, String correoAnterior) throws SQLException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_ACTUALIZAR_USUARIO)) {
+            sentencia.setString(1, correoNuevo);
+            sentencia.setInt(2, idPersonal);
+            sentencia.setString(3, correoAnterior);
+            sentencia.executeUpdate();
+        }
+    }
+
+    private Personal convertirPersonal(ResultSet resultado)
+            throws SQLException {
+        return new Personal(resultado.getInt("id_tutor"),
+                resultado.getString("nombre"),
+                resultado.getString("apellidos"),
+                resultado.getString("correo"),
+                resultado.getString("rol"),
+                resultado.getBoolean("estatus"));
     }
 
     private int insertarPersonal(Personal personal) throws SQLException {

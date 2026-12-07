@@ -129,8 +129,9 @@
                         onAction="#abrirRegistrarPersonal"
                         text="Registrar personal"
                         GridPane.columnIndex="1" GridPane.rowIndex="6" />
-                <Button fx:id="btnModificarPersonal" disable="true"
-                        maxWidth="Infinity" text="Modificar personal"
+                <Button fx:id="btnModificarPersonal" maxWidth="Infinity"
+                        onAction="#abrirModificarPersonal"
+                        text="Modificar personal"
                         GridPane.columnIndex="1" GridPane.rowIndex="7" />
             </children>
             <columnConstraints>

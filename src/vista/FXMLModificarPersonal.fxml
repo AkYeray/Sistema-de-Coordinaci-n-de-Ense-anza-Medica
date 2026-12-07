@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="460.0" prefWidth="780.0" spacing="10.0"
+      xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controlador.FXMLModificarPersonalController">
+    <padding>
+        <Insets bottom="20.0" left="25.0" right="25.0" top="20.0" />
+    </padding>
+    <children>
+        <Label text="Modificar personal">
+            <font>
+                <Font name="System Bold" size="18.0" />
+            </font>
+        </Label>
+        <Label text="Buscar usuario:">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Label>
+        <HBox spacing="10.0">
+            <children>
+                <TextField fx:id="txtCriterio"
+                           onAction="#buscarPersonal"
+                           promptText="Nombre o correo del usuario"
+                           HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnBuscar" onAction="#buscarPersonal"
+                        text="Buscar" />
+            </children>
+        </HBox>
+        <Label text="Usuarios encontrados">
+            <VBox.margin>
+                <Insets top="10.0" />
+            </VBox.margin>
+        </Label>
+        <TableView fx:id="tblPersonal" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colNombre" prefWidth="130.0"
+                             text="Nombre" />
+                <TableColumn fx:id="colApellidos" prefWidth="150.0"
+                             text="Apellidos" />
+                <TableColumn fx:id="colCorreo" prefWidth="200.0"
+                             text="Correo" />
+                <TableColumn fx:id="colRol" prefWidth="110.0" text="Rol" />
+                <TableColumn fx:id="colModificar" prefWidth="110.0"
+                             sortable="false" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>
