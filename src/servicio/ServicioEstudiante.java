@@ -21,6 +21,14 @@ public class ServicioEstudiante {
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_APELLIDOS = 100;
     private static final int VALOR_MINIMO_IDENTIFICADOR = 1;
+    // Matrícula institucional: S seguida de 8 dígitos (ej. S20012345)
+    private static final String PATRON_MATRICULA = "S\\d{8}";
+    // Letras (incluye acentos y ñ) y espacios
+    private static final String PATRON_NOMBRE = "[\\p{L} ]+";
+
+    /** Mensaje del FA-01 del CU-04. */
+    public static final String MENSAJE_DATOS_INVALIDOS =
+            "Los datos ingresados son inválidos";
 
     private final IEstudianteDAO accesoDatosEstudiante;
 
@@ -44,11 +52,29 @@ public class ServicioEstudiante {
         estudiante.setNombre(nombreNormalizado);
         estudiante.setApellidos(apellidosNormalizados);
 
-        if (accesoDatosEstudiante.buscarPorMatricula(matriculaNormalizada)) {
-            throw new DAOException("Ya existe un estudiante registrado con la matrícula: " + matriculaNormalizada);
+        // La matrícula se guarda en mayúsculas para no duplicarla por formato
+        estudiante.setMatricula(matriculaNormalizada.toUpperCase());
+        validarFormato(estudiante);
+
+        // FA-02: una matrícula ya registrada se informa con false
+        if (accesoDatosEstudiante.buscarPorMatricula(estudiante.getMatricula())) {
+            return false;
         }
 
         return accesoDatosEstudiante.registrar(estudiante);
+    }
+
+    // FA-01: además de obligatorios, los datos deben tener un formato válido
+    private void validarFormato(Estudiante estudiante) {
+        if (!estudiante.getMatricula().matches(PATRON_MATRICULA)) {
+            throw new IllegalArgumentException(
+                    "La matrícula debe ser una S seguida de 8 dígitos.");
+        }
+        if (!estudiante.getNombre().matches(PATRON_NOMBRE)
+                || !estudiante.getApellidos().matches(PATRON_NOMBRE)) {
+            throw new IllegalArgumentException(
+                    "El nombre y los apellidos solo pueden contener letras.");
+        }
     }
     
     public Estudiante consultarEstudiantePorMatricula(String matricula) throws DAOException {

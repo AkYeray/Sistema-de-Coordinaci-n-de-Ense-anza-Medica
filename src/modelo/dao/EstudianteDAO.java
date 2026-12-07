@@ -75,8 +75,10 @@ public class EstudianteDAO implements IEstudianteDAO{
 
         String matriculaLimpia = estudiante.getMatricula() != null ? estudiante.getMatricula().trim() : "";
 
+        // FA-02: una matrícula repetida no es error de conexión, se informa
+        // con false
         if (buscarPorMatricula(matriculaLimpia)) {
-            throw new DAOException("Ya existe un estudiante registrado con la matrícula: " + matriculaLimpia);
+            return false;
         }
 
         try (PreparedStatement sentenciaPreparada = conexion.prepareStatement(CONSULTA_INSERTAR_ESTUDIANTE)) {
@@ -88,8 +90,9 @@ public class EstudianteDAO implements IEstudianteDAO{
             return filasInsertadas > 0;
 
         } catch (SQLException excepcion) {
+            // Otro usuario pudo registrar la misma matrícula al mismo tiempo
             if (excepcion.getSQLState() != null && excepcion.getSQLState().startsWith("23")) {
-                throw new DAOException("Registro duplicado o violación de integridad al registrar estudiante: " + matriculaLimpia, excepcion);
+                return false;
             }
             throw new DAOException("Error al registrar el estudiante en la base de datos.", excepcion);
         }

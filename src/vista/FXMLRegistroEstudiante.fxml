@@ -46,7 +46,7 @@
     </GridPane>
 
     <HBox spacing="10" alignment="CENTER_RIGHT">
-        <Button text="Registrar" onAction="#registrarEstudiante" defaultButton="true"/>
+        <Button text="Registrar estudiante" onAction="#registrarEstudiante" defaultButton="true"/>
     </HBox>
 
 </VBox>

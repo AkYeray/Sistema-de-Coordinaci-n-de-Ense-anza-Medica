@@ -18,6 +18,9 @@ import servicio.ServicioEstudiante;
 
 public class FXMLRegistroEstudianteController {
 
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
+
     @FXML
     private TextField campoMatricula;
 
@@ -46,46 +49,33 @@ public class FXMLRegistroEstudianteController {
                 mostrarAlerta(
                         Alert.AlertType.INFORMATION,
                         "Registro exitoso",
-                        "El estudiante fue registrado correctamente."
+                        "Registro exitoso"
                 );
                 limpiarCampos();
             } else {
+                // FA-02
                 mostrarAlerta(
                         Alert.AlertType.WARNING,
-                        "Sin cambios",
-                        "No fue posible registrar al estudiante."
+                        "Registro duplicado",
+                        "Este registro ya existe"
                 );
             }
         } catch (IllegalArgumentException excepcionValidacion) {
+            // FA-01: se agrega el detalle para saber qué campo corregir
             mostrarAlerta(
                     Alert.AlertType.WARNING,
                     "Datos inválidos",
-                    excepcionValidacion.getMessage()
+                    ServicioEstudiante.MENSAJE_DATOS_INVALIDOS + "\n"
+                            + excepcionValidacion.getMessage()
             );
         } catch (DAOException excepcionAccesoDatos) {
-            if (esRegistroDuplicado(excepcionAccesoDatos)) {
-                mostrarAlerta(
-                        Alert.AlertType.WARNING,
-                        "Estudiante duplicado",
-                        "Ya existe un estudiante registrado con esa matrícula."
-                );
-            } else {
-                mostrarAlerta(
-                        Alert.AlertType.ERROR,
-                        "Error de base de datos",
-                        excepcionAccesoDatos.getMessage()
-                );
-            }
+            // EX-01
+            mostrarAlerta(
+                    Alert.AlertType.ERROR,
+                    "Error de base de datos",
+                    MENSAJE_ERROR_CONEXION
+            );
         }
-    }
-
-    private boolean esRegistroDuplicado(DAOException excepcionAccesoDatos) {
-        String mensaje = excepcionAccesoDatos.getMessage();
-        if (mensaje == null) {
-            return false;
-        }
-        String mensajeNormalizado = mensaje.toLowerCase();
-        return mensajeNormalizado.contains("duplicado") || mensajeNormalizado.contains("ya existe");
     }
 
     private void limpiarCampos() {
