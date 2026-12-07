@@ -111,8 +111,9 @@
                         onAction="#abrirRegistrarGuardia"
                         text="Registrar guardia"
                         GridPane.columnIndex="0" GridPane.rowIndex="6" />
-                <Button fx:id="btnModificarGuardia" disable="true"
-                        maxWidth="Infinity" text="Modificar guardia"
+                <Button fx:id="btnModificarGuardia" maxWidth="Infinity"
+                        onAction="#abrirModificarGuardia"
+                        text="Modificar guardia"
                         GridPane.columnIndex="0" GridPane.rowIndex="7" />
 
                 <Label text="Personal" GridPane.columnIndex="1"

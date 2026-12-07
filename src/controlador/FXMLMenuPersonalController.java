@@ -112,6 +112,15 @@ public class FXMLMenuPersonalController {
     }
 
     @FXML
+    private void abrirModificarGuardia() {
+        GestorVentanas.<FXMLModificarGuardiaController>abrirVentanaModal(
+                obtenerVentana(), "/vista/FXMLModificarGuardia.fxml",
+                "Modificar guardia", (controlador, conexion) ->
+                        controlador.configurarServicio(new ServicioGuardia(
+                                new GuardiaDAO(conexion))));
+    }
+
+    @FXML
     private void cerrarSesion() {
         GestorVentanas.cerrarSesion((Stage) obtenerVentana());
     }

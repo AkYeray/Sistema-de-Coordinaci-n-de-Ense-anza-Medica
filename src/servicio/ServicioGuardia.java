@@ -2,13 +2,15 @@ package servicio;
 
 import excepciones.DAOException;
 import interfaz.IGuardiaDAO;
+import java.util.List;
 import modelo.pojo.Guardia;
 import utilidades.ValidadorCampos;
 
 /**
  * Autor: Laurencio López Martínez
  * Fecha creación: 07/12/2026
- * Descripción: Reglas de negocio para el registro de guardias.
+ * Descripción: Reglas de negocio para el registro, la búsqueda y la
+ * modificación de guardias.
  */
 public class ServicioGuardia {
 
@@ -43,11 +45,55 @@ public class ServicioGuardia {
      * @throws DAOException si no es posible acceder a la base de datos
      */
     public void registrarGuardia(Guardia guardia) throws DAOException {
+        validarDatos(guardia);
+        if (accesoDatosGuardia.existeGuardiaConNombre(guardia.getNombre())
+                || !accesoDatosGuardia.registrar(guardia)) {
+            throw new IllegalArgumentException(MENSAJE_GUARDIA_DUPLICADA);
+        }
+    }
+
+    /**
+     * Busca las guardias por nombre para modificarlas.
+     *
+     * @param nombre texto capturado en la búsqueda
+     * @return las guardias cuyo nombre contiene el texto
+     * @throws IllegalArgumentException si no se escribió un nombre
+     * @throws DAOException si no es posible consultar la base de datos
+     */
+    public List<Guardia> buscarGuardias(String nombre) throws DAOException {
+        String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
+        if (nombreNormalizado.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Escribe el nombre de la guardia a buscar.");
+        }
+        return accesoDatosGuardia.buscarPorNombre(nombreNormalizado);
+    }
+
+    /**
+     * Valida y guarda los cambios de una guardia registrada.
+     *
+     * @param guardia guardia con los datos modificados
+     * @throws IllegalArgumentException si hay campos vacíos, inválidos o
+     * el nombre lo usa otra guardia
+     * @throws DAOException si no es posible acceder a la base de datos
+     */
+    public void actualizarGuardia(Guardia guardia) throws DAOException {
+        validarDatos(guardia);
+        ValidadorCampos.exigirObjetoNoNulo(guardia.getIdGuardia(),
+                "idGuardia");
+        if (accesoDatosGuardia.existeOtraGuardiaConNombre(
+                guardia.getNombre(), guardia.getIdGuardia())
+                || !accesoDatosGuardia.actualizar(guardia)) {
+            throw new IllegalArgumentException(MENSAJE_GUARDIA_DUPLICADA);
+        }
+    }
+
+    // Normaliza los textos de la guardia para guardarlos sin espacios extra
+    private void validarDatos(Guardia guardia) {
         ValidadorCampos.exigirObjetoNoNulo(guardia, "guardia");
         String nombre = ValidadorCampos.normalizarTexto(guardia.getNombre());
         String descripcion = ValidadorCampos.normalizarTexto(
                 guardia.getDescripcion());
-        // FA-02
         if (!esTextoValido(nombre, LONGITUD_MAXIMA_NOMBRE)
                 || !esTextoValido(descripcion,
                         LONGITUD_MAXIMA_DESCRIPCION)) {
@@ -55,11 +101,6 @@ public class ServicioGuardia {
         }
         guardia.setNombre(nombre);
         guardia.setDescripcion(descripcion);
-        // FA-03
-        if (accesoDatosGuardia.existeGuardiaConNombre(nombre)
-                || !accesoDatosGuardia.registrar(guardia)) {
-            throw new IllegalArgumentException(MENSAJE_GUARDIA_DUPLICADA);
-        }
     }
 
     private boolean esTextoValido(String texto, int longitudMaxima) {
