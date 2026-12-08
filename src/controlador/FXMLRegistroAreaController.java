@@ -10,6 +10,10 @@ import servicio.ServicioArea;
 import utilidades.Utilidades;
 
 public class FXMLRegistroAreaController {
+
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
+
     @FXML
     private TextField campoNombreArea;
 
@@ -59,8 +63,8 @@ public class FXMLRegistroAreaController {
                 );
             } else {
                 Utilidades.mostrarAlertaSimple(
-                        "Error de registro",
-                        excepcionAccesoDatos.getMessage(),
+                        "Error de conexión",
+                        MENSAJE_ERROR_CONEXION,
                         Alert.AlertType.ERROR
                 );
             }

@@ -23,11 +23,6 @@ public class FXMLMenuEstudianteController {
 
     private String matricula;
 
-    /**
-     * Muestra los datos del estudiante que inició sesión.
-     *
-     * @param autenticacion resultado de un inicio de sesión permitido
-     */
     public void inicializarInformacion(Autenticacion autenticacion) {
         matricula = autenticacion.getUsuario().getMatricula();
         lblNombre.setText("Bienvenido(a) "

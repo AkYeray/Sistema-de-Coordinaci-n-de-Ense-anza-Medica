@@ -1,6 +1,7 @@
 package controlador;
 
 import excepciones.DAOException;
+import java.util.Objects;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -15,6 +16,9 @@ import servicio.ServicioEstudiante;
 import utilidades.Utilidades;
 
 public class FXMLAsignarAreaController {
+
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
 
     @FXML
     private Label etiquetaMatriculaEstudiante;
@@ -72,8 +76,8 @@ public class FXMLAsignarAreaController {
             selectorArea.setItems(FXCollections.observableArrayList(servicioArea.obtenerTodasLasAreas()));
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error al cargar áreas",
-                    excepcionAccesoDatos.getMessage(),
+                    "Error de conexión",
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -84,7 +88,8 @@ public class FXMLAsignarAreaController {
             return;
         }
         for (Area areaDisponible : selectorArea.getItems()) {
-            if (areaDisponible.getIdArea() == identificadorAreaActual) {
+            if (Objects.equals(areaDisponible.getIdArea(),
+                    identificadorAreaActual)) {
                 selectorArea.getSelectionModel().select(areaDisponible);
                 break;
             }
@@ -100,6 +105,16 @@ public class FXMLAsignarAreaController {
                     "Selección requerida",
                     "Debes seleccionar un área.",
                     Alert.AlertType.WARNING
+            );
+            return;
+        }
+
+        if (Objects.equals(areaSeleccionada.getIdArea(),
+                estudianteSeleccionado.getIdArea())) {
+            Utilidades.mostrarAlertaSimple(
+                    "Sin modificación",
+                    "El estudiante ya tiene asignada esta área.",
+                    Alert.AlertType.INFORMATION
             );
             return;
         }
@@ -132,8 +147,8 @@ public class FXMLAsignarAreaController {
             );
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error de asignación",
-                    excepcionAccesoDatos.getMessage(),
+                    "Error de conexión",
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }

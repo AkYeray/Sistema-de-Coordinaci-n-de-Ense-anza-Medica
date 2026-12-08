@@ -12,11 +12,8 @@ public class ServicioInscripcion {
     private static final float CALIFICACION_MAXIMA = 10f;
     private static final int ANIO_RESIDENCIA_MINIMO = 1;
     private static final int ANIO_RESIDENCIA_MAXIMO = 4;
-    /** Estado de una inscripción cuyo curso aún no empieza. */
     public static final String ESTADO_INSCRITO = "Inscrito";
-    /** Estado de una inscripción cuyo curso está en periodo. */
     public static final String ESTADO_EN_PROCESO = "En proceso";
-    /** Estado de una inscripción cuyo periodo ya terminó. */
     public static final String ESTADO_CONCLUIDO = "Concluido";
 
     private final IInscripcionDAO accesoDatosInscripcion;
@@ -40,16 +37,14 @@ public class ServicioInscripcion {
         );
 
         inscripcion.setMatriculaEstudiante(matriculaNormalizada);
+        if (accesoDatosInscripcion.estaInscrito(matriculaNormalizada,
+                inscripcion.getNrcCurso())) {
+            throw new IllegalArgumentException(
+                    "El estudiante ya está inscrito en este curso.");
+        }
         return accesoDatosInscripcion.registrar(inscripcion);
     }
 
-    /**
-     * Obtiene los estudiantes que concluyeron el curso.
-     *
-     * @param nrc número de registro del curso
-     * @return las inscripciones concluidas con los datos del estudiante
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Inscripcion> obtenerEstudiantesInscritos(Integer nrc)
             throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(nrc, "nrc");
@@ -57,13 +52,6 @@ public class ServicioInscripcion {
                 nrc);
     }
 
-    /**
-     * Consulta los cursos en los que está inscrito el estudiante.
-     *
-     * @param matricula matrícula del estudiante que inició sesión
-     * @return las inscripciones con su curso, horario y constancia
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Inscripcion> consultarCursosDeEstudiante(String matricula)
             throws DAOException {
         String matriculaNormalizada =
@@ -74,13 +62,6 @@ public class ServicioInscripcion {
                 matriculaNormalizada);
     }
 
-    /**
-     * Calcula el estado de la inscripción según sus fechas; concluido
-     * coincide con el criterio de asignar calificaciones.
-     *
-     * @param inscripcion inscripción con fecha de inicio y de fin
-     * @return Inscrito, En proceso o Concluido
-     */
     public static String calcularEstado(Inscripcion inscripcion) {
         LocalDate hoy = LocalDate.now();
         if (inscripcion.getFechaFin().isBefore(hoy)) {
@@ -92,14 +73,6 @@ public class ServicioInscripcion {
         return ESTADO_EN_PROCESO;
     }
 
-    /**
-     * Guarda la solicitud de revisión de la calificación del curso.
-     *
-     * @param inscripcion inscripción seleccionada por el estudiante
-     * @throws IllegalArgumentException si aún no hay calificación o la
-     * revisión ya se había solicitado
-     * @throws DAOException si no es posible actualizar la base de datos
-     */
     public void solicitarRevisionCalificacion(Inscripcion inscripcion)
             throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(inscripcion, "inscripcion");
@@ -117,13 +90,6 @@ public class ServicioInscripcion {
         inscripcion.setRevisionSolicitada(true);
     }
 
-    /**
-     * Verifica que el estudiante aún no tenga calificación en el curso.
-     *
-     * @param inscripcion inscripción seleccionada
-     * @throws IllegalArgumentException si ya tiene calificación registrada
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public void verificarSinCalificacion(Inscripcion inscripcion)
             throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(inscripcion, "inscripcion");
@@ -135,14 +101,6 @@ public class ServicioInscripcion {
         }
     }
 
-    /**
-     * Registra la calificación y el año de residencia de la inscripción.
-     *
-     * @param inscripcion inscripción con los datos capturados
-     * @return false si otra persona la calificó antes
-     * @throws IllegalArgumentException si faltan datos o no son válidos
-     * @throws DAOException si no es posible actualizar la base de datos
-     */
     public boolean registrarCalificacion(Inscripcion inscripcion)
             throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(inscripcion, "inscripcion");
@@ -152,7 +110,7 @@ public class ServicioInscripcion {
             throw new IllegalArgumentException(
                     "Complete todos los campos obligatorios");
         }
-        if (calificacion < CALIFICACION_MINIMA
+        if (calificacion.isNaN() || calificacion < CALIFICACION_MINIMA
                 || calificacion > CALIFICACION_MAXIMA) {
             throw new IllegalArgumentException("La calificación ingresada "
                     + "no es válida (debe estar entre 0 y 10)");

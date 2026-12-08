@@ -33,13 +33,6 @@ public class Utilidades {
         }
     }
 
-    /**
-     * Muestra una alerta y espera a que el usuario la cierre.
-     *
-     * @param titulo título de la ventana
-     * @param contenido mensaje para el usuario
-     * @param tipo tipo de alerta
-     */
     public static void mostrarAlertaSimple(String titulo, String contenido,
             Alert.AlertType tipo) {
         Alert alerta = new Alert(tipo);

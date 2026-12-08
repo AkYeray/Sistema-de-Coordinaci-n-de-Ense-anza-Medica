@@ -8,9 +8,7 @@ import utilidades.ValidadorCampos;
 
 public class ServicioGuardia {
 
-    /** Longitud máxima del nombre, igual a la columna de la base de datos. */
     public static final int LONGITUD_MAXIMA_NOMBRE = 50;
-    /** Longitud máxima de la descripción, igual a la columna. */
     public static final int LONGITUD_MAXIMA_DESCRIPCION = 255;
     private static final String MENSAJE_DATOS_INVALIDOS =
             "Existen campos vacíos o con datos inválidos";
@@ -19,25 +17,12 @@ public class ServicioGuardia {
 
     private final IGuardiaDAO accesoDatosGuardia;
 
-    /**
-     * Crea el servicio con el acceso a datos de guardias.
-     *
-     * @param accesoDatosGuardia acceso a datos de guardias
-     */
     public ServicioGuardia(IGuardiaDAO accesoDatosGuardia) {
         ValidadorCampos.exigirObjetoNoNulo(accesoDatosGuardia,
                 "accesoDatosGuardia");
         this.accesoDatosGuardia = accesoDatosGuardia;
     }
 
-    /**
-     * Valida y registra una nueva guardia.
-     *
-     * @param guardia guardia con nombre y descripción capturados
-     * @throws IllegalArgumentException si hay campos vacíos, inválidos o
-     * el nombre ya está registrado
-     * @throws DAOException si no es posible acceder a la base de datos
-     */
     public void registrarGuardia(Guardia guardia) throws DAOException {
         validarDatos(guardia);
         if (accesoDatosGuardia.existeGuardiaConNombre(guardia.getNombre())
@@ -46,14 +31,6 @@ public class ServicioGuardia {
         }
     }
 
-    /**
-     * Busca las guardias por nombre para modificarlas.
-     *
-     * @param nombre texto capturado en la búsqueda
-     * @return las guardias cuyo nombre contiene el texto
-     * @throws IllegalArgumentException si no se escribió un nombre
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Guardia> buscarGuardias(String nombre) throws DAOException {
         if (ValidadorCampos.estaVacio(nombre)) {
             throw new IllegalArgumentException(
@@ -63,14 +40,6 @@ public class ServicioGuardia {
                 ValidadorCampos.normalizarTexto(nombre));
     }
 
-    /**
-     * Valida y guarda los cambios de una guardia registrada.
-     *
-     * @param guardia guardia con los datos modificados
-     * @throws IllegalArgumentException si hay campos vacíos, inválidos o
-     * el nombre lo usa otra guardia
-     * @throws DAOException si no es posible acceder a la base de datos
-     */
     public void actualizarGuardia(Guardia guardia) throws DAOException {
         validarDatos(guardia);
         ValidadorCampos.exigirObjetoNoNulo(guardia.getIdGuardia(),

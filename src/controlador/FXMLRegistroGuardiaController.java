@@ -27,11 +27,6 @@ public class FXMLRegistroGuardiaController {
 
     private ServicioGuardia servicioGuardia;
 
-    /**
-     * Recibe el servicio con el que se registran las guardias.
-     *
-     * @param servicioGuardia servicio de guardias
-     */
     public void configurarServicio(ServicioGuardia servicioGuardia) {
         this.servicioGuardia = servicioGuardia;
     }

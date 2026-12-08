@@ -74,13 +74,6 @@ public class FXMLAsignarCalificacionController {
     private ServicioInscripcion servicioInscripcion;
     private Curso cursoSeleccionado;
 
-    /**
-     * Recibe los servicios con los que se consultan los cursos y se
-     * registran las calificaciones.
-     *
-     * @param servicioCurso servicio de cursos
-     * @param servicioInscripcion servicio de inscripciones
-     */
     public void configurarServicios(ServicioCurso servicioCurso,
             ServicioInscripcion servicioInscripcion) {
         this.servicioCurso = servicioCurso;

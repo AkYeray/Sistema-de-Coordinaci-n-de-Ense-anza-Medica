@@ -53,10 +53,8 @@ public class ServicioAsistencia {
         }
     }
 
-    /** Mensaje del FA-01 del CU-01. */
     public static final String MENSAJE_SIN_AREA =
             "Sin registro a área no puede registrar asistencia";
-    /** Mensaje del FA-02 del CU-01. */
     public static final String MENSAJE_SIN_HORARIO =
             "Sin horario asignado no puede registrar asistencia";
 

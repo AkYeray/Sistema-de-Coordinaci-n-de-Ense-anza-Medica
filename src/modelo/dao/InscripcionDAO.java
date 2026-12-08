@@ -30,6 +30,9 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
             + "WHERE i.nrc = ? AND i.fechaFin < CURDATE() "
             + "ORDER BY e.apellidos, e.nombre";
 
+    private static final String CONSULTA_ESTA_INSCRITO =
+            "SELECT 1 FROM Inscripcion WHERE matricula = ? AND nrc = ?";
+
     private static final String CONSULTA_TIENE_CALIFICACION =
             "SELECT calificacion IS NOT NULL AS calificada "
             + "FROM Inscripcion WHERE matricula = ? AND nrc = ?";
@@ -101,6 +104,23 @@ private static final String CONSULTA_INSERTAR_INSCRIPCION =
         } catch (SQLException excepcion) {
             throw new DAOException(
                     "Error al consultar los estudiantes inscritos.",
+                    excepcion);
+        }
+    }
+
+    @Override
+    public boolean estaInscrito(String matricula, Integer nrc)
+            throws DAOException {
+        try (PreparedStatement sentencia =
+                conexion.prepareStatement(CONSULTA_ESTA_INSCRITO)) {
+            sentencia.setString(1, matricula);
+            sentencia.setInt(2, nrc);
+            try (ResultSet resultado = sentencia.executeQuery()) {
+                return resultado.next();
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException(
+                    "Error al verificar la inscripción del estudiante.",
                     excepcion);
         }
     }

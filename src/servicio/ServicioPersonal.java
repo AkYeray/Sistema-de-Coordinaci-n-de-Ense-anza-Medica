@@ -12,14 +12,12 @@ import utilidades.ValidadorCampos;
 
 public class ServicioPersonal {
 
-    /** Longitud máxima del nombre y de los apellidos. */
     public static final int LONGITUD_MAXIMA_NOMBRE = 100;
-    /** Longitud máxima del correo, que también es el nombre de usuario. */
     public static final int LONGITUD_MAXIMA_CORREO = 100;
-    /** Roles que puede tener el personal. */
     public static final List<String> ROLES = Collections.unmodifiableList(
             Arrays.asList("Administrativo", "Tutor", "Coordinadora"));
 
+    private static final String PATRON_NOMBRE = "[\\p{L} ]+";
     private static final Pattern PATRON_CORREO = Pattern.compile(
             "^[\\w.+-]+@[\\w-]+(\\.[\\w-]+)+$");
     private static final String MENSAJE_DATOS_INVALIDOS =
@@ -29,27 +27,12 @@ public class ServicioPersonal {
 
     private final IPersonalDAO accesoDatosPersonal;
 
-    /**
-     * Crea el servicio con el acceso a datos del personal.
-     *
-     * @param accesoDatosPersonal acceso a datos del personal
-     */
     public ServicioPersonal(IPersonalDAO accesoDatosPersonal) {
         ValidadorCampos.exigirObjetoNoNulo(accesoDatosPersonal,
                 "accesoDatosPersonal");
         this.accesoDatosPersonal = accesoDatosPersonal;
     }
 
-    /**
-     * Valida y registra al personal con una cuenta de acceso activa cuyo
-     * usuario es el correo y cuya contraseña es temporal.
-     *
-     * @param personal personal con nombre, apellidos, correo y rol
-     * @return la contraseña temporal sin cifrar, para entregarla al personal
-     * @throws IllegalArgumentException si hay campos vacíos, inválidos o el
-     * correo ya está registrado
-     * @throws DAOException si no es posible acceder a la base de datos
-     */
     public String registrarPersonal(Personal personal) throws DAOException {
         validarDatos(personal);
         if (accesoDatosPersonal.existeCorreo(personal.getCorreo())) {
@@ -63,14 +46,6 @@ public class ServicioPersonal {
         return contrasenaTemporal;
     }
 
-    /**
-     * Busca al personal por nombre, apellidos o correo para modificarlo.
-     *
-     * @param criterio texto capturado en la búsqueda
-     * @return el personal que coincide con el criterio
-     * @throws IllegalArgumentException si no se escribió un criterio
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Personal> buscarPersonal(String criterio)
             throws DAOException {
         if (ValidadorCampos.estaVacio(criterio)) {
@@ -81,25 +56,10 @@ public class ServicioPersonal {
                 ValidadorCampos.normalizarTexto(criterio));
     }
 
-    /**
-     * Obtiene los tutores que se pueden asignar a un estudiante.
-     *
-     * @return el personal activo con rol Tutor, ordenado por apellidos
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Personal> obtenerTutores() throws DAOException {
         return accesoDatosPersonal.obtenerTutoresActivos();
     }
 
-    /**
-     * Valida y guarda los cambios del personal.
-     *
-     * @param personal personal con los datos modificados
-     * @param correoAnterior correo que tenía antes de la modificación
-     * @throws IllegalArgumentException si hay campos vacíos, inválidos o el
-     * correo lo usa otra cuenta
-     * @throws DAOException si no es posible acceder a la base de datos
-     */
     public void actualizarPersonal(Personal personal, String correoAnterior)
             throws DAOException {
         validarDatos(personal);
@@ -113,12 +73,10 @@ public class ServicioPersonal {
         }
     }
 
-    /**
-     * Indica si el correo tiene un formato válido.
-     *
-     * @param correo correo capturado
-     * @return true si el formato es válido
-     */
+    public static boolean esNombreValido(String nombre) {
+        return nombre != null && nombre.matches(PATRON_NOMBRE);
+    }
+
     public static boolean esCorreoValido(String correo) {
         return correo != null && PATRON_CORREO.matcher(correo).matches();
     }
@@ -135,6 +93,8 @@ public class ServicioPersonal {
                         LONGITUD_MAXIMA_NOMBRE)
                 || !ValidadorCampos.esTextoValido(correo,
                         LONGITUD_MAXIMA_CORREO)
+                || !esNombreValido(nombre)
+                || !esNombreValido(apellidos)
                 || !esCorreoValido(correo)
                 || !ROLES.contains(personal.getRol())) {
             throw new IllegalArgumentException(MENSAJE_DATOS_INVALIDOS);

@@ -19,6 +19,7 @@ public class FXMLCapturaCalificacionController {
 
     private static final String MENSAJE_ERROR_CONEXION =
             "Problemas en la conexión a la base de datos, intentar más tarde";
+    private static final String PATRON_CALIFICACION = "\\d{1,2}(\\.\\d{1,2})?";
     private static final String[] NOMBRES_ANIO = {"1er Año", "2do Año",
         "3er Año", "4to Año"};
 
@@ -45,13 +46,6 @@ public class FXMLCapturaCalificacionController {
         cbAnioResidencia.setButtonCell(crearCeldaAnio());
     }
 
-    /**
-     * Recibe los datos de la inscripción que se va a calificar.
-     *
-     * @param servicioInscripcion servicio con el que se guarda la calificación
-     * @param inscripcion inscripción seleccionada, con su estudiante
-     * @param curso curso al que pertenece la inscripción
-     */
     public void cargarDatos(ServicioInscripcion servicioInscripcion,
             Inscripcion inscripcion, Curso curso) {
         this.servicioInscripcion = servicioInscripcion;
@@ -63,11 +57,6 @@ public class FXMLCapturaCalificacionController {
         txtCurso.setText(curso.getNombre());
     }
 
-    /**
-     * Indica si se registró la calificación antes de cerrar la ventana.
-     *
-     * @return true si la calificación quedó guardada
-     */
     public boolean isCalificacionGuardada() {
         return calificacionGuardada;
     }
@@ -111,12 +100,11 @@ public class FXMLCapturaCalificacionController {
         if (texto.isEmpty()) {
             return null;
         }
-        try {
-            return Float.valueOf(texto);
-        } catch (NumberFormatException excepcion) {
+        if (!texto.matches(PATRON_CALIFICACION)) {
             throw new IllegalArgumentException("La calificación ingresada "
                     + "no es válida (debe estar entre 0 y 10)");
         }
+        return Float.valueOf(texto);
     }
 
     private ListCell<Integer> crearCeldaAnio() {

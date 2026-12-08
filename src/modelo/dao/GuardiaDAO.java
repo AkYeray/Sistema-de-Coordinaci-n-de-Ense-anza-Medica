@@ -28,11 +28,6 @@ public class GuardiaDAO implements IGuardiaDAO {
 
     private final Connection conexion;
 
-    /**
-     * Crea el acceso a datos con la conexión que se usará en las consultas.
-     *
-     * @param conexion conexión abierta a la base de datos
-     */
     public GuardiaDAO(Connection conexion) {
         this.conexion = conexion;
     }

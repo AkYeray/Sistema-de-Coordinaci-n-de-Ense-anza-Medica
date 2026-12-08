@@ -40,11 +40,6 @@ public class FXMLModificarGuardiaController {
 
     private ServicioGuardia servicioGuardia;
 
-    /**
-     * Recibe el servicio con el que se buscan y modifican las guardias.
-     *
-     * @param servicioGuardia servicio de guardias
-     */
     public void configurarServicio(ServicioGuardia servicioGuardia) {
         this.servicioGuardia = servicioGuardia;
     }

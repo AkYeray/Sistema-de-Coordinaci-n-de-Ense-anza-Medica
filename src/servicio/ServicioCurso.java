@@ -8,6 +8,7 @@ import modelo.pojo.Horario;
 import utilidades.ValidadorCampos;
 
 public class ServicioCurso {
+    public static final int DIGITOS_MAXIMOS_NRC = 5;
     private static final int VALOR_MINIMO_NRC = 1;
     private static final int LONGITUD_MAXIMA_NOMBRE = 100;
     private static final int LONGITUD_MAXIMA_DESCRIPCION = 255;
@@ -24,8 +25,11 @@ public class ServicioCurso {
     public boolean registrarCurso(Curso curso) throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(curso, "curso");
 
-        if (curso.getNrc() < VALOR_MINIMO_NRC) {
-            throw new IllegalArgumentException("El NRC del curso debe ser un número entero positivo.");
+        if (curso.getNrc() < VALOR_MINIMO_NRC
+                || String.valueOf(curso.getNrc()).length() > DIGITOS_MAXIMOS_NRC) {
+            throw new IllegalArgumentException("El NRC del curso debe ser un "
+                    + "número entero positivo de máximo "
+                    + DIGITOS_MAXIMOS_NRC + " dígitos.");
         }
 
         String nombreNormalizado = ValidadorCampos.normalizarTexto(curso.getNombre());
@@ -63,13 +67,6 @@ public class ServicioCurso {
         return accesoDatosCurso.obtenerTodosLosCursos();
     }
 
-    /**
-     * Busca los cursos activos por nombre para darlos de baja.
-     *
-     * @param nombre texto capturado en la búsqueda
-     * @return los cursos activos que coinciden con el nombre
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Curso> buscarCursosActivos(String nombre)
             throws DAOException {
         String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
@@ -79,13 +76,6 @@ public class ServicioCurso {
                 nombreNormalizado);
     }
 
-    /**
-     * Busca los cursos concluidos por nombre para asignar calificaciones.
-     *
-     * @param nombre texto capturado en la búsqueda
-     * @return los cursos con inscripciones cuyo periodo ya terminó
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public List<Curso> buscarCursosConcluidos(String nombre)
             throws DAOException {
         String nombreNormalizado = ValidadorCampos.normalizarTexto(nombre);
@@ -95,13 +85,6 @@ public class ServicioCurso {
                 nombreNormalizado);
     }
 
-    /**
-     * Da de baja el curso; conserva sus inscripciones y constancias.
-     *
-     * @param curso curso seleccionado
-     * @return false si el curso ya no estaba activo
-     * @throws DAOException si no es posible actualizar la base de datos
-     */
     public boolean darDeBajaCurso(Curso curso) throws DAOException {
         ValidadorCampos.exigirObjetoNoNulo(curso, "curso");
         return accesoDatosCurso.darDeBaja(curso.getNrc());

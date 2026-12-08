@@ -48,11 +48,6 @@ public class FXMLBajaCursoController {
 
     private ServicioCurso servicioCurso;
 
-    /**
-     * Recibe el servicio con el que se consultan y dan de baja los cursos.
-     *
-     * @param servicioCurso servicio de cursos
-     */
     public void configurarServicio(ServicioCurso servicioCurso) {
         this.servicioCurso = servicioCurso;
     }

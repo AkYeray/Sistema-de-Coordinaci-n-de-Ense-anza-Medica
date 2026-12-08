@@ -26,6 +26,10 @@ public class ServicioArea {
         ValidadorCampos.exigirTextoRequeridoConLimite(nombreNormalizado, LONGITUD_MAXIMA_NOMBRE, "nombre del área");
         ValidadorCampos.exigirLongitudMaxima(descripcionNormalizada, LONGITUD_MAXIMA_DESCRIPCION, "descripción");
 
+        if (accesoDatosArea.buscarPorNombre(nombreNormalizado) != null) {
+            throw new IllegalArgumentException(
+                    "Ya existe un área registrada con ese nombre.");
+        }
         area.setNombre(nombreNormalizado);
         area.setDescripcion(descripcionNormalizada.isEmpty() ? null : descripcionNormalizada);
 

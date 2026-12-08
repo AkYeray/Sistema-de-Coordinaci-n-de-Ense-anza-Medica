@@ -38,12 +38,6 @@ public class FXMLEdicionGuardiaController {
                 ServicioGuardia.LONGITUD_MAXIMA_DESCRIPCION);
     }
 
-    /**
-     * Muestra los datos actuales de la guardia que se va a modificar.
-     *
-     * @param servicioGuardia servicio con el que se guardan los cambios
-     * @param guardia guardia seleccionada en la búsqueda
-     */
     public void cargarGuardia(ServicioGuardia servicioGuardia,
             Guardia guardia) {
         this.servicioGuardia = servicioGuardia;
@@ -52,11 +46,6 @@ public class FXMLEdicionGuardiaController {
         txtDescripcion.setText(guardia.getDescripcion());
     }
 
-    /**
-     * Indica si se guardaron los cambios antes de cerrar la ventana.
-     *
-     * @return true si la guardia quedó actualizada
-     */
     public boolean isGuardiaActualizada() {
         return guardiaActualizada;
     }

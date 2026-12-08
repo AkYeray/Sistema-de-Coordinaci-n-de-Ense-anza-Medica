@@ -15,10 +15,8 @@ public class ServicioEstudiante {
     private static final String PATRON_MATRICULA = "S\\d{8}";
     private static final String PATRON_NOMBRE = "[\\p{L} ]+";
 
-    /** Mensaje del FA-01 del CU-04. */
     public static final String MENSAJE_DATOS_INVALIDOS =
             "Los datos ingresados son inválidos";
-    /** Mensaje del FA-02 del CU-05. */
     public static final String MENSAJE_CAMPOS_NO_VALIDOS =
             "Campos no válidos";
 

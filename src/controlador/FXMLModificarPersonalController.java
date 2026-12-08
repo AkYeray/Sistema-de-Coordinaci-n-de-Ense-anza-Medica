@@ -44,11 +44,6 @@ public class FXMLModificarPersonalController {
 
     private ServicioPersonal servicioPersonal;
 
-    /**
-     * Recibe el servicio con el que se busca y modifica al personal.
-     *
-     * @param servicioPersonal servicio de personal
-     */
     public void configurarServicio(ServicioPersonal servicioPersonal) {
         this.servicioPersonal = servicioPersonal;
     }

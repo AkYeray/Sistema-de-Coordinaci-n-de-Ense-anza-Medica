@@ -24,11 +24,6 @@ public class FXMLMenuPersonalController {
     @FXML
     private Label lblNombre;
 
-    /**
-     * Muestra los datos del personal que inició sesión.
-     *
-     * @param autenticacion resultado de un inicio de sesión permitido
-     */
     public void inicializarInformacion(Autenticacion autenticacion) {
         lblNombre.setText("Bienvenido(a) "
                 + autenticacion.getNombreCompleto());

@@ -26,11 +26,6 @@ public class SistemaCoordinacionEnseñanzaMedica extends Application {
         }
     }
 
-    /**
-     * Punto de entrada de la aplicación.
-     *
-     * @param args argumentos de la línea de comandos
-     */
     public static void main(String[] args) {
         launch(args);
     }

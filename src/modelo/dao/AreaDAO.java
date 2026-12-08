@@ -19,6 +19,9 @@ public class AreaDAO implements IAreaDAO{
     private static final String CONSULTA_OBTENER_TODAS_AREAS =
             "SELECT idArea, nombre, descripcion FROM Area ORDER BY nombre";
 
+    private static final String CONSULTA_BUSCAR_POR_NOMBRE =
+            "SELECT idArea, nombre, descripcion FROM Area WHERE nombre = ?";
+
     private final Connection conexion;
 
     public AreaDAO(Connection conexion) {
@@ -79,7 +82,22 @@ public class AreaDAO implements IAreaDAO{
 
     @Override
     public Area buscarPorNombre(String nombre) throws DAOException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        try (PreparedStatement sentenciaPreparada =
+                conexion.prepareStatement(CONSULTA_BUSCAR_POR_NOMBRE)) {
+            sentenciaPreparada.setString(1, nombre);
+            try (ResultSet conjuntoResultados = sentenciaPreparada.executeQuery()) {
+                if (!conjuntoResultados.next()) {
+                    return null;
+                }
+                Area area = new Area();
+                area.setIdArea(conjuntoResultados.getInt("idArea"));
+                area.setNombre(conjuntoResultados.getString("nombre"));
+                area.setDescripcion(conjuntoResultados.getString("descripcion"));
+                return area;
+            }
+        } catch (SQLException excepcion) {
+            throw new DAOException("Error al buscar el área por nombre.", excepcion);
+        }
     }
 
     

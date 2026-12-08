@@ -22,33 +22,12 @@ public class GestorVentanas {
 
     private GestorVentanas() {}
 
-    /**
-     * Prepara el controlador de una vista con la conexión que usará.
-     *
-     * @param <T> tipo del controlador de la vista
-     */
     public interface ConfiguracionVista<T> {
 
-        /**
-         * Entrega al controlador los servicios que necesita.
-         *
-         * @param controlador controlador de la vista cargada
-         * @param conexion conexión abierta mientras la ventana exista
-         * @throws DAOException si falla una consulta previa a mostrarla
-         */
         void configurar(T controlador, Connection conexion)
                 throws DAOException;
     }
 
-    /**
-     * Abre una vista como ventana modal y espera a que se cierre.
-     *
-     * @param <T> tipo del controlador de la vista
-     * @param propietaria ventana desde la que se abre
-     * @param rutaVista ruta del archivo FXML dentro de src
-     * @param titulo título de la nueva ventana
-     * @param configuracion preparación del controlador
-     */
     public static <T> void abrirVentanaModal(Window propietaria,
             String rutaVista, String titulo,
             ConfiguracionVista<T> configuracion) {
@@ -79,11 +58,6 @@ public class GestorVentanas {
         }
     }
 
-    /**
-     * Regresa a la pantalla de inicio de sesión en la misma ventana.
-     *
-     * @param ventana ventana del usuario que cierra sesión
-     */
     public static void cerrarSesion(Stage ventana) {
         try {
             Parent vista = FXMLLoader.load(GestorVentanas.class.getResource(

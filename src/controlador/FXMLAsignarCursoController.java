@@ -18,6 +18,9 @@ import utilidades.Utilidades;
 
 public class FXMLAsignarCursoController {
 
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
+
     @FXML
     private ComboBox<Estudiante> selectorEstudiante;
 
@@ -87,8 +90,8 @@ public class FXMLAsignarCursoController {
             selectorCurso.setItems(FXCollections.observableArrayList(cursosRegistrados));
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error al cargar datos",
-                    excepcionAccesoDatos.getMessage(),
+                    "Error de conexión",
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }
@@ -114,6 +117,15 @@ public class FXMLAsignarCursoController {
             Utilidades.mostrarAlertaSimple(
                     "Selección requerida",
                     "Debes seleccionar un curso.",
+                    Alert.AlertType.WARNING
+            );
+            return;
+        }
+
+        if (fechaInicioSeleccionada == null || fechaFinSeleccionada == null) {
+            Utilidades.mostrarAlertaSimple(
+                    "Selección requerida",
+                    "Debes seleccionar la fecha de inicio y la fecha de fin.",
                     Alert.AlertType.WARNING
             );
             return;
@@ -152,8 +164,8 @@ public class FXMLAsignarCursoController {
             );
         } catch (DAOException excepcionAccesoDatos) {
             Utilidades.mostrarAlertaSimple(
-                    "Error de asignación",
-                    excepcionAccesoDatos.getMessage(),
+                    "Error de conexión",
+                    MENSAJE_ERROR_CONEXION,
                     Alert.AlertType.ERROR
             );
         }

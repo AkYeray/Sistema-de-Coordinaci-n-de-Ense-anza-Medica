@@ -83,13 +83,6 @@ public class FXMLMisCursosController {
                 (propiedad, anterior, actual) -> mostrarDetalle(actual));
     }
 
-    /**
-     * Recibe el servicio y carga los cursos del estudiante que inició
-     * sesión.
-     *
-     * @param servicioInscripcion servicio de inscripciones
-     * @param matricula matrícula del estudiante
-     */
     public void cargarCursos(ServicioInscripcion servicioInscripcion,
             String matricula) {
         this.servicioInscripcion = servicioInscripcion;

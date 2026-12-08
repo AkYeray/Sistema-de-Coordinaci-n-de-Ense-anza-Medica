@@ -46,12 +46,6 @@ public class FXMLEdicionPersonalController {
         limitarLongitud(txtCorreo, ServicioPersonal.LONGITUD_MAXIMA_CORREO);
     }
 
-    /**
-     * Muestra los datos actuales del personal que se va a modificar.
-     *
-     * @param servicioPersonal servicio con el que se guardan los cambios
-     * @param personal personal seleccionado en la búsqueda
-     */
     public void cargarPersonal(ServicioPersonal servicioPersonal,
             Personal personal) {
         this.servicioPersonal = servicioPersonal;
@@ -64,11 +58,6 @@ public class FXMLEdicionPersonalController {
         }
     }
 
-    /**
-     * Indica si se guardaron los cambios antes de cerrar la ventana.
-     *
-     * @return true si el personal quedó actualizado
-     */
     public boolean isPersonalActualizado() {
         return personalActualizado;
     }
@@ -127,9 +116,12 @@ public class FXMLEdicionPersonalController {
 
     private boolean validarCampos() {
         boolean nombreValido = marcarCampo(txtNombre,
-                !ValidadorCampos.estaVacio(txtNombre.getText()));
+                ServicioPersonal.esNombreValido(
+                        ValidadorCampos.normalizarTexto(txtNombre.getText())));
         boolean apellidosValidos = marcarCampo(txtApellidos,
-                !ValidadorCampos.estaVacio(txtApellidos.getText()));
+                ServicioPersonal.esNombreValido(
+                        ValidadorCampos.normalizarTexto(
+                                txtApellidos.getText())));
         boolean correoValido = marcarCampo(txtCorreo,
                 ServicioPersonal.esCorreoValido(
                         ValidadorCampos.normalizarTexto(

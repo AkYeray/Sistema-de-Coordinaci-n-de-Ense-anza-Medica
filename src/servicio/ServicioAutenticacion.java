@@ -14,14 +14,6 @@ public class ServicioAutenticacion {
         this.usuarioDAO = usuarioDAO;
     }
 
-    /**
-     * Verifica las credenciales de un usuario.
-     *
-     * @param username nombre de usuario
-     * @param password contraseña sin cifrar
-     * @return el resultado del intento de inicio de sesión
-     * @throws DAOException si no es posible consultar la base de datos
-     */
     public Autenticacion verificarCredenciales(String username,
             String password) throws DAOException {
         String passwordCifrado = Utilidades.generarCifradoSHA256(password);

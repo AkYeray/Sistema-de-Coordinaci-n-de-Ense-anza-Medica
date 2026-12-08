@@ -34,11 +34,6 @@ public class FXMLRegistroPersonalController {
 
     private ServicioPersonal servicioPersonal;
 
-    /**
-     * Recibe el servicio con el que se registra al personal.
-     *
-     * @param servicioPersonal servicio de personal
-     */
     public void configurarServicio(ServicioPersonal servicioPersonal) {
         this.servicioPersonal = servicioPersonal;
     }
@@ -88,9 +83,12 @@ public class FXMLRegistroPersonalController {
 
     private boolean validarCampos() {
         boolean nombreValido = marcarCampo(txtNombre,
-                !ValidadorCampos.estaVacio(txtNombre.getText()));
+                ServicioPersonal.esNombreValido(
+                        ValidadorCampos.normalizarTexto(txtNombre.getText())));
         boolean apellidosValidos = marcarCampo(txtApellidos,
-                !ValidadorCampos.estaVacio(txtApellidos.getText()));
+                ServicioPersonal.esNombreValido(
+                        ValidadorCampos.normalizarTexto(
+                                txtApellidos.getText())));
         boolean correoValido = marcarCampo(txtCorreo,
                 ServicioPersonal.esCorreoValido(
                         ValidadorCampos.normalizarTexto(

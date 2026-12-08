@@ -8,6 +8,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import modelo.pojo.Curso;
 import modelo.pojo.Horario;
 import servicio.ServicioCurso;
@@ -34,6 +35,8 @@ public class FXMLRegistroCursoController {
     @FXML
     private ComboBox<LocalTime> selectorHoraSalida;
 
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
     private static final String[] DIAS_SEMANA = {"Lunes", "Martes",
         "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"};
     private static final LocalTime PRIMERA_HORA = LocalTime.of(7, 0);
@@ -55,6 +58,10 @@ public class FXMLRegistroCursoController {
             selectorHoraSalida.getItems().add(hora);
             hora = hora.plusMinutes(MINUTOS_ENTRE_HORAS);
         }
+        campoNumeroRegistroCurso.setTextFormatter(new TextFormatter<String>(
+                cambio -> cambio.getControlNewText().matches(
+                        "\\d{0," + ServicioCurso.DIGITOS_MAXIMOS_NRC + "}")
+                        ? cambio : null));
     }
 
     @FXML
@@ -114,8 +121,8 @@ public class FXMLRegistroCursoController {
                 );
             } else {
                 Utilidades.mostrarAlertaSimple(
-                        "Error de registro",
-                        excepcionAccesoDatos.getMessage(),
+                        "Error de conexión",
+                        MENSAJE_ERROR_CONEXION,
                         Alert.AlertType.ERROR
                 );
             }

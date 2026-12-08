@@ -49,14 +49,6 @@ public class FXMLAsignarTutorController {
     private ServicioEstudiante servicioEstudiante;
     private ServicioPersonal servicioPersonal;
 
-    /**
-     * Recibe el estudiante y los servicios, muestra los datos del estudiante
-     * y carga los tutores que se le pueden asignar.
-     *
-     * @param estudiante estudiante consultado, sin tutor asignado
-     * @param servicioEstudiante servicio con el que se asigna el tutor
-     * @param servicioPersonal servicio con el que se consultan los tutores
-     */
     public void configurarDatos(Estudiante estudiante,
             ServicioEstudiante servicioEstudiante,
             ServicioPersonal servicioPersonal) {
