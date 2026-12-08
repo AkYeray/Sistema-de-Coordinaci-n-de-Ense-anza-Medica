@@ -19,6 +19,8 @@ import utilidades.Utilidades;
 public class FXMLInicioSesionController {
 
     private static final String TIPO_ESTUDIANTE = "ESTUDIANTE";
+    private static final String MENSAJE_ERROR_CONEXION =
+            "Problemas en la conexión a la base de datos, intentar más tarde";
 
     private final ServicioAutenticacion servicioAutenticacion =
             new ServicioAutenticacion(new UsuarioDAO());
@@ -59,8 +61,8 @@ public class FXMLInicioSesionController {
                         autenticacion.getMensaje(), Alert.AlertType.WARNING);
             }
         } catch (DAOException excepcion) {
-            Utilidades.mostrarAlertaSimple("Error",
-                    excepcion.getMessage(), Alert.AlertType.ERROR);
+            Utilidades.mostrarAlertaSimple("Error de conexión",
+                    MENSAJE_ERROR_CONEXION, Alert.AlertType.ERROR);
         }
     }
 
