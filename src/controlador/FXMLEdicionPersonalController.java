@@ -75,6 +75,12 @@ public class FXMLEdicionPersonalController {
 
     @FXML
     private void actualizarPersonal() {
+        if (!hayCambios()) {
+            Utilidades.mostrarAlertaSimple("Sin modificación",
+                    "No se ha modificado algún campo",
+                    Alert.AlertType.INFORMATION);
+            return;
+        }
         if (!validarCampos()) {
             Utilidades.mostrarAlertaSimple("Datos inválidos",
                     MENSAJE_DATOS_INVALIDOS, Alert.AlertType.WARNING);
@@ -104,6 +110,19 @@ public class FXMLEdicionPersonalController {
     @FXML
     private void cancelar() {
         cerrarVentana();
+    }
+
+    private boolean hayCambios() {
+        return !mismoTexto(txtNombre.getText(), personal.getNombre())
+                || !mismoTexto(txtApellidos.getText(),
+                        personal.getApellidos())
+                || !mismoTexto(txtCorreo.getText(), personal.getCorreo())
+                || !mismoTexto(cbRol.getValue(), personal.getRol());
+    }
+
+    private boolean mismoTexto(String valorActual, String valorOriginal) {
+        return ValidadorCampos.normalizarTexto(valorActual).equals(
+                ValidadorCampos.normalizarTexto(valorOriginal));
     }
 
     private boolean validarCampos() {

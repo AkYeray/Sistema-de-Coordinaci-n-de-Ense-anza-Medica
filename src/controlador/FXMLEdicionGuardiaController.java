@@ -63,6 +63,12 @@ public class FXMLEdicionGuardiaController {
 
     @FXML
     private void actualizarGuardia() {
+        if (!hayCambios()) {
+            Utilidades.mostrarAlertaSimple("Sin modificación",
+                    "No se ha modificado algún campo",
+                    Alert.AlertType.INFORMATION);
+            return;
+        }
         boolean nombreVacio = marcarSiVacio(txtNombre);
         boolean descripcionVacia = marcarSiVacio(txtDescripcion);
         if (nombreVacio || descripcionVacia) {
@@ -91,6 +97,14 @@ public class FXMLEdicionGuardiaController {
     @FXML
     private void cancelar() {
         cerrarVentana();
+    }
+
+    private boolean hayCambios() {
+        return !ValidadorCampos.normalizarTexto(txtNombre.getText()).equals(
+                ValidadorCampos.normalizarTexto(guardia.getNombre()))
+                || !ValidadorCampos.normalizarTexto(txtDescripcion.getText())
+                        .equals(ValidadorCampos.normalizarTexto(
+                                guardia.getDescripcion()));
     }
 
     private boolean marcarSiVacio(TextInputControl campo) {
